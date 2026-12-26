@@ -13,10 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 1: one Button, from start to release
 
-- [ ] **2. Choose the oldest TVs to support** (added 27 Dec): the proposal is Samsung and LG sets from 2023 on. Look up which browser version those years run (Chromium 94 for both, still to be checked in their docs), then write the choice in [adr.md](adr.md) and [requirements.md](requirements.md).
-
-  > **Why:** older TVs run older browsers, which lack newer CSS. The usual rule for a focus ring (the outline that shows which button is selected), `:focus-visible`, needs Chromium 86. On a TV that ring is the only way to see where you are, so this choice decides how Button is written.
-
 - [ ] **3. Set up the repo** (added 27 Dec): a pnpm workspace, TypeScript and Storybook. pnpm installs packages, like npm; its workspace lets the projects in one repo use each other's code directly. Storybook is a catalogue with a page for each component, where its options can be tried out. The library has to work with React 18, which seth-tang.me uses, and with the version Next.js uses.
 
   > **Why pnpm:** a project can only use the packages it lists. If `ui` uses a package but forgets to list it, npm can hide the mistake, because another project in the repo installed that package. The library then breaks for whoever installs it. pnpm gives an error straight away.
@@ -84,3 +80,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Update the [architecture diagram](architecture/tenfoot_stream_architecture_v1.svg) to match the plan: show `ui` being published to npm (see 6), and add `packages/catalogue-ui`, which holds the banner and video player (see 11).
 
   > **Why:** the docs are the first thing a visitor to this repo reads, so they should describe the project and nothing else.
+
+- [x] **2. Choose the oldest TVs to support** (added 27 Dec): the proposal is Samsung and LG sets from 2023 on. Look up which browser version those years run (Chromium 94 for both, confirmed in their docs), then write the choice in [adr.md](adr.md) and [requirements.md](requirements.md).
+
+  > **Why:** older TVs run older browsers, which lack newer CSS. The usual rule for a focus ring (the outline that shows which button is selected), `:focus-visible`, needs Chromium 86. On a TV that ring is the only way to see where you are, so this choice decides how Button is written.

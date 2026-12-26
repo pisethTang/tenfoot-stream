@@ -16,6 +16,6 @@
 | Security | CSP, httpOnly cookies, input validation, dependency scanning in CI |
 | Scale | Pre-built pages and video served from a CDN; paginated API; virtualised rows |
 | SEO/AEO | JSON-LD on title pages, sitemap, crawlable URLs |
-| Platform support | Chrome on desktop, Samsung Tizen, LG webOS (exact TV model years to be decided) |
+| Platform support | Chrome on desktop; Samsung TVs from 2023 (Tizen 7.0) and LG TVs from 2023 (webOS TV 23), which both run Chromium 94 ([why](adr.md)) |
 | Observability | Error tracking, RUM, a weekly report |
 
