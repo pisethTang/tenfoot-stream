@@ -1,0 +1,86 @@
+# TODO
+
+Do these in number order. Each entry says what it is, then why.
+
+```
+packages/ui            the shared components: Button, Card, Dialog, ...
+  ├─► apps/web         streaming site (Next.js)
+  ├─► apps/tv          Samsung and LG TVs (Vite)
+  └─► npm ─► other sites, starting with seth-tang.me
+```
+
+## Open
+
+### Part 1: one Button, from start to release
+
+- [ ] **1. Finish the docs** (added 27 Dec):
+  - [ ] Take the leftover draft notes out of the docs.
+  - [x] Put the sections of [architecture.md](architecture.md) in order.
+  - [ ] Use one name for the decisions file: change `DECISIONS.md` to [adr.md](adr.md) everywhere.
+  - [ ] Update the [architecture diagram](../assets/tenfoot_stream_architecture_v1.svg) to match the plan: show `ui` being published to npm (see 6), and add `packages/catalogue-ui`, which holds the banner and video player (see 11).
+
+  > **Why:** the docs are the first thing a visitor to this repo reads, so they should describe the project and nothing else.
+
+- [ ] **2. Choose the oldest TVs to support** (added 27 Dec): the proposal is Samsung and LG sets from 2023 on. Look up which browser version those years run (Chromium 94 for both, still to be checked in their docs), then write the choice in [adr.md](adr.md) and [requirements.md](requirements.md).
+
+  > **Why:** older TVs run older browsers, which lack newer CSS. The usual rule for a focus ring (the outline that shows which button is selected), `:focus-visible`, needs Chromium 86. On a TV that ring is the only way to see where you are, so this choice decides how Button is written.
+
+- [ ] **3. Set up the repo** (added 27 Dec): a pnpm workspace, TypeScript and Storybook. pnpm installs packages, like npm; its workspace lets the projects in one repo use each other's code directly. Storybook is a catalogue with a page for each component, where its options can be tried out. The library has to work with React 18, which seth-tang.me uses, and with the version Next.js uses.
+
+  > **Why pnpm:** a project can only use the packages it lists. If `ui` uses a package but forgets to list it, npm can hide the mistake, because another project in the repo installed that package. The library then breaks for whoever installs it. pnpm gives an error straight away.
+  >
+  > **Why TypeScript:** passing a component a wrong option shows up as an error while typing. In JavaScript it shows up only when the page runs.
+
+- [ ] **4. Design tokens and Button** (added 27 Dec): design tokens are named CSS variables for colours, spacing and sizes, such as `--button-background`. Button takes its whole look from them. It also gets typed options, keyboard support, a visible focus ring, unit tests, and a Storybook page with an accessibility check and a short "when to use" note.
+
+  > **Why:** the web app, the TV app and seth-tang.me look different. With tokens, each one changes the values and the same Button fits in, so nobody has to copy it or add an option for every colour.
+
+- [ ] **5. Checks on every PR** (added 27 Dec): unit tests, axe (a tool that finds accessibility mistakes), and each component opened in Chromium, Firefox and WebKit (the engine inside Safari). A PR can't be merged until they pass.
+
+  > **Why:** a mistake in a shared component reaches every app that uses it, so it has to be caught before the merge.
+
+- [ ] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
+
+  > **Why:** a site outside this repo only gets changes that are released to npm. The version number says how big a change is, and the changelog says what changed, so it is clear whether upgrading is safe. By hand, both are easy to forget. The public Storybook lets anyone try the components without installing anything.
+  >
+  > **Why now, with only one component:** if something in the release doesn't work, there is one component to fix. After this, seth-tang.me installs the library and uses its Button.
+
+### Part 2: the rest of the library
+
+- [ ] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
+
+  > **Why:** together with Button, these cover most of the screens in [architecture.md](architecture.md), so the screens can be put together from tested parts.
+  >
+  > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
+
+- [ ] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.
+
+  > **Why:** searching by name only works for someone who knows the name. Someone who looks for "popup" and finds nothing builds a second one.
+
+- [ ] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
+
+  > **Why:** it fixes nothing today, because GitHub doesn't ask people to review their own PRs and one person works on this repo. It records who owns what, and starts to work when a second person joins.
+
+- [ ] **10. Script that measures reuse** (added 27 Dec): divide how many times components are used by how many components there are. Write it so that it can run on another repo too.
+
+  > **Why:** it shows with a number whether components are reused or only written. A ratio near 1 means that almost every component is used once.
+
+### Part 3: the apps
+
+- [ ] **11. First web and TV screens** (added 27 Dec): build the home screen (a large banner with rows of shows) in `apps/web` and `apps/tv` from the library's parts. The banner (Hero) and the video player go into `packages/catalogue-ui`, which only these two apps use.
+
+  > **Why:** the same Card has to work with a mouse on a laptop and with a remote from a sofa, which is a hard test of reuse. Keeping the player in its own package means other sites that install `ui` don't download one they never use.
+
+- [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
+
+  > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
+
+- [ ] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
+
+  > **Why:** [FR5](requirements.md) says a video can be resumed on another device, but there is no login, so the TV and the laptop look like two strangers. The planned cookie may not work either: the TV app loads from the TV itself, so for its browser the API is a different site, and browsers restrict cookies between sites.
+
+- [ ] **14. Choose where viewing progress is stored** (added 27 Dec): a hosted SQLite service, or a server with its own disk.
+
+  > **Why:** the plan uses SQLite, which keeps its data in a file. Hosts such as Vercel don't keep files between requests, so everyone's progress would disappear.
+
+## Done
