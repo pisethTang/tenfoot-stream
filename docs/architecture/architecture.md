@@ -1,10 +1,10 @@
 ## The order
 
-1. **Screens on paper (30 min):** sketch the 4–5 screens. This is the fastest way to see what you're building.
+1. **Screens on paper (30 min):** sketch the 4–5 screens. This is the fastest way to see what is being built.
 2. **Requirements:** what it must do, and how well.
 3. **Architecture diagram (Excalidraw):** the boxes and arrows.
 4. **Data model and API:** the shapes of data and the endpoints.
-5. **DECISIONS.md:** why you chose each piece.
+5. **[adr.md](../adr.md):** why each piece was chosen.
 
 ## 1. Screens to sketch
 
@@ -18,11 +18,11 @@
 
 ## 2. Requirements (first draft)
 
-[requirements](./requirements.md)
+[requirements](../requirements.md)
 
 ## 3. Architecture (first draft)
 
-![arch](../assets/tenfoot_stream_architecture_v1.svg)
+![arch](./tenfoot_stream_architecture_v1.svg)
 
 ## 4. Data model and API (first draft)
 
@@ -50,4 +50,4 @@ type Event = { type: "impression" | "click" | "play" | "complete";
 | POST | `/api/events` | Batched analytics events |
 | GET | `/api/flags` | Feature flags and A/B group |
 
-**Draw these in Excalidraw:** the architecture above, plus one sequence diagram for **"press play → progress saved → shown on the other device"**. That flow touches every layer, so if you can draw it, you understand the system.
+**Draw these in Excalidraw:** the architecture above, plus one sequence diagram for **"press play → progress saved → shown on the other device"**. That flow touches every layer, so it shows how the whole system fits together.

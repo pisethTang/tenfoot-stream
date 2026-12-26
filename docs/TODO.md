@@ -13,14 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 1: one Button, from start to release
 
-- [ ] **1. Finish the docs** (added 27 Dec):
-  - [ ] Take the leftover draft notes out of the docs.
-  - [x] Put the sections of [architecture.md](architecture.md) in order.
-  - [ ] Use one name for the decisions file: change `DECISIONS.md` to [adr.md](adr.md) everywhere.
-  - [ ] Update the [architecture diagram](../assets/tenfoot_stream_architecture_v1.svg) to match the plan: show `ui` being published to npm (see 6), and add `packages/catalogue-ui`, which holds the banner and video player (see 11).
-
-  > **Why:** the docs are the first thing a visitor to this repo reads, so they should describe the project and nothing else.
-
 - [ ] **2. Choose the oldest TVs to support** (added 27 Dec): the proposal is Samsung and LG sets from 2023 on. Look up which browser version those years run (Chromium 94 for both, still to be checked in their docs), then write the choice in [adr.md](adr.md) and [requirements.md](requirements.md).
 
   > **Why:** older TVs run older browsers, which lack newer CSS. The usual rule for a focus ring (the outline that shows which button is selected), `:focus-visible`, needs Chromium 86. On a TV that ring is the only way to see where you are, so this choice decides how Button is written.
@@ -49,7 +41,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 - [ ] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 
-  > **Why:** together with Button, these cover most of the screens in [architecture.md](architecture.md), so the screens can be put together from tested parts.
+  > **Why:** together with Button, these cover most of the screens in [architecture.md](architecture/architecture.md), so the screens can be put together from tested parts.
   >
   > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
 
@@ -71,7 +63,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   > **Why:** the same Card has to work with a mouse on a laptop and with a remote from a sofa, which is a hard test of reuse. Keeping the player in its own package means other sites that install `ui` don't download one they never use.
 
-- [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
+- [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
 
   > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
 
@@ -84,3 +76,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** the plan uses SQLite, which keeps its data in a file. Hosts such as Vercel don't keep files between requests, so everyone's progress would disappear.
 
 ## Done
+
+- [x] **1. Finish the docs** (added 27 Dec):
+  - [x] Take the leftover draft notes out of the docs.
+  - [x] Put the sections of [architecture.md](architecture/architecture.md) in order.
+  - [x] Use one name for the decisions file: change `DECISIONS.md` to [adr.md](adr.md) everywhere.
+  - [x] Update the [architecture diagram](architecture/tenfoot_stream_architecture_v1.svg) to match the plan: show `ui` being published to npm (see 6), and add `packages/catalogue-ui`, which holds the banner and video player (see 11).
+
+  > **Why:** the docs are the first thing a visitor to this repo reads, so they should describe the project and nothing else.

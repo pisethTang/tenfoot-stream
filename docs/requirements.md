@@ -17,5 +17,5 @@
 | Scale | Pre-built pages and video served from a CDN; paginated API; virtualised rows |
 | SEO/AEO | JSON-LD on title pages, sitemap, crawlable URLs |
 | Platform support | Chrome on desktop, Samsung Tizen, LG webOS (exact TV model years to be decided) |
-| Observability | Error tracking, RUM, a weekly report (your Telegram setup) |
+| Observability | Error tracking, RUM, a weekly report |
 
