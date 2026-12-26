@@ -1,3 +1,7 @@
+- General reading on [smart tv](https://en.wikipedia.org/wiki/Smart_TV)
+
+
+
 ## 1. Why Next.js (and where it doesn't fit)
 
 **For the web mode, Next.js fits:**
