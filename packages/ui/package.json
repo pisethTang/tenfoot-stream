@@ -6,8 +6,8 @@
   "exports": "./src/index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --project unit", 
-    "test:browser": "vitest run --project \"browsers*\"",
+    "test": "vitest run --project unit",
+    "test:browsers": "vitest run --project \"browsers*\"",
     "storybook": "storybook dev -p 6006"
   },
   "peerDependencies": {
