@@ -13,12 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 1: one Button, from start to release
 
-- [ ] **3. Set up the repo** (added 27 Dec): a pnpm workspace, TypeScript and Storybook. pnpm installs packages, like npm; its workspace lets the projects in one repo use each other's code directly. Storybook is a catalogue with a page for each component, where its options can be tried out. The library has to work with React 18, which seth-tang.me uses, and with the version Next.js uses.
-
-  > **Why pnpm:** a project can only use the packages it lists. If `ui` uses a package but forgets to list it, npm can hide the mistake, because another project in the repo installed that package. The library then breaks for whoever installs it. pnpm gives an error straight away.
-  >
-  > **Why TypeScript:** passing a component a wrong option shows up as an error while typing. In JavaScript it shows up only when the page runs.
-
 - [ ] **4. Design tokens and Button** (added 27 Dec): design tokens are named CSS variables for colours, spacing and sizes, such as `--button-background`. Button takes its whole look from them. It also gets typed options, keyboard support, a visible focus ring, unit tests, and a Storybook page with an accessibility check and a short "when to use" note.
 
   > **Why:** the web app, the TV app and seth-tang.me look different. With tokens, each one changes the values and the same Button fits in, so nobody has to copy it or add an option for every colour.
@@ -84,3 +78,9 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 - [x] **2. Choose the oldest TVs to support** (added 27 Dec): the proposal is Samsung and LG sets from 2023 on. Look up which browser version those years run (Chromium 94 for both, confirmed in their docs), then write the choice in [adr.md](adr.md) and [requirements.md](requirements.md).
 
   > **Why:** older TVs run older browsers, which lack newer CSS. The usual rule for a focus ring (the outline that shows which button is selected), `:focus-visible`, needs Chromium 86. On a TV that ring is the only way to see where you are, so this choice decides how Button is written.
+
+- [x] **3. Set up the repo** (added 27 Dec): a pnpm workspace, TypeScript and Storybook. pnpm installs packages, like npm; its workspace lets the projects in one repo use each other's code directly. Storybook is a catalogue with a page for each component, where its options can be tried out. The library has to work with React 18, which seth-tang.me uses, and with the version Next.js uses.
+
+  > **Why pnpm:** a project can only use the packages it lists. If `ui` uses a package but forgets to list it, npm can hide the mistake, because another project in the repo installed that package. The library then breaks for whoever installs it. pnpm gives an error straight away.
+  >
+  > **Why TypeScript:** passing a component a wrong option shows up as an error while typing. In JavaScript it shows up only when the page runs.
