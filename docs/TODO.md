@@ -13,10 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 1: one Button, from start to release
 
-- [ ] **5. Checks on every PR** (added 27 Dec): unit tests, axe (a tool that finds accessibility mistakes), and each component opened in Chromium, Firefox and WebKit (the engine inside Safari). A PR can't be merged until they pass.
-
-  > **Why:** a mistake in a shared component reaches every app that uses it, so it has to be caught before the merge.
-
 - [ ] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
 
   > **Why:** a site outside this repo only gets changes that are released to npm. The version number says how big a change is, and the changelog says what changed, so it is clear whether upgrading is safe. By hand, both are easy to forget. The public Storybook lets anyone try the components without installing anything.
@@ -84,3 +80,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 - [x] **4. Design tokens and Button** (added 27 Dec): design tokens are named CSS variables for colours, spacing and sizes, such as `--button-background`. Button takes its whole look from them. It also gets typed options, keyboard support, a visible focus ring, unit tests, and a Storybook page with an accessibility check and a short "when to use" note.
 
   > **Why:** the web app, the TV app and seth-tang.me look different. With tokens, each one changes the values and the same Button fits in, so nobody has to copy it or add an option for every colour.
+
+- [x] **5. Checks on every PR** (added 27 Dec): unit tests, axe (a tool that finds accessibility mistakes), and each component opened in Chromium, Firefox and WebKit (the engine inside Safari). A PR can't be merged until they pass.
+
+  > **Why:** a mistake in a shared component reaches every app that uses it, so it has to be caught before the merge.
