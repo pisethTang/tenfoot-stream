@@ -16,8 +16,9 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tenfoot/ui typecheck
-      - run: pnpm --filter @tenfoot/ui test
+      - run: pnpm --filter @tenfoot-stream/ui typecheck
+      - run: pnpm --filter @tenfoot-stream/ui test
+      - run: pnpm --filter @tenfoot-stream/ui build
   
 
   browsers:
@@ -30,5 +31,5 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tenfoot/ui exec playwright install --with-deps chromium firefox webkit
-      - run: pnpm --filter @tenfoot/ui test:browsers
+      - run: pnpm --filter @tenfoot-stream/ui exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm --filter @tenfoot-stream/ui test:browsers
