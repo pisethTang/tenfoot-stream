@@ -1,7 +1,6 @@
 {
   "name": "@tenfoot-stream/ui",
   "version": "0.0.0",
-  "private": true,
   "type": "module",
   "files": [
     "dist"
