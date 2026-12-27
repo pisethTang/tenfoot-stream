@@ -1,0 +1,19 @@
+.tenfoot-button {
+    background: var(--button-background);
+    color: var(--button-text);
+    padding: var(--button-padding);
+    border-radius: var(--button-radius);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tenfoot-button-large {
+    font-size: 24px;
+}
+
+
+.tenfoot-button:focus-visible {
+  outline: 4px solid var(--focus-ring-color);
+  outline-offset: 4px;
+}

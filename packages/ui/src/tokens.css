@@ -1,0 +1,7 @@
+:root {
+    --button-background: #15803d;
+    --button-text: #ffffff;
+    --button-padding: 12px 24px;
+    --button-radius: 8px;
+    --focus-ring-color: #111827;
+}
