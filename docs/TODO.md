@@ -13,10 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 1: one Button, from start to release
 
-- [ ] **4. Design tokens and Button** (added 27 Dec): design tokens are named CSS variables for colours, spacing and sizes, such as `--button-background`. Button takes its whole look from them. It also gets typed options, keyboard support, a visible focus ring, unit tests, and a Storybook page with an accessibility check and a short "when to use" note.
-
-  > **Why:** the web app, the TV app and seth-tang.me look different. With tokens, each one changes the values and the same Button fits in, so nobody has to copy it or add an option for every colour.
-
 - [ ] **5. Checks on every PR** (added 27 Dec): unit tests, axe (a tool that finds accessibility mistakes), and each component opened in Chromium, Firefox and WebKit (the engine inside Safari). A PR can't be merged until they pass.
 
   > **Why:** a mistake in a shared component reaches every app that uses it, so it has to be caught before the merge.
@@ -84,3 +80,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why pnpm:** a project can only use the packages it lists. If `ui` uses a package but forgets to list it, npm can hide the mistake, because another project in the repo installed that package. The library then breaks for whoever installs it. pnpm gives an error straight away.
   >
   > **Why TypeScript:** passing a component a wrong option shows up as an error while typing. In JavaScript it shows up only when the page runs.
+
+- [x] **4. Design tokens and Button** (added 27 Dec): design tokens are named CSS variables for colours, spacing and sizes, such as `--button-background`. Button takes its whole look from them. It also gets typed options, keyboard support, a visible focus ring, unit tests, and a Storybook page with an accessibility check and a short "when to use" note.
+
+  > **Why:** the web app, the TV app and seth-tang.me look different. With tokens, each one changes the values and the same Button fits in, so nobody has to copy it or add an option for every colour.
