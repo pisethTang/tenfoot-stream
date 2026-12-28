@@ -21,7 +21,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
   - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)).
-  - [ ] Dialog
+  - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
   - [ ] Tabs
   - [ ] Rail, with an option to switch off its arrow keys
 

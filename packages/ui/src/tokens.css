@@ -6,6 +6,8 @@
     --card-picture-shape: 16 / 9;
     --card-picture-background: rgba(128, 128, 128, 0.3);
     --card-radius: 8px;
+    --dialog-background: #ffffff;
+    --dialog-text: #111827;
     --skip-link-background: #ffffff;
     --skip-link-text: #111827;
     --focus-ring-color: #111827;
