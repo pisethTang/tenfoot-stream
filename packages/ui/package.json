@@ -1,9 +1,21 @@
 {
   "name": "@tenfoot-stream/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "Accessible React components for web and TV apps",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pisethTang/tenfoot-stream.git",
+    "directory": "packages/ui"
+  },
+
+
+
+
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {
