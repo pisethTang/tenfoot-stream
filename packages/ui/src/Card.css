@@ -1,0 +1,59 @@
+.tenfoot-card {
+    display: block;
+    color: inherit;
+    font-family: inherit;
+    text-decoration: none;
+    border-radius: var(--card-radius);
+}
+
+/* Keeps the picture's space while it loads, and if it never does. */
+.tenfoot-card-picture {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--card-picture-shape);
+    overflow: hidden;
+    background: var(--card-picture-background);
+    border-radius: var(--card-radius);
+}
+
+/*
+ * Fills the frame.
+ * - position: Safari ignores the heights below without it, because the frame has no height of its own.
+ * - min and max: with width and height instead, Chromium draws an icon for a missing picture.
+ */
+.tenfoot-card-picture img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.tenfoot-card-title,
+.tenfoot-card-detail {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.tenfoot-card-title {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tenfoot-card-detail {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.tenfoot-card:hover .tenfoot-card-title {
+    text-decoration: underline;
+}
+
+.tenfoot-card:focus-visible {
+    outline: 4px solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
