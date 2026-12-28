@@ -21,3 +21,11 @@ test("a disabled button can't be clicked", async () => {
 
     expect(onClick).not.toHaveBeenCalled();
 });
+
+
+
+test("has no stray space in its class", () => {
+    render(<Button>Play</Button>);
+
+    expect(screen.getByRole("button").className).toBe("tenfoot-button tenfoot-button-medium");
+});
