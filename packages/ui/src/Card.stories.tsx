@@ -14,7 +14,8 @@ const picture = `data:image/svg+xml,${encodeURIComponent(`
 const meta: Meta<typeof Card> = {
     component: Card,
     tags: ["autodocs"],
-    args: { href: "#the-long-reef", title: "The Long Reef", image: picture },
+    // Without target, Storybook opens links in the outer window, which leaves Storybook.
+    args: { href: "#the-long-reef", target: "_self", title: "The Long Reef", image: picture },
     // A card is as wide as the space it is given, so the page gives it some.
     decorators: [(Story) => <div style={{ width: 280 }}><Story /></div>],
 };

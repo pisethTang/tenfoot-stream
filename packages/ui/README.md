@@ -17,7 +17,7 @@ import { Button, Card, SkipLink } from "@tenfoot-stream/ui";
 import "@tenfoot-stream/ui/style.css";
 
 <SkipLink href="#main" />
-<main id="main">
+<main id="main" tabIndex={-1}>
   <Button size="large">Play</Button>
   <Card href="/titles/the-long-reef" title="The Long Reef" image="/reef.jpg" detail="24 min left" />
 </main>
