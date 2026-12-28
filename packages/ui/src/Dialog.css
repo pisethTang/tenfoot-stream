@@ -1,0 +1,45 @@
+/* No display here: it would show the dialog while it is closed. */
+.tenfoot-dialog {
+    /* The page's ring colour may not show up on the dialog's background. Its text colour does. */
+    --focus-ring-color: var(--dialog-text);
+
+    box-sizing: border-box;
+    width: 560px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    background: var(--dialog-background);
+    color: var(--dialog-text);
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* A plain colour, because the browser in 2023 TVs can't read CSS variables here. */
+.tenfoot-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.tenfoot-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.tenfoot-dialog-title {
+    margin: 0;
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.tenfoot-dialog-close {
+    --button-background: transparent;
+    --button-text: currentColor;
+    --button-padding: 4px 8px;
+
+    text-decoration: underline;
+}

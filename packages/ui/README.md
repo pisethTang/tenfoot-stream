@@ -2,7 +2,7 @@
 
 Accessible React components for web and TV apps. Works with React 18 and 19.
 
-[Try the components in Storybook](https://pisethtang.github.io/tenfoot-stream/)
+It has Button, Card, Dialog and SkipLink. [Try them in Storybook](https://pisethtang.github.io/tenfoot-stream/).
 
 ## Install
 
