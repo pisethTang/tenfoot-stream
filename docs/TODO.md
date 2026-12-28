@@ -11,28 +11,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ## Open
 
-### Part 1: one Button, from start to release
-
-- [ ] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
-
-  > **Why:** a site outside this repo only gets changes that are released to npm. The version number says how big a change is, and the changelog says what changed, so it is clear whether upgrading is safe. By hand, both are easy to forget. The public Storybook lets anyone try the components without installing anything.
-  >
-  > **Why now, with only one component:** if something in the release doesn't work, there is one component to fix. After this, seth-tang.me installs the library and uses its Button.
-
-  - [x] Choose the name `@tenfoot-stream/ui` and create the npm organization that owns it.
-  - [x] Build the library into plain JavaScript, types and CSS, and run that build on every PR ([#6](https://github.com/pisethTang/tenfoot-stream/pull/6)).
-  - [x] Set up Changesets and write the first note ([#7](https://github.com/pisethTang/tenfoot-stream/pull/7)).
-  - [x] Put [Storybook online](https://pisethtang.github.io/tenfoot-stream/), updated on every merge into `main` ([#8](https://github.com/pisethTang/tenfoot-stream/pull/8)).
-  - [x] Prepare version 0.1.0: license, README, package details and the version bump ([#9](https://github.com/pisethTang/tenfoot-stream/pull/9)).
-  - [x] Publish [0.1.0 on npm](https://www.npmjs.com/package/@tenfoot-stream/ui) from the laptop: `npm login`, build, `pnpm changeset publish`, then push the tag.
-  - [x] In the repo settings, allow GitHub Actions to open PRs.
-  - [x] Add `release.yml`: on every merge into `main`, it opens a PR with the version bump if there are notes, or publishes to npm if there is a new version ([#10](https://github.com/pisethTang/tenfoot-stream/pull/10)).
-  - [x] On npm, set `release.yml` as a trusted publisher, so that no password is stored on GitHub. Do the next step within 2 days, or this setup expires.
-  - [x] Release 0.1.1 that way: merge a small change with a note ([#11](https://github.com/pisethTang/tenfoot-stream/pull/11)), then merge the PR that `release.yml` opens ([#12](https://github.com/pisethTang/tenfoot-stream/pull/12)).
-  - [x] Try Button in a copy of seth-tang.me. It fits the three "try again" buttons, and it showed a flaw: Button uses the browser's default font, whatever font the page uses.
-  - [ ] Make Button use the font of the page around it, and release that as 0.1.2.
-  - [ ] Install 0.1.2 in seth-tang.me and use Button for the three "try again" buttons.
-
 ### Part 2: the rest of the library
 
 - [ ] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button, and a Changesets note. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
@@ -115,6 +93,26 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
+
+  > **Why:** a site outside this repo only gets changes that are released to npm. The version number says how big a change is, and the changelog says what changed, so it is clear whether upgrading is safe. By hand, both are easy to forget. The public Storybook lets anyone try the components without installing anything.
+  >
+  > **Why now, with only one component:** if something in the release doesn't work, there is one component to fix. After this, seth-tang.me installs the library and uses its Button.
+
+  - [x] Choose the name `@tenfoot-stream/ui` and create the npm organization that owns it.
+  - [x] Build the library into plain JavaScript, types and CSS, and run that build on every PR ([#6](https://github.com/pisethTang/tenfoot-stream/pull/6)).
+  - [x] Set up Changesets and write the first note ([#7](https://github.com/pisethTang/tenfoot-stream/pull/7)).
+  - [x] Put [Storybook online](https://pisethtang.github.io/tenfoot-stream/), updated on every merge into `main` ([#8](https://github.com/pisethTang/tenfoot-stream/pull/8)).
+  - [x] Prepare version 0.1.0: license, README, package details and the version bump ([#9](https://github.com/pisethTang/tenfoot-stream/pull/9)).
+  - [x] Publish [0.1.0 on npm](https://www.npmjs.com/package/@tenfoot-stream/ui) from the laptop: `npm login`, build, `pnpm changeset publish`, then push the tag.
+  - [x] In the repo settings, allow GitHub Actions to open PRs.
+  - [x] Add `release.yml`: on every merge into `main`, it opens a PR with the version bump if there are notes, or publishes to npm if there is a new version ([#10](https://github.com/pisethTang/tenfoot-stream/pull/10)).
+  - [x] On npm, set `release.yml` as a trusted publisher, so that no password is stored on GitHub. Do the next step within 2 days, or this setup expires.
+  - [x] Release 0.1.1 that way: merge a small change with a note ([#11](https://github.com/pisethTang/tenfoot-stream/pull/11)), then merge the PR that `release.yml` opens ([#12](https://github.com/pisethTang/tenfoot-stream/pull/12)).
+  - [x] Try Button in a copy of seth-tang.me. It fits the three "try again" buttons, and it showed a flaw: Button uses the browser's default font, whatever font the page uses.
+  - [x] Make Button use the font of the page around it, and release that as 0.1.2 ([#13](https://github.com/pisethTang/tenfoot-stream/pull/13), [#14](https://github.com/pisethTang/tenfoot-stream/pull/14)).
+  - [x] Install 0.1.2 in seth-tang.me and use Button for the three "try again" buttons ([Personal_Site #108](https://github.com/pisethTang/Personal_Site/pull/108)).
 
 - [x] **5. Checks on every PR** (added 27 Dec): unit tests, axe (a tool that finds accessibility mistakes), and each component opened in Chromium, Firefox and WebKit (the engine inside Safari). A PR can't be merged until they pass.
 
