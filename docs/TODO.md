@@ -26,8 +26,8 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Prepare version 0.1.0: license, README, package details and the version bump ([#9](https://github.com/pisethTang/tenfoot-stream/pull/9)).
   - [x] Publish [0.1.0 on npm](https://www.npmjs.com/package/@tenfoot-stream/ui) from the laptop: `npm login`, build, `pnpm changeset publish`, then push the tag.
   - [x] In the repo settings, allow GitHub Actions to open PRs.
-  - [ ] Add `release.yml`: on every merge into `main`, it opens a PR with the version bump if there are notes, or publishes to npm if there is a new version.
-  - [ ] On npm, set `release.yml` as a trusted publisher, so that no password is stored on GitHub. Do the next step within 2 days, or this setup expires.
+  - [x] Add `release.yml`: on every merge into `main`, it opens a PR with the version bump if there are notes, or publishes to npm if there is a new version ([#10](https://github.com/pisethTang/tenfoot-stream/pull/10)).
+  - [x] On npm, set `release.yml` as a trusted publisher, so that no password is stored on GitHub. Do the next step within 2 days, or this setup expires.
   - [ ] Release 0.1.1 that way: merge a small change with a note, then merge the PR that `release.yml` opens.
   - [ ] Install the library in seth-tang.me and use its Button there.
 

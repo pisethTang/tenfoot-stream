@@ -16,7 +16,7 @@ export function Button({ size = "medium", className = "", ...rest }: ButtonProps
     return (
         <button
             type="button"
-            className={`tenfoot-button tenfoot-button-${size} ${className}`}
+            className={`tenfoot-button tenfoot-button-${size} ${className}`.trim()}
             {...rest}
         />
     );
