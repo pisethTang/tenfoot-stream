@@ -13,10 +13,11 @@ npm install @tenfoot-stream/ui
 ## Use
 
 ```tsx
-import { Button } from "@tenfoot-stream/ui";
+import { Button, Card } from "@tenfoot-stream/ui";
 import "@tenfoot-stream/ui/style.css";
 
 <Button size="large">Play</Button>
+<Card href="/titles/the-long-reef" title="The Long Reef" image="/reef.jpg" detail="24 min left" />
 ```
 
 ## Change the look

@@ -3,5 +3,8 @@
     --button-text: #ffffff;
     --button-padding: 12px 24px;
     --button-radius: 8px;
+    --card-picture-shape: 16 / 9;
+    --card-picture-background: rgba(128, 128, 128, 0.3);
+    --card-radius: 8px;
     --focus-ring-color: #111827;
-}   
+}

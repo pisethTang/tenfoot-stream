@@ -19,7 +19,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   >
   > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
 
-  - [ ] Card
+  - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
   - [ ] SkipLink
   - [ ] Dialog
   - [ ] Tabs
@@ -58,6 +58,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [ ] Create `packages/catalogue-ui` with the Hero.
   - [ ] Create `apps/web` (Next.js) and show the home screen with sample shows.
+  - [ ] Let Card use Next.js's own link. Card is a plain link for now, so a click reloads the whole page.
   - [ ] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen.
   - [ ] Move around the TV screen with the arrow keys and OK, using `packages/focus`.
   - [ ] Add the video player to `packages/catalogue-ui`, and open it from both apps.
