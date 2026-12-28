@@ -28,8 +28,10 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] In the repo settings, allow GitHub Actions to open PRs.
   - [x] Add `release.yml`: on every merge into `main`, it opens a PR with the version bump if there are notes, or publishes to npm if there is a new version ([#10](https://github.com/pisethTang/tenfoot-stream/pull/10)).
   - [x] On npm, set `release.yml` as a trusted publisher, so that no password is stored on GitHub. Do the next step within 2 days, or this setup expires.
-  - [ ] Release 0.1.1 that way: merge a small change with a note, then merge the PR that `release.yml` opens.
-  - [ ] Install the library in seth-tang.me and use its Button there.
+  - [x] Release 0.1.1 that way: merge a small change with a note ([#11](https://github.com/pisethTang/tenfoot-stream/pull/11)), then merge the PR that `release.yml` opens ([#12](https://github.com/pisethTang/tenfoot-stream/pull/12)).
+  - [x] Try Button in a copy of seth-tang.me. It fits the three "try again" buttons, and it showed a flaw: Button uses the browser's default font, whatever font the page uses.
+  - [ ] Make Button use the font of the page around it, and release that as 0.1.2.
+  - [ ] Install 0.1.2 in seth-tang.me and use Button for the three "try again" buttons.
 
 ### Part 2: the rest of the library
 
