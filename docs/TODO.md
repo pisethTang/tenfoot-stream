@@ -20,7 +20,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
 
   - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
-  - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)).
+  - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)). Later fixed for Firefox, which passed over the first button after the jump ([#20](https://github.com/pisethTang/tenfoot-stream/pull/20)).
   - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
   - [ ] Tabs
   - [ ] Rail, with an option to switch off its arrow keys

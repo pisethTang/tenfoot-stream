@@ -2,7 +2,10 @@ import type { ComponentPropsWithoutRef } from "react";
 import "./SkipLink.css";
 
 type SkipLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
-    /** "#" and the id of the part to jump to. For `<main id="main">`, it is "#main". */
+    /**
+     * "#" and the id of the part to jump to. For `<main id="main" tabIndex={-1}>`, it is "#main".
+     * Without `tabIndex={-1}`, Firefox can pass over the first button or link in that part.
+     */
     href: `#${string}`;
 };
 
