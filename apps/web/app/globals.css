@@ -2,6 +2,9 @@
     --page-background: #0b1120;
     --page-text: #f8fafc;
 
+    /* The browser draws its own parts, such as scrollbars, to match a dark page. */
+    color-scheme: dark;
+
     /* The library's variables */
     --focus-ring-color: #ffffff;
     --rail-item-width: 240px;
