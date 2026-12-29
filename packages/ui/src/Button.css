@@ -5,7 +5,7 @@
     padding: var(--button-padding);
     border-radius: var(--button-radius);
     border: none;
-    font-size: 16px;
+    font-size: var(--button-text-size);
     cursor: pointer;
 }
 

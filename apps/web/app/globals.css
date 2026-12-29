@@ -83,6 +83,44 @@ main:focus {
     margin-left: 12px;
 }
 
+.title-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+/* A link, because it opens a page. It looks like a Button. */
+.watch-link {
+    padding: var(--button-padding);
+    background: var(--button-background);
+    color: var(--button-text);
+    border-radius: var(--button-radius);
+    font-size: var(--button-text-size);
+    /* The same height as a Button, which doesn't take the line height of the page. */
+    line-height: normal;
+    text-decoration: none;
+}
+
+.watch-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
+
+.watch-link:hover {
+    text-decoration: underline;
+}
+
+.text-link {
+    color: inherit;
+    border-radius: 4px;
+}
+
+.text-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
+
 .show-tabs {
     margin-top: 32px;
 }

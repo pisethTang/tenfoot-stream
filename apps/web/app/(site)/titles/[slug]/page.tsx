@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { findShow, type ShowPageProps } from "../../../findShow";
+import { MyListButton } from "../../../MyListButton";
+import { watchPageOf } from "../../../pageOf";
+import { ShowTabs } from "./ShowTabs";
+
+// Any address that isn't in the list of shows is "not found".
+export const dynamicParams = false;
+export { listShowPages as generateStaticParams } from "../../../findShow";
+
+export async function generateMetadata({ params }: ShowPageProps): Promise<Metadata> {
+    const { title, description } = await findShow(params);
+    return { title, description };
+}
+
+export default async function TitlePage({ params }: ShowPageProps) {
+    const show = await findShow(params);
+
+    return (
+        <article className="title-page">
+            <img alt="" src={show.image} className="title-picture" />
+            <h1>{show.title}</h1>
+            <p>{show.description}</p>
+            <div className="title-actions">
+                <Link href={watchPageOf(show)} className="watch-link">Watch</Link>
+                <MyListButton slug={show.slug} />
+            </div>
+            <ShowTabs show={show} />
+        </article>
+    );
+}

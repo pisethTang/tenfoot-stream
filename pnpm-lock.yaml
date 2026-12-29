@@ -84,6 +84,13 @@ importers:
         version: 19.3.0(@types/react@19.3.4)
 
   packages/catalogue-ui:
+    dependencies:
+      '@tenfoot-stream/ui':
+        specifier: workspace:*
+        version: link:../ui
+      hls.js:
+        specifier: ^1.7.5
+        version: 1.7.5
     devDependencies:
       '@storybook/react-vite':
         specifier: ^11.1.0
@@ -1737,6 +1744,9 @@ packages:
   get-tsconfig@5.0.0-beta.7:
     resolution: {integrity: sha512-GJFyXMzBJ0PsoY25fwFlo/M8emO5n0w5U6GO3bCFD/5mwuxxOwptAacGM4seBPEe3A7pATofYDbdjB/xNtXTFw==}
     engines: {node: '>=20.20.0'}
+
+  hls.js@1.7.5:
+    resolution: {integrity: sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==}
 
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
@@ -3443,6 +3453,8 @@ snapshots:
   get-tsconfig@5.0.0-beta.7:
     dependencies:
       resolve-pkg-maps: 1.0.0
+
+  hls.js@1.7.5: {}
 
   hookable@6.1.2: {}
 

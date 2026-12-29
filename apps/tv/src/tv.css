@@ -9,6 +9,7 @@
 
     /* The library's variables */
     --button-padding: 16px 40px;
+    --button-text-size: 28px;
     --card-radius: 12px;
     --card-title-size: 28px;
     --card-detail-size: 24px;
@@ -25,6 +26,12 @@
     --hero-title-size: 72px;
     --hero-description-size: 32px;
     --hero-link-size: 28px;
+
+    /* The Player's */
+    --player-side-space: var(--side-space);
+    --player-top-space: var(--top-space);
+    --player-text-size: 28px;
+    --player-caption-size: 48px;
 
     color-scheme: dark;
     /* Keeps the title of a row in view when the screen moves up or down to one of its Cards. */
@@ -70,6 +77,32 @@ body {
     margin: 0;
     font-size: 72px;
     line-height: 1.15;
+}
+
+.show-actions {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+}
+
+/* A link, because it opens a screen. It looks like a Button. */
+.watch-link {
+    padding: var(--button-padding);
+    background: var(--button-background);
+    color: var(--button-text);
+    border-radius: var(--button-radius);
+    font-size: var(--button-text-size);
+    text-decoration: none;
+}
+
+.watch-link:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
+
+/* A button for something other than the main action. */
+.quiet-button {
+    --button-background: #334155;
 }
 
 .show-picture {
