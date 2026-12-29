@@ -1,0 +1,7 @@
+# Who owns each folder. GitHub asks them to review the PRs that change it.
+# If more than one line matches a file, the last one counts.
+
+*               @pisethTang
+/.github/       @pisethTang
+/docs/          @pisethTang
+/packages/ui/   @pisethTang

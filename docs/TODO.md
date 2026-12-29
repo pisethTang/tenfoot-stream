@@ -20,13 +20,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 2: the rest of the library
 
-- [ ] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
-
-  > **Why:** it fixes nothing today, because GitHub doesn't ask people to review their own PRs and one person works on this repo. It records who owns what, and starts to work when a second person joins.
-
-  - [ ] Create `.github/CODEOWNERS` with an owner for each folder.
-  - [ ] Open the file on GitHub and check that it shows no errors.
-
 - [ ] **10. Script that measures reuse** (added 27 Dec): divide how many times components are used by how many components there are. Write it so that it can run on another repo too.
 
   > **Why:** it shows with a number whether components are reused or only written. A ratio near 1 means that almost every component is used once.
@@ -80,6 +73,13 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
+
+  > **Why:** it fixes nothing today, because GitHub doesn't ask people to review their own PRs and one person works on this repo. It records who owns what, and starts to work when a second person joins.
+
+  - [x] Create `.github/CODEOWNERS` with an owner for each folder ([#25](https://github.com/pisethTang/tenfoot-stream/pull/25)).
+  - [x] Check that GitHub finds no errors in the file.
 
 - [x] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.
 
