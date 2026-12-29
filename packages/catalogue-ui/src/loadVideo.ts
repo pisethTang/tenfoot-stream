@@ -27,8 +27,8 @@ export function loadVideo(video: HTMLVideoElement, src: string, startAt: number,
                 hls.on(Hls.Events.ERROR, (_, error) => {
                     if (error.fatal) onFail();
                 });
-                // Connect the <video> only once the list of qualities is here. Safari's engine can crash
-                // on "Try again" if the first try was connected and got nothing.
+                // Connects the <video> only once the list of qualities is here, so a try that got nothing leaves
+                // nothing to clean up. Without this, WebKit on Linux crashed on "Try again".
                 hls.on(Hls.Events.MANIFEST_PARSED, () => hls?.attachMedia(video));
                 hls.loadSource(src);
             })
@@ -37,8 +37,11 @@ export function loadVideo(video: HTMLVideoElement, src: string, startAt: number,
 
     return () => {
         stopped = true;
-        hls?.destroy();
-        video.removeAttribute("src");
-        video.load();
+        if (hls) {
+            hls.destroy(); // Also empties the <video>.
+        } else {
+            video.removeAttribute("src");
+            video.load();
+        }
     };
 }

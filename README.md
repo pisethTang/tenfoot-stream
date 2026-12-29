@@ -13,6 +13,13 @@ pnpm dev:tv    # http://localhost:5173, best in a window of 1920 x 1080
 
 The shows and their pictures are made up. Each one plays the first minute of [Tears of Steel](https://mango.blender.org) by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
+## Test the apps
+
+```sh
+pnpm --filter @tenfoot-stream/ui exec playwright install   # once: downloads the browsers
+pnpm test:apps                                             # builds both apps, then uses them in the browsers
+```
+
 ## What is where
 
 | Folder | What it is |
@@ -23,4 +30,5 @@ The shows and their pictures are made up. Each one plays the first minute of [Te
 | `packages/catalogue-ui` | Components that only the web and TV apps use: the banner and the video player |
 | `packages/focus` | Moves the focus on the TV screen with the arrow keys of the remote |
 | `packages/sample-shows` | The made-up shows, until there is an API |
+| `e2e` | Tests that use the website and the TV app in real browsers, on every PR |
 | `docs` | [Architecture](docs/architecture/architecture.md) and the [TODO list](docs/TODO.md) |

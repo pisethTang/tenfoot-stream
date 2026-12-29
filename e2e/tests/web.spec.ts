@@ -1,0 +1,108 @@
+import { expect, expectNoAxeViolations, test, videoTime } from "./test";
+
+test("after Back, the focus is on the Card that was opened", async ({ page }) => {
+    await page.goto("/");
+    // Last Island is in several rows, and the focus has to return to this link of it.
+    const card = page.locator("main").getByRole("link", { name: "Last Island" }).nth(1);
+    await card.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { level: 1, name: "Last Island" })).toBeVisible();
+
+    await page.goBack();
+    await expect(card).toBeFocused();
+    await expect(card).toBeInViewport();
+});
+
+test("a show can be added to My list, and the list can be cleared", async ({ page }) => {
+    await page.goto("/titles/snow-line");
+    await page.getByRole("button", { name: "Add to My list" }).click();
+    await expect(page.getByRole("button", { name: "Remove from My list" })).toBeFocused();
+
+    await page.goto("/");
+    const myList = page.getByRole("list", { name: "My list" });
+    await expect(myList.getByRole("link", { name: "Snow Line" })).toBeVisible();
+
+    const clear = page.getByRole("button", { name: "Clear My list" });
+    await clear.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Keep it" }).click();
+    await expect(clear).toBeFocused();
+
+    await clear.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Clear it" }).click();
+    await expect(myList).toBeHidden();
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
+    await expect(myList).toBeHidden();
+});
+
+test("a video plays with captions", async ({ page }) => {
+    await page.goto("/titles/red-desert");
+    await page.getByRole("link", { name: "Watch" }).click();
+    await expect(page.getByRole("button", { name: "Pause" })).toBeFocused();
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    await page.getByRole("button", { name: "Pause" }).click();
+    const position = page.getByRole("slider", { name: "Position" });
+    await position.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await expect(position).toHaveAttribute("aria-valuetext", /^0:2\d of 1:00$/);
+
+    // The first caption is there from 0:23 to 0:24.5.
+    await page.locator("video").evaluate((video: HTMLVideoElement) => (video.currentTime = 24));
+    const caption = page.getByText("You're a jerk, Thom.");
+    await expect(caption).toBeVisible();
+    await page.getByRole("button", { name: "Captions: on" }).click();
+    await expect(caption).toBeHidden();
+});
+
+test("Back in the player returns to the show", async ({ page, videoSite, browserName }) => {
+    // WebKit on Linux sometimes crashes when a page closes a video, even on a page with only hls.js.
+    // So in WebKit, this test runs without the video.
+    videoSite.down = browserName === "webkit";
+    await page.goto("/titles/salt-lake");
+    const watch = page.getByRole("link", { name: "Watch" });
+    await watch.click();
+    if (!videoSite.down) await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Salt Lake" })).toBeVisible();
+    await expect(watch).toBeFocused();
+});
+
+test("when the video can't be reached, Try again plays it later", async ({ page, videoSite }) => {
+    videoSite.down = true;
+    await page.goto("/titles/river-mouth");
+    await page.getByRole("link", { name: "Watch" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "This video can't play right now." })).toBeVisible();
+
+    videoSite.down = false;
+    await expect(page.getByRole("button", { name: "Try again" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+});
+
+test("Back in the player works for someone who opened its address directly", async ({ page, videoSite }) => {
+    videoSite.down = true;
+    await page.goto("/watch/tall-forest");
+    await page.getByRole("button", { name: "Back" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Tall Forest" })).toBeVisible();
+});
+
+for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/not-a-page"]) {
+    test(`${path} has no accessibility mistakes that axe can find`, async ({ page }) => {
+        await page.goto(path);
+        await expectNoAxeViolations(page);
+    });
+}
+
+test("nothing is wider than a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+
+    for (const path of ["/", "/titles/city-after-rain", "/watch/city-after-rain"]) {
+        await page.goto(path);
+        const width = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(width, path).toBeLessThanOrEqual(375);
+    }
+});

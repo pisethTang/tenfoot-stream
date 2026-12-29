@@ -6,6 +6,7 @@
         "dev:tv": "pnpm --filter @tenfoot-stream/ui build && pnpm --filter tv dev",
         "dev:web": "pnpm --filter @tenfoot-stream/ui build && pnpm --filter web dev",
         "reuse": "node scripts/reuse.mjs",
+        "test:apps": "pnpm --filter @tenfoot-stream/ui build && pnpm --filter web --filter tv build && pnpm --filter e2e test:apps",
         "test:scripts": "node --test \"scripts/*.test.mjs\""
     },
     "devDependencies": {
