@@ -16,7 +16,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tenfoot-stream/ui typecheck
+      - run: pnpm -r typecheck
       - run: pnpm --filter @tenfoot-stream/ui test
       - run: pnpm --filter @tenfoot-stream/ui build
       - run: pnpm test:scripts

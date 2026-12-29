@@ -1,0 +1,122 @@
+/* The --button and --focus-ring variables come from the CSS of @tenfoot-stream/ui. */
+.tenfoot-hero {
+    --hero-background: #0b1120;
+    --hero-text: #ffffff;
+    /* The page's ring colour may not show up on the hero's background. Its text colour does. */
+    --focus-ring-color: var(--hero-text);
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--hero-background);
+    color: var(--hero-text);
+    font-family: inherit;
+}
+
+.tenfoot-hero-picture {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+}
+
+/* With width and height instead of these, Chromium draws an icon for a missing picture. */
+.tenfoot-hero-picture img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+/* The picture fades into the background on its left side. */
+.tenfoot-hero-picture::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 50%;
+    background: linear-gradient(to right, var(--hero-background), transparent);
+}
+
+/* 38% is what the picture leaves free, so the text is always on the plain background. */
+.tenfoot-hero-text {
+    position: relative;
+    box-sizing: border-box;
+    width: 38%;
+    padding: 32px 0 32px 32px;
+}
+
+.tenfoot-hero-title {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.tenfoot-hero-description {
+    margin: 16px 0 24px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.tenfoot-hero-link {
+    display: inline-block;
+    padding: var(--button-padding);
+    background: var(--button-background);
+    color: var(--button-text);
+    border-radius: var(--button-radius);
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.tenfoot-hero-link:hover {
+    text-decoration: underline;
+}
+
+.tenfoot-hero-link:focus-visible {
+    outline: 4px solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
+
+/* On small screens the picture goes above the text. */
+@media (max-width: 800px) {
+    .tenfoot-hero {
+        display: block;
+        min-height: 0;
+    }
+
+    .tenfoot-hero-picture {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .tenfoot-hero-picture::after {
+        top: auto;
+        left: 0;
+        width: 100%;
+        height: 40%;
+        background: linear-gradient(to top, var(--hero-background), transparent);
+    }
+
+    .tenfoot-hero-text {
+        width: 100%;
+        padding: 16px 16px 24px;
+    }
+
+    .tenfoot-hero-title {
+        font-size: 28px;
+    }
+
+    .tenfoot-hero-description {
+        font-size: 16px;
+    }
+}
