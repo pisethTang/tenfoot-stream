@@ -1,6 +1,7 @@
+import { ButtonLink } from "@tenfoot-stream/ui";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { findShow, type ShowPageProps } from "../../../findShow";
+import { Link } from "../../../Link";
 import { MyListButton } from "../../../MyListButton";
 import { watchPageOf } from "../../../pageOf";
 import { ShowTabs } from "./ShowTabs";
@@ -23,7 +24,7 @@ export default async function TitlePage({ params }: ShowPageProps) {
             <h1>{show.title}</h1>
             <p>{show.description}</p>
             <div className="title-actions">
-                <Link href={watchPageOf(show)} className="watch-link">Watch</Link>
+                <ButtonLink href={watchPageOf(show)} linkAs={Link}>Watch</ButtonLink>
                 <MyListButton slug={show.slug} />
             </div>
             <ShowTabs show={show} />

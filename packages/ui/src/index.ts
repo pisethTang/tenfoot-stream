@@ -4,6 +4,7 @@
 
 import "./tokens.css";
 export { Button } from "./Button";
+export { ButtonLink } from "./ButtonLink";
 export { Card } from "./Card";
 export { Dialog } from "./Dialog";
 export { Rail } from "./Rail";

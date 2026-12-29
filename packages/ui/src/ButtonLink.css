@@ -1,0 +1,11 @@
+/* What a link needs on top of Button.css to look the same as a <button>. */
+.tenfoot-button-link {
+    display: inline-block;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+}
+
+.tenfoot-button-link:hover {
+    text-decoration: underline;
+}

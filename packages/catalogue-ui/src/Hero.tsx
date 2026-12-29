@@ -1,8 +1,7 @@
+import { ButtonLink } from "@tenfoot-stream/ui";
 import { useId } from "react";
-import type { ComponentPropsWithoutRef, ComponentType } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 import "./Hero.css";
-
-type LinkProps = ComponentPropsWithoutRef<"a"> & { href: string };
 
 type HeroProps = Omit<ComponentPropsWithoutRef<"section">, "children" | "title"> & {
     /** The name of the film or show. */
@@ -19,7 +18,7 @@ type HeroProps = Omit<ComponentPropsWithoutRef<"section">, "children" | "title">
      * The link component of your framework, such as `Link` from `next/link`. It opens the page without
      * loading the whole site again. Leave it out for a plain link.
      */
-    linkAs?: "a" | ComponentType<LinkProps>;
+    linkAs?: ComponentPropsWithoutRef<typeof ButtonLink>["linkAs"];
 };
 
 /**
@@ -32,7 +31,7 @@ export function Hero({
     image,
     href,
     linkText = "See details",
-    linkAs: Link = "a",
+    linkAs,
     className = "",
     ...rest
 }: HeroProps) {
@@ -48,14 +47,15 @@ export function Hero({
                 <h2 id={`${id}-title`} className="tenfoot-hero-title">{title}</h2>
                 <p className="tenfoot-hero-description">{description}</p>
                 {/* A screen reader says "See details The Long Reef", since the page has other links like it. */}
-                <Link
+                <ButtonLink
                     id={`${id}-link`}
                     href={href}
+                    linkAs={linkAs}
                     aria-labelledby={`${id}-link ${id}-title`}
                     className="tenfoot-hero-link"
                 >
                     {linkText}
-                </Link>
+                </ButtonLink>
             </div>
         </section>
     );
