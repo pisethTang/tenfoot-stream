@@ -14,6 +14,7 @@
     --card-detail-size: 24px;
     --focus-ring-color: #ffffff;
     --focus-ring-width: 6px;
+    --rail-end-space: var(--side-space);
     --rail-gap: 32px;
     --rail-item-width: 400px;
     --rail-title-size: 36px;

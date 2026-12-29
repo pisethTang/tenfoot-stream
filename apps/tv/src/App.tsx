@@ -1,12 +1,17 @@
+import { startArrowKeys } from "@tenfoot-stream/focus";
 import { allShows } from "@tenfoot-stream/sample-shows";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { HomeScreen } from "./HomeScreen";
 import { pageOf } from "./pageOf";
 import { ShowScreen } from "./ShowScreen";
+import { startSamsungBackKey } from "./startSamsungBackKey";
 
 export function App() {
     const address = useSyncExternalStore(listenToAddress, () => location.hash);
     const openShow = allShows.find((show) => pageOf(show) === address);
+
+    useEffect(startArrowKeys, []);
+    useEffect(startSamsungBackKey, []);
 
     return (
         <main>

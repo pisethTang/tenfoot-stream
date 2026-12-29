@@ -23,7 +23,8 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Let Card and Hero use Next.js's own link, with a new `linkAs` setting, so a click no longer reloads the whole page ([#29](https://github.com/pisethTang/tenfoot-stream/pull/29)).
   - [x] After Back, put the keyboard focus on the Card that was opened, so someone using a keyboard keeps their place in the row ([#33](https://github.com/pisethTang/tenfoot-stream/pull/33)).
   - [x] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen ([#35](https://github.com/pisethTang/tenfoot-stream/pull/35)). Start it with `pnpm dev:tv`. The sidebar of the plan comes when there is a second screen to go to.
-  - [ ] Move around the TV screen with the arrow keys and OK, using `packages/focus`. For now, only left and right work, inside a row. The Back key of a Samsung remote needs its own code.
+  - [x] Move around the TV screen with the arrow keys and OK, using `packages/focus` ([#37](https://github.com/pisethTang/tenfoot-stream/pull/37)). The Back key of a Samsung remote has its own code, because the TV leaves the work to the app. LG TVs do it themselves.
+  - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
   - [ ] Add the video player to `packages/catalogue-ui`, and open it from both apps.
   - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of both already run (#28, #35). Start with a browser test for Back (#33), which the PR checks don't cover yet.
 

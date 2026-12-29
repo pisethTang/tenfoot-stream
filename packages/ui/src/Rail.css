@@ -9,7 +9,9 @@
     display: flex;
     gap: var(--rail-gap);
     margin: 0;
-    padding: 12px;
+    padding: 12px var(--rail-end-space) 12px 12px;
+    /* Scrolls an item this far from the end, together with its own scroll-margin. */
+    scroll-padding-right: calc(var(--rail-end-space) - 12px);
     overflow-x: auto;
     list-style: none;
 }

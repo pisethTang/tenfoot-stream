@@ -21,5 +21,6 @@ The shows and their pictures are made up.
 | `apps/tv` | The TV app, built with Vite for the browser in Samsung and LG TVs from 2023 |
 | `packages/ui` | The component library, published as [`@tenfoot-stream/ui`](https://www.npmjs.com/package/@tenfoot-stream/ui) |
 | `packages/catalogue-ui` | Components that only the web and TV apps use |
+| `packages/focus` | Moves the focus on the TV screen with the arrow keys of the remote |
 | `packages/sample-shows` | The made-up shows, until there is an API |
 | `docs` | [Architecture](docs/architecture/architecture.md) and the [TODO list](docs/TODO.md) |

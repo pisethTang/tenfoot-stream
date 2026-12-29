@@ -27,7 +27,8 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
             />
             <div className="rows">
                 {rows.map((row) => (
-                    <Rail key={row.title} title={row.title}>
+                    // The app moves the focus itself. With the Rail's own arrow keys on, one press would move twice.
+                    <Rail key={row.title} title={row.title} arrowKeys={false}>
                         {row.items.map(({ show, detail }) => (
                             <Card
                                 key={show.slug}
