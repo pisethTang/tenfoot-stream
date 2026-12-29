@@ -3,6 +3,8 @@
     --page-text: #f8fafc;
 
     /* The library's variables */
+    --dialog-background: #1e293b;
+    --dialog-text: #f8fafc;
     --focus-ring-color: #ffffff;
     --rail-item-width: 240px;
 }
@@ -65,6 +67,44 @@ main:focus {
     border-radius: 8px;
 }
 
+/* A button for something other than the main action. */
+.quiet-button {
+    --button-background: #334155;
+}
+
+.my-list {
+    padding: 0 0 24px 20px;
+}
+
+.my-list .quiet-button {
+    margin-left: 12px;
+}
+
+.show-tabs {
+    margin-top: 32px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--rail-item-width), 100%), 1fr));
+    gap: 24px 16px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 24px;
+    margin: 0;
+}
+
+.details dt {
+    font-weight: 600;
+}
+
+.details dd {
+    margin: 0;
+}
+
 .site-footer {
     padding: 24px 32px;
     font-size: 14px;
@@ -96,5 +136,9 @@ main:focus {
 
     .title-page {
         padding: 0 16px 24px;
+    }
+
+    .my-list {
+        padding: 0 0 16px 4px;
     }
 }

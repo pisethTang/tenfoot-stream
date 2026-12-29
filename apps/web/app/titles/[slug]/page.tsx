@@ -1,6 +1,8 @@
 import { allShows } from "@tenfoot-stream/sample-shows";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { MyListButton } from "../../MyListButton";
+import { ShowTabs } from "./ShowTabs";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,6 +28,8 @@ export default async function TitlePage({ params }: Props) {
             <img alt="" src={show.image} className="title-picture" />
             <h1>{show.title}</h1>
             <p>{show.description}</p>
+            <MyListButton slug={show.slug} />
+            <ShowTabs show={show} />
         </article>
     );
 }
