@@ -13,6 +13,8 @@ const picture = (index: number) => `data:image/svg+xml,${encodeURIComponent(`
 </svg>`)}`;
 
 const meta: Meta<typeof Rail> = {
+    title: "Layout/Rail (carousel, row)",
+    id: "rail",
     component: Rail,
     tags: ["autodocs"],
     args: {

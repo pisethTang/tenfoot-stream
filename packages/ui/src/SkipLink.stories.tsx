@@ -3,6 +3,8 @@ import { expect, userEvent, waitFor } from "storybook/test";
 import { SkipLink } from "./SkipLink";
 
 const meta: Meta<typeof SkipLink> = {
+    title: "Navigation/SkipLink (skip to content)",
+    id: "skiplink",
     component: SkipLink,
     tags: ["autodocs"],
     // Without target, Storybook opens links in the outer window, which leaves Storybook.

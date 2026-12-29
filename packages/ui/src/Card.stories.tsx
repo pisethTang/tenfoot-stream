@@ -12,6 +12,8 @@ const picture = `data:image/svg+xml,${encodeURIComponent(`
 </svg>`)}`;
 
 const meta: Meta<typeof Card> = {
+    title: "Layout/Card (tile, thumbnail)",
+    id: "card",
     component: Card,
     tags: ["autodocs"],
     // Without target, Storybook opens links in the outer window, which leaves Storybook.
