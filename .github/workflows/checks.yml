@@ -37,3 +37,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @tenfoot-stream/ui exec playwright install --with-deps chromium firefox webkit
       - run: pnpm --filter @tenfoot-stream/ui test:browsers
+      # The tests of both apps use the built apps.
+      - run: pnpm --filter @tenfoot-stream/ui build
+      - run: pnpm --filter web build
+      - run: pnpm --filter tv build
+      - run: pnpm --filter e2e test:apps
+      # A recording of every step of a failed test. Download it, and open it with: npx playwright show-trace <file>
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-tests
+          path: e2e/test-results
+          if-no-files-found: ignore

@@ -29,7 +29,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Add a link that looks like a Button to `packages/ui`. The Hero, the website and the TV app each have their own copy of that style.
   - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
   - [ ] In the same step, make the Play and Pause keys of the remote work. A Samsung TV only sends them to an app that asks for them first.
-  - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of both already run (#28, #35). Start with a browser test for Back (#33), which the PR checks don't cover yet.
+  - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
 
 - [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
 

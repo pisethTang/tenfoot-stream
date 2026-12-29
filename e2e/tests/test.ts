@@ -1,0 +1,55 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { expect, test as base, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+const VIDEO_FILES = new URL("../../packages/sample-shows/video/", import.meta.url);
+const VIDEO_SITE = /^https:\/\/pisethtang\.github\.io\/tenfoot-stream\/video\/(.+)$/;
+
+type VideoSite = {
+    /** While true, the video can't be reached, as with a broken connection. */
+    down: boolean;
+};
+
+export const test = base.extend<{ videoSite: VideoSite; noErrors: void }>({
+    /** Answers with the files of this repo, so a test sees the video of its own branch and needs no internet. */
+    videoSite: [
+        async ({ page }, use) => {
+            const site: VideoSite = { down: false };
+
+            await page.route(VIDEO_SITE, async (route) => {
+                if (site.down) return route.abort();
+                const [, file] = VIDEO_SITE.exec(route.request().url())!;
+                await route.fulfill({
+                    body: await readFile(new URL(file!, VIDEO_FILES)),
+                    contentType: file!.endsWith(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp4",
+                    headers: { "access-control-allow-origin": "*" },
+                });
+            });
+            await use(site);
+        },
+        { auto: true },
+    ],
+
+    /** Every test also fails if the page throws an error. */
+    noErrors: [
+        async ({ page }, use) => {
+            const errors: string[] = [];
+            page.on("pageerror", (error) => errors.push(error.message));
+            await use();
+            expect(errors).toEqual([]);
+        },
+        { auto: true },
+    ],
+});
+
+export { expect };
+
+/** axe finds common accessibility mistakes, such as text that is hard to read or a button without a name. */
+export async function expectNoAxeViolations(page: Page) {
+    // The switched-off rule is about sound that starts by itself. Here, it starts because the person pressed Watch.
+    const { violations } = await new AxeBuilder({ page }).disableRules("no-autoplay-audio").analyze();
+    expect(violations.map(({ id, nodes }) => ({ id, html: nodes.map((node) => node.html) }))).toEqual([]);
+}
+
+/** Where the video is, in seconds. */
+export const videoTime = (page: Page) => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime);
