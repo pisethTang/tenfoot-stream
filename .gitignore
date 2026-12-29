@@ -4,5 +4,6 @@ storybook-static/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+apps/tv/packages/
 test-results/
 playwright-report/

@@ -1,10 +1,3 @@
-declare global {
-    interface Window {
-        /** Samsung's own functions. They only exist on a Samsung TV. */
-        tizen?: { application: { getCurrentApplication(): { exit(): void } } };
-    }
-}
-
 const SAMSUNG_BACK = 10009;
 
 /**

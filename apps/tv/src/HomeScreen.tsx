@@ -2,7 +2,7 @@ import { Hero } from "@tenfoot-stream/catalogue-ui";
 import { featured, rows } from "@tenfoot-stream/sample-shows";
 import { Card, Rail } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
-import { pageOf } from "./pageOf";
+import { pageOf, pictureOf } from "./pageOf";
 
 export function HomeScreen({ hidden }: { hidden: boolean }) {
     const screen = useRef<HTMLDivElement>(null);
@@ -22,7 +22,7 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
             <Hero
                 title={featured.title}
                 description={featured.description}
-                image={featured.image}
+                image={pictureOf(featured)}
                 href={pageOf(featured)}
             />
             <div className="rows">
@@ -34,7 +34,7 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
                                 key={show.slug}
                                 href={pageOf(show)}
                                 title={show.title}
-                                image={show.image}
+                                image={pictureOf(show)}
                                 detail={detail}
                             />
                         ))}

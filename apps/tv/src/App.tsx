@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { HomeScreen } from "./HomeScreen";
 import { pageOf, watchPageOf } from "./pageOf";
 import { ShowScreen } from "./ShowScreen";
+import { startMediaKeys } from "./startMediaKeys";
 import { startSamsungBackKey } from "./startSamsungBackKey";
 import { WatchScreen } from "./WatchScreen";
 
@@ -14,6 +15,7 @@ export function App() {
 
     useEffect(startArrowKeys, []);
     useEffect(startSamsungBackKey, []);
+    useEffect(startMediaKeys, []);
 
     return (
         <main>
