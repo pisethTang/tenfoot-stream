@@ -24,7 +24,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   > **Why:** the same Card has to work with a mouse on a laptop and with a remote from a sofa, which is a hard test of reuse. Keeping the player in its own package means other sites that install `ui` don't download one they never use.
 
-  - [ ] Create `packages/catalogue-ui` with the Hero.
+  - [x] Create `packages/catalogue-ui` with the Hero ([#27](https://github.com/pisethTang/tenfoot-stream/pull/27)).
   - [ ] Create `apps/web` (Next.js) and show the home screen with sample shows.
   - [ ] Let Card use Next.js's own link. Card is a plain link for now, so a click reloads the whole page.
   - [ ] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen.
