@@ -94,6 +94,9 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
   - [x] Tabs ([#21](https://github.com/pisethTang/tenfoot-stream/pull/21)).
   - [x] Rail, with an option to switch off its arrow keys ([#22](https://github.com/pisethTang/tenfoot-stream/pull/22)).
+  - [x] Release all five as [0.2.0 on npm](https://www.npmjs.com/package/@tenfoot-stream/ui) ([#17](https://github.com/pisethTang/tenfoot-stream/pull/17)).
+  - [x] Test 0.2.0 from npm in two empty projects, with React 18 and React 19: types, build, and all five components with real key presses.
+  - [x] Add SkipLink to seth-tang.me ([Personal_Site #111](https://github.com/pisethTang/Personal_Site/pull/111)). The first Tab on every page now jumps past 6 menu and social links. The site's header covered the link on small screens, so it needed `zIndex: 1300` there.
 
 - [x] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
 
