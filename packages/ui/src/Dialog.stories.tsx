@@ -5,6 +5,8 @@ import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 
 const meta: Meta<typeof Dialog> = {
+    title: "Pop-ups/Dialog (modal, popup, overlay)",
+    id: "dialog",
     component: Dialog,
     tags: ["autodocs"],
     args: { title: "Carry on watching?" },

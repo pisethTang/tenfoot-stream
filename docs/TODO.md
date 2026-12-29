@@ -11,16 +11,14 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ## Open
 
+- [ ] **Check SkipLink on the live seth-tang.me** (added 29 Dec, waits until the site opens again): the new version is deployed, but the domain doesn't lead to the site at the moment.
+
+  > **Why:** so far, SkipLink has only been checked on a local build of the site. Only the live site shows that visitors get it.
+
+  - [ ] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen.
+  - [ ] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)).
+
 ### Part 2: the rest of the library
-
-- [ ] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.
-
-  > **Why:** searching by name only works for someone who knows the name. Someone who looks for "popup" and finds nothing builds a second one.
-
-  - [ ] Check whether the search box finds tags, or only the filter does.
-  - [ ] Group the components by purpose in the sidebar.
-  - [ ] Add the other words to each component, in the place that the search box looks.
-  - [ ] Search the online Storybook for "modal" and "popup", and check that Dialog comes up.
 
 - [ ] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 
@@ -82,6 +80,15 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.
+
+  > **Why:** searching by name only works for someone who knows the name. Someone who looks for "popup" and finds nothing builds a second one.
+
+  - [x] Check whether the search box finds tags, or only the filter does. It finds names and groups, and no tags.
+  - [x] Group the components by purpose in the sidebar ([#24](https://github.com/pisethTang/tenfoot-stream/pull/24)).
+  - [x] Add the other words to each component, in the place that the search box looks: its title, as in "Dialog (modal, popup, overlay)".
+  - [x] Search the online Storybook for "modal" and "popup", and check that Dialog comes up.
 
 - [x] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button, and a Changesets note. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 

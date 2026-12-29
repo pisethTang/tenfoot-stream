@@ -3,6 +3,8 @@ import { expect, userEvent } from "storybook/test";
 import { Tabs } from "./Tabs";
 
 const meta: Meta<typeof Tabs> = {
+    title: "Navigation/Tabs (tab bar)",
+    id: "tabs",
     component: Tabs,
     tags: ["autodocs"],
     args: {
