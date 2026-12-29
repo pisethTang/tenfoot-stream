@@ -25,7 +25,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen ([#35](https://github.com/pisethTang/tenfoot-stream/pull/35)). Start it with `pnpm dev:tv`. The sidebar of the plan comes when there is a second screen to go to.
   - [x] Move around the TV screen with the arrow keys and OK, using `packages/focus` ([#37](https://github.com/pisethTang/tenfoot-stream/pull/37)). The Back key of a Samsung remote has its own code, because the TV leaves the work to the app. LG TVs do it themselves.
   - [x] Add the video player to `packages/catalogue-ui`, and open it from both apps ([#38](https://github.com/pisethTang/tenfoot-stream/pull/38)). Every show plays the same film for now.
-  - [ ] Host our own video files. The film comes from the public demo server of another company, which can change or stop it at any time.
+  - [x] Host our own video files ([#39](https://github.com/pisethTang/tenfoot-stream/pull/39)). They are in `packages/sample-shows/video`, and go online together with Storybook.
   - [ ] Add a link that looks like a Button to `packages/ui`. The Hero, the website and the TV app each have their own copy of that style.
   - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
   - [ ] In the same step, make the Play and Pause keys of the remote work. A Samsung TV only sends them to an app that asks for them first.

@@ -11,7 +11,7 @@ pnpm dev:web   # http://localhost:3000
 pnpm dev:tv    # http://localhost:5173, best in a window of 1920 x 1080
 ```
 
-The shows and their pictures are made up. Each one plays the same film, [Tears of Steel](https://mango.blender.org) by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), from a public demo server.
+The shows and their pictures are made up. Each one plays the first minute of [Tears of Steel](https://mango.blender.org) by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).
 
 ## What is where
 
