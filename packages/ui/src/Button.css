@@ -15,6 +15,6 @@
 
 
 .tenfoot-button:focus-visible {
-    outline: 4px solid var(--focus-ring-color);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 4px;
 }

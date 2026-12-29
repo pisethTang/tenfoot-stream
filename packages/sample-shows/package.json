@@ -1,0 +1,13 @@
+{
+  "name": "@tenfoot-stream/sample-shows",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Made-up shows for the web and TV apps, until there is an API",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

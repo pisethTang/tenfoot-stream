@@ -2,9 +2,10 @@
 // "use client" makes this whole file run in the browser too, so nothing has to be sent.
 "use client";
 
+import type { Row } from "@tenfoot-stream/sample-shows";
 import { Card, Rail } from "@tenfoot-stream/ui";
 import Link from "next/link";
-import { pageOf, pictureOf, type Row } from "./shows";
+import { pageOf } from "./pageOf";
 
 export function Rows({ rows }: { rows: Row[] }) {
     return (
@@ -17,7 +18,7 @@ export function Rows({ rows }: { rows: Row[] }) {
                             href={pageOf(show)}
                             linkAs={Link}
                             title={show.title}
-                            image={pictureOf(show)}
+                            image={show.image}
                             detail={detail}
                         />
                     ))}

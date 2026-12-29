@@ -29,10 +29,10 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Add the "use client" mark to the built `packages/ui`, so a Next.js page can import the library without it ([#31](https://github.com/pisethTang/tenfoot-stream/pull/31)). `Rows.tsx` keeps its own mark, because it hands Next.js's `Link` to Card.
   - [x] Let Card and Hero use Next.js's own link, with a new `linkAs` setting, so a click no longer reloads the whole page ([#29](https://github.com/pisethTang/tenfoot-stream/pull/29)).
   - [x] After Back, put the keyboard focus on the Card that was opened, so someone using a keyboard keeps their place in the row ([#33](https://github.com/pisethTang/tenfoot-stream/pull/33)).
-  - [ ] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen.
-  - [ ] Move around the TV screen with the arrow keys and OK, using `packages/focus`.
+  - [x] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen ([#35](https://github.com/pisethTang/tenfoot-stream/pull/35)). Start it with `pnpm dev:tv`. The sidebar of the plan comes when there is a second screen to go to.
+  - [ ] Move around the TV screen with the arrow keys and OK, using `packages/focus`. For now, only left and right work, inside a row. The Back key of a Samsung remote needs its own code.
   - [ ] Add the video player to `packages/catalogue-ui`, and open it from both apps.
-  - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of `apps/web` already run (#28). Start with a browser test for Back (#33), which the PR checks don't cover yet.
+  - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of both already run (#28, #35). Start with a browser test for Back (#33), which the PR checks don't cover yet.
 
 - [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
 
@@ -74,7 +74,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Print the ratio, and the count for each component: `pnpm reuse`.
   - [x] Let the script take a folder as an option, and run it on a second repo.
 
-  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet.
+  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet. With `apps/tv` (#35), this repo is at 1.00 and both together at 1.67.
 
 - [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 

@@ -1,0 +1,23 @@
+import { allShows } from "@tenfoot-stream/sample-shows";
+import { useSyncExternalStore } from "react";
+import { HomeScreen } from "./HomeScreen";
+import { pageOf } from "./pageOf";
+import { ShowScreen } from "./ShowScreen";
+
+export function App() {
+    const address = useSyncExternalStore(listenToAddress, () => location.hash);
+    const openShow = allShows.find((show) => pageOf(show) === address);
+
+    return (
+        <main>
+            {/* The home screen stays in the page, so that Back returns to the same place in it. */}
+            <HomeScreen hidden={Boolean(openShow)} />
+            {openShow && <ShowScreen show={openShow} />}
+        </main>
+    );
+}
+
+function listenToAddress(onChange: () => void) {
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+}

@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tenfoot-stream/catalogue-ui": "workspace:*",
+    "@tenfoot-stream/sample-shows": "workspace:*",
     "@tenfoot-stream/ui": "workspace:*",
     "next": "^16.5.3",
     "react": "^19.3.1",

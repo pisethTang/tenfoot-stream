@@ -40,13 +40,13 @@
 
 .tenfoot-card-title {
     margin-top: 8px;
-    font-size: 16px;
+    font-size: var(--card-title-size);
     font-weight: 600;
 }
 
 .tenfoot-card-detail {
     margin-top: 4px;
-    font-size: 14px;
+    font-size: var(--card-detail-size);
 }
 
 .tenfoot-card:hover .tenfoot-card-title {
@@ -54,6 +54,6 @@
 }
 
 .tenfoot-card:focus-visible {
-    outline: 4px solid var(--focus-ring-color);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 4px;
 }
