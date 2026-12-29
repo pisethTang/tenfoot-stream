@@ -26,7 +26,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [x] Create `packages/catalogue-ui` with the Hero ([#27](https://github.com/pisethTang/tenfoot-stream/pull/27)).
   - [x] Create `apps/web` (Next.js) and show the home screen with sample shows ([#28](https://github.com/pisethTang/tenfoot-stream/pull/28)). Start it with `pnpm dev:web`.
-  - [ ] Add the "use client" mark to the built `packages/ui`. Next.js runs components on the server unless they have that mark, so for now every file in `apps/web` that imports the library needs it.
+  - [x] Add the "use client" mark to the built `packages/ui`, so a Next.js page can import the library without it ([#31](https://github.com/pisethTang/tenfoot-stream/pull/31)). `Rows.tsx` keeps its own mark, because it hands Next.js's `Link` to Card.
   - [x] Let Card and Hero use Next.js's own link, with a new `linkAs` setting, so a click no longer reloads the whole page ([#29](https://github.com/pisethTang/tenfoot-stream/pull/29)).
   - [ ] After Back, put the keyboard focus on the Card that was opened. For now it starts again at the top of the main part, so someone using a keyboard loses their place in the row.
   - [ ] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen.
