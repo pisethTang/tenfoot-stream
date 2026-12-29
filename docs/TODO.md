@@ -11,13 +11,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ## Open
 
-- [ ] **Check SkipLink on the live seth-tang.me** (added 29 Dec, waits until the site opens again): the new version is deployed, but the domain doesn't lead to the site at the moment.
-
-  > **Why:** so far, SkipLink has only been checked on a local build of the site. Only the live site shows that visitors get it.
-
-  - [ ] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen.
-  - [ ] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)).
-
 ### Part 3: the apps
 
 - [ ] **11. First web and TV screens** (added 27 Dec): build the home screen (a large banner with rows of shows) in `apps/web` and `apps/tv` from the library's parts. The banner (Hero) and the video player go into `packages/catalogue-ui`, which only these two apps use.
@@ -64,6 +57,24 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **Check SkipLink on the live seth-tang.me** (added 29 Dec): the new version was deployed while the domain didn't lead to the site.
+
+  > **Why:** so far, SkipLink has only been checked on a local build of the site. Only the live site shows that visitors get it.
+
+  - [x] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen (29 Dec: works in Chromium, Firefox and WebKit).
+  - [x] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)): it passed.
+
+- [x] **15. Use every component in a real screen** (added 29 Dec): raise the reuse number with features that the website needs.
+
+  > **Why:** Dialog and Tabs weren't used anywhere, and a component that nobody uses isn't proven to work. The number can also be raised by copying code, which makes the code worse, so there are two goals: no component at 0, and 2 or more on average in this repo.
+
+  - [x] Show page: a button that adds the show to "My list" ([#36](https://github.com/pisethTang/tenfoot-stream/pull/36)).
+  - [x] Show page: tabs with similar shows and details.
+  - [x] Home screen: a "My list" row, with a dialog that asks before clearing it.
+  - [x] Run `pnpm reuse` again.
+
+  > **Result (29 Dec):** 2.33 in this repo, from 14 uses (Button 4, Card 4, Rail 3, Dialog, SkipLink and Tabs 1 each). Together with seth-tang.me it is 3.00.
 
 - [x] **10. Script that measures reuse** (added 27 Dec): divide how many times components are used by how many components there are. Write it so that it can run on another repo too.
 
