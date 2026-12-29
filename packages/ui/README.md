@@ -23,6 +23,19 @@ import "@tenfoot-stream/ui/style.css";
 </main>
 ```
 
+## Use with Next.js
+
+Put `"use client"` at the top of each file that imports the library, and give Card the link of Next.js. A click then opens the page without loading the whole site again.
+
+```tsx
+"use client";
+
+import { Card } from "@tenfoot-stream/ui";
+import Link from "next/link";
+
+<Card linkAs={Link} href="/titles/the-long-reef" title="The Long Reef" image="/reef.jpg" />
+```
+
 ## Change the look
 
 Set the CSS variables in your own CSS, loaded after `style.css`:

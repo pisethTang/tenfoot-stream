@@ -3,6 +3,7 @@
 "use client";
 
 import { Card, Rail } from "@tenfoot-stream/ui";
+import Link from "next/link";
 import { pageOf, pictureOf, type Row } from "./shows";
 
 export function Rows({ rows }: { rows: Row[] }) {
@@ -14,6 +15,7 @@ export function Rows({ rows }: { rows: Row[] }) {
                         <Card
                             key={show.slug}
                             href={pageOf(show)}
+                            linkAs={Link}
                             title={show.title}
                             image={pictureOf(show)}
                             detail={detail}
