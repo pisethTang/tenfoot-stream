@@ -1,21 +1,21 @@
 import type { Show } from "@tenfoot-stream/sample-shows";
-import { Button } from "@tenfoot-stream/ui";
+import { Button, ButtonLink } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
 import { watchPageOf } from "./pageOf";
 
 export function ShowScreen({ show }: { show: Show }) {
-    const watchLink = useRef<HTMLAnchorElement>(null);
+    const screen = useRef<HTMLElement>(null);
 
     // Something always needs the focus. See HomeScreen.
-    useEffect(() => watchLink.current?.focus(), []);
+    useEffect(() => screen.current?.querySelector("a")?.focus(), []);
 
     return (
-        <article className="show-screen">
+        <article ref={screen} className="show-screen">
             <div className="show-text">
                 <h1>{show.title}</h1>
                 <p>{show.description}</p>
                 <div className="show-actions">
-                    <a ref={watchLink} href={watchPageOf(show)} className="watch-link">Watch</a>
+                    <ButtonLink href={watchPageOf(show)}>Watch</ButtonLink>
                     <Button className="quiet-button" onClick={() => history.back()}>Back</Button>
                 </div>
             </div>

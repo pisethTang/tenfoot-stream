@@ -85,21 +85,6 @@ body {
     margin-top: 48px;
 }
 
-/* A link, because it opens a screen. It looks like a Button. */
-.watch-link {
-    padding: var(--button-padding);
-    background: var(--button-background);
-    color: var(--button-text);
-    border-radius: var(--button-radius);
-    font-size: var(--button-text-size);
-    text-decoration: none;
-}
-
-.watch-link:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
-    outline-offset: 4px;
-}
-
 /* A button for something other than the main action. */
 .quiet-button {
     --button-background: #334155;

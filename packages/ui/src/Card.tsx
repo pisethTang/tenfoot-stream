@@ -1,9 +1,8 @@
-import type { ComponentPropsWithoutRef, ComponentType } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 import "./Card.css";
+import type { WithLinkAs } from "./linkAs";
 
-type LinkProps = ComponentPropsWithoutRef<"a"> & { href: string };
-
-type CardProps = Omit<ComponentPropsWithoutRef<"a">, "children" | "href" | "title"> & {
+type CardProps = Omit<ComponentPropsWithoutRef<"a">, "children" | "href" | "title"> & WithLinkAs & {
     /** The page this card opens. */
     href: string;
     /** The name of the film or show. */
@@ -12,11 +11,6 @@ type CardProps = Omit<ComponentPropsWithoutRef<"a">, "children" | "href" | "titl
     image: string;
     /** A few words under the title, such as "Live now" or "24 min left". */
     detail?: string;
-    /**
-     * The link component of your framework, such as `Link` from `next/link`. It opens the page without
-     * loading the whole site again. Leave it out for a plain link.
-     */
-    linkAs?: "a" | ComponentType<LinkProps>;
 };
 
 /**

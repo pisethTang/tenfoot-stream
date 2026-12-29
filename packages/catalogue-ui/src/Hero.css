@@ -68,22 +68,7 @@
 }
 
 .tenfoot-hero-link {
-    display: inline-block;
-    padding: var(--button-padding);
-    background: var(--button-background);
-    color: var(--button-text);
-    border-radius: var(--button-radius);
-    font-size: var(--hero-link-size, 20px);
-    text-decoration: none;
-}
-
-.tenfoot-hero-link:hover {
-    text-decoration: underline;
-}
-
-.tenfoot-hero-link:focus-visible {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
-    outline-offset: 4px;
+    --button-text-size: var(--hero-link-size, 20px);
 }
 
 /* On small screens the picture goes above the text. */

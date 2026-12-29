@@ -10,7 +10,7 @@ type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 
 /**
  * Does something on the current page, such as playing a video.
- * To go to another page, use a link instead.
+ * To go to another page, use ButtonLink instead.
  */
 export function Button({ size = "medium", className = "", ...rest }: ButtonProps) {
     return (

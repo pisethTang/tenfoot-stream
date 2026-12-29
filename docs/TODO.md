@@ -26,7 +26,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Move around the TV screen with the arrow keys and OK, using `packages/focus` ([#37](https://github.com/pisethTang/tenfoot-stream/pull/37)). The Back key of a Samsung remote has its own code, because the TV leaves the work to the app. LG TVs do it themselves.
   - [x] Add the video player to `packages/catalogue-ui`, and open it from both apps ([#38](https://github.com/pisethTang/tenfoot-stream/pull/38)). Every show plays the same film for now.
   - [x] Host our own video files ([#39](https://github.com/pisethTang/tenfoot-stream/pull/39)). They are in `packages/sample-shows/video`, and go online together with Storybook.
-  - [ ] Add a link that looks like a Button to `packages/ui`. The Hero, the website and the TV app each have their own copy of that style.
+  - [x] Add a link that looks like a Button to `packages/ui`: ButtonLink ([#41](https://github.com/pisethTang/tenfoot-stream/pull/41)). It replaces three copies of that style, in the Hero, the website and the TV app.
   - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
   - [ ] In the same step, make the Play and Pause keys of the remote work. A Samsung TV only sends them to an app that asks for them first.
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
@@ -89,7 +89,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Print the ratio, and the count for each component: `pnpm reuse`.
   - [x] Let the script take a folder as an option, and run it on a second repo.
 
-  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet. With `apps/tv` (#35), this repo is at 1.00 and both together at 1.67. With the video player (#38), this repo is at 3.50 and both together at 4.17, but 7 of the 21 uses here are the Buttons inside the player.
+  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet. With `apps/tv` (#35), this repo is at 1.00 and both together at 1.67. With the video player (#38), this repo is at 3.50 and both together at 4.17, but 7 of the 21 uses here are the Buttons inside the player. With ButtonLink (#41), this repo is at 3.43: 24 uses of 7 components.
 
 - [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 
