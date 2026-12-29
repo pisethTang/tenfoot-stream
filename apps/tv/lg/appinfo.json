@@ -1,0 +1,13 @@
+{
+  "id": "io.github.pisethtang.tenfoot",
+  "version": "0.1.0",
+  "vendor": "tenfoot-stream",
+  "type": "web",
+  "main": "index.html",
+  "title": "tenfoot-stream",
+  "icon": "icon.png",
+  "largeIcon": "icon-large.png",
+  "iconColor": "#0b1120",
+  "resolution": "1920x1080",
+  "requiredACG": []
+}

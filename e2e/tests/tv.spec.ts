@@ -3,8 +3,11 @@ import { expect, expectNoAxeViolations, test, videoTime } from "./test";
 
 // These tests only press the keys that a remote has. The OK key is Enter.
 
+/** The built app, opened from its files. A TV does the same. */
+const APP = new URL("../../apps/tv/dist/index.html", import.meta.url).href;
+
 test("every show can be reached with the arrow keys", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(APP);
     const links = page.getByRole("link");
     await expect(links.first()).toBeFocused();
 
@@ -21,7 +24,7 @@ test("every show can be reached with the arrow keys", async ({ page }) => {
 });
 
 test("the focused item is never in the outer 5% of the screen, which some TVs cut off", async ({ page }) => {
-    await page.goto("/");
+    await page.goto(APP);
     await expect(page.getByRole("link").first()).toBeFocused();
 
     for (const key of ["ArrowDown", ...Array(9).fill("ArrowRight"), "ArrowDown", ...Array(9).fill("ArrowRight"), "ArrowDown"]) {
@@ -39,25 +42,26 @@ test("Samsung's Back key returns to the same Card, and closes the app on the hom
     await page.addInitScript(() => {
         // A stand-in for the function that only exists on a Samsung TV.
         const app = { exit: () => (document.title = "closed") };
-        Object.assign(window, { tizen: { application: { getCurrentApplication: () => app } } });
+        const tizen = { application: { getCurrentApplication: () => app }, tvinputdevice: { registerKey() {} } };
+        Object.assign(window, { tizen });
     });
-    await page.goto("/");
+    await page.goto(APP);
     await expect(page.getByRole("link").first()).toBeFocused();
     for (const key of ["ArrowDown", "ArrowDown", "ArrowRight", "ArrowRight"]) await page.keyboard.press(key);
     const opened = await focusedLink(page);
 
     await page.keyboard.press("Enter");
     await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
-    await pressSamsungKey(page, 10009);
+    await pressRemoteKey(page, 10009);
     await expect.poll(() => focusedLink(page)).toBe(opened);
     await expect(page).not.toHaveTitle("closed");
 
-    await pressSamsungKey(page, 10009);
+    await pressRemoteKey(page, 10009);
     await expect(page).toHaveTitle("closed");
 });
 
 test("a video can be watched with only a remote", async ({ page }) => {
-    await page.goto("/#/titles/night-harbour");
+    await page.goto(`${APP}#/titles/night-harbour`);
     await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
     await page.keyboard.press("Enter");
 
@@ -87,9 +91,47 @@ test("a video can be watched with only a remote", async ({ page }) => {
     await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
 });
 
-for (const path of ["/", "/#/titles/the-long-reef", "/#/watch/the-long-reef"]) {
-    test(`${path} has no accessibility mistakes that axe can find`, async ({ page }) => {
-        await page.goto(path);
+test("the play, pause, rewind and forward keys of the remote work", async ({ page }) => {
+    await page.addInitScript(() => {
+        // A stand-in for a Samsung TV whose remote has no forward key.
+        const names: string[] = [];
+        const registerKey = (name: string) => {
+            if (name === "MediaFastForward") throw new Error("InvalidValuesError");
+            names.push(name);
+        };
+        Object.assign(window, { names, tizen: { tvinputdevice: { registerKey } } });
+    });
+    await page.goto(`${APP}#/watch/tall-forest`);
+    expect(await page.evaluate(() => (window as unknown as { names: string[] }).names)).toEqual([
+        "MediaPlay",
+        "MediaPause",
+        "MediaPlayPause",
+        "MediaRewind",
+    ]);
+
+    const [play, pause] = [page.getByRole("button", { name: "Play" }), page.getByRole("button", { name: "Pause" })];
+    await pressRemoteKey(page, 415);
+    await expect(pause).toBeVisible();
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    await pressRemoteKey(page, 19);
+    await expect(play).toBeVisible();
+
+    await pressRemoteKey(page, 417);
+    await pressRemoteKey(page, 417);
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(20);
+    await pressRemoteKey(page, 412);
+    await expect.poll(() => videoTime(page)).toBeLessThan(15);
+
+    await pressRemoteKey(page, 10252);
+    await expect(pause).toBeVisible();
+    await pressRemoteKey(page, 10252);
+    await expect(play).toBeVisible();
+});
+
+for (const screen of ["#", "#/titles/the-long-reef", "#/watch/the-long-reef"]) {
+    test(`${screen} has no accessibility mistakes that axe can find`, async ({ page }) => {
+        await page.goto(APP + screen);
         await expect(page.locator(":focus")).toBeVisible();
         await expectNoAxeViolations(page);
     });
@@ -102,8 +144,8 @@ const focusedLink = (page: Page) =>
         return `${[...document.querySelectorAll("a")].indexOf(focused as HTMLAnchorElement)}: ${focused.textContent}`;
     });
 
-/** Playwright has no name for the keys of a Samsung remote, so this sends their number. */
-const pressSamsungKey = (page: Page, keyCode: number) =>
+/** Playwright has no name for the extra keys of a remote, so this sends their number. */
+const pressRemoteKey = (page: Page, keyCode: number) =>
     page.evaluate((code) => {
         const event = new KeyboardEvent("keydown", { bubbles: true, cancelable: true });
         Object.defineProperty(event, "keyCode", { value: code });

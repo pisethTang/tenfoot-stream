@@ -102,8 +102,7 @@ const shows = {
 export const sampleVideo = {
     // The files are in ../video. The Storybook workflow puts them online with every merge into main.
     src: "https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/master.m3u8",
-    /** The file is in apps/web/public/captions. */
-    captions: "/captions/tears-of-steel.en.vtt",
+    captions: "https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/en.vtt",
     credit: "Sample video: the first minute of Tears of Steel, (CC) Blender Foundation | mango.blender.org",
 };
 

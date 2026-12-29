@@ -1,7 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const WEB = "http://127.0.0.1:4310";
-const TV = "http://127.0.0.1:4320";
 
 export default defineConfig({
     testDir: "tests",
@@ -19,12 +18,9 @@ export default defineConfig({
         {
             name: "tv",
             testMatch: "tv.spec.ts",
-            use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 }, baseURL: TV },
+            use: { ...devices["Desktop Chrome"], viewport: { width: 1920, height: 1080 } },
         },
     ],
-    // The built apps, so build them first.
-    webServer: [
-        { command: "pnpm --filter web exec next start -H 127.0.0.1 -p 4310", url: WEB },
-        { command: "pnpm --filter tv exec vite preview --host 127.0.0.1 --port 4320 --strictPort", url: TV },
-    ],
+    // The built website, so build it first. The TV app needs no server.
+    webServer: { command: "pnpm --filter web exec next start -H 127.0.0.1 -p 4310", url: WEB },
 });

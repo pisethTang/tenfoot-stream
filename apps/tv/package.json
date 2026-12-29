@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "package": "node package.mjs && pnpm --package=@webos-tools/cli@3.2.6 dlx ares-package --no-minify packages/lg --outdir packages",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

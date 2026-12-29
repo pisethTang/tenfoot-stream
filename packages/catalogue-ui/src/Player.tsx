@@ -16,7 +16,7 @@ type PlayerProps = {
     detail?: string;
     /** The address of the video: an HLS stream (.m3u8) or a video file. */
     src: string;
-    /** The address of the English captions, a .vtt file. */
+    /** The address of the English captions, a .vtt file. Another site has to allow it, with a CORS header. */
     captions?: string;
     /** Adds a button for the full screen. A TV app fills the screen already. */
     fullScreen?: boolean;
@@ -120,6 +120,8 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, star
                 ref={videoRef}
                 autoPlay
                 playsInline
+                // Without this, the browser refuses captions from another site, even if that site allows it.
+                crossOrigin="anonymous"
                 className="tenfoot-player-video"
                 onPointerUp={playWithMouse}
                 onPlay={() => setPaused(false)}

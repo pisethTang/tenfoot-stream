@@ -27,8 +27,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Add the video player to `packages/catalogue-ui`, and open it from both apps ([#38](https://github.com/pisethTang/tenfoot-stream/pull/38)). Every show plays the same film for now.
   - [x] Host our own video files ([#39](https://github.com/pisethTang/tenfoot-stream/pull/39)). They are in `packages/sample-shows/video`, and go online together with Storybook.
   - [x] Add a link that looks like a Button to `packages/ui`: ButtonLink ([#41](https://github.com/pisethTang/tenfoot-stream/pull/41)). It replaces three copies of that style, in the Hero, the website and the TV app.
-  - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
-  - [ ] In the same step, make the Play and Pause keys of the remote work. A Samsung TV only sends them to an app that asks for them first.
+  - [x] Package the TV app for LG and Samsung with `pnpm package:tv` ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). The packaged app works from its files in Chromium 94, the browser of these TVs.
+  - [x] Make the play, pause, rewind and forward keys of the remote work ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). A Samsung TV only sends them to an app that asks for them first.
+  - [ ] Run the package in [LG's simulator](../apps/tv/README.md#lg). Its download asks for a licence to be accepted, so a person has to do it.
+  - [ ] Run it on a real TV, and measure that a move takes less than 100 ms ([requirements](requirements.md)). In Chromium 94 on a computer slowed down 6 times, the slowest of 49 moves took 33 ms. A Samsung TV also needs a certificate, made with a Samsung account.
+  - [ ] Play a video in Safari, on a Mac or an iPhone. The tests use WebKit for Linux, which has other video code.
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
 
 - [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.

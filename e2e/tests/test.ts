@@ -1,9 +1,17 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { extname } from "node:path";
 
 const VIDEO_FILES = new URL("../../packages/sample-shows/video/", import.meta.url);
 const VIDEO_SITE = /^https:\/\/pisethtang\.github\.io\/tenfoot-stream\/video\/(.+)$/;
+
+const CONTENT_TYPES: Record<string, string> = {
+    ".m3u8": "application/vnd.apple.mpegurl",
+    ".m4s": "video/iso.segment",
+    ".mp4": "video/mp4",
+    ".vtt": "text/vtt",
+};
 
 type VideoSite = {
     /** While true, the video can't be reached, as with a broken connection. */
@@ -21,7 +29,7 @@ export const test = base.extend<{ videoSite: VideoSite; noErrors: void }>({
                 const [, file] = VIDEO_SITE.exec(route.request().url())!;
                 await route.fulfill({
                     body: await readFile(new URL(file!, VIDEO_FILES)),
-                    contentType: file!.endsWith(".m3u8") ? "application/vnd.apple.mpegurl" : "video/mp4",
+                    contentType: CONTENT_TYPES[extname(file!)],
                     headers: { "access-control-allow-origin": "*" },
                 });
             });

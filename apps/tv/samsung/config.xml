@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
+        id="https://github.com/pisethTang/tenfoot-stream" version="0.1.0" viewmodes="maximized">
+    <name>tenfoot-stream</name>
+    <!-- 7.0 is the system of Samsung TVs from 2023. See docs/adr.md. -->
+    <tizen:application id="tenfoottv1.tenfoot" package="tenfoottv1" required_version="7.0"/>
+    <tizen:profile name="tv-samsung"/>
+    <content src="index.html"/>
+    <icon src="icon.png"/>
+    <!-- The only site that the app may load from: the one with the video. -->
+    <access origin="https://pisethtang.github.io" subdomains="false"/>
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <!-- For the play and pause keys of the remote. -->
+    <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>
+    <!-- The app is used with the arrow keys, so it needs no mouse pointer. -->
+    <tizen:setting pointing-device-support="disable"/>
+</widget>

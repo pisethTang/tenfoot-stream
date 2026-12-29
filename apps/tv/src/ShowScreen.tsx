@@ -1,7 +1,7 @@
 import type { Show } from "@tenfoot-stream/sample-shows";
 import { Button, ButtonLink } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
-import { watchPageOf } from "./pageOf";
+import { pictureOf, watchPageOf } from "./pageOf";
 
 export function ShowScreen({ show }: { show: Show }) {
     const screen = useRef<HTMLElement>(null);
@@ -19,7 +19,7 @@ export function ShowScreen({ show }: { show: Show }) {
                     <Button className="quiet-button" onClick={() => history.back()}>Back</Button>
                 </div>
             </div>
-            <img alt="" src={show.image} className="show-picture" />
+            <img alt="" src={pictureOf(show)} className="show-picture" />
         </article>
     );
 }
