@@ -25,7 +25,7 @@ import "@tenfoot-stream/ui/style.css";
 
 ## Use with Next.js
 
-Put `"use client"` at the top of each file that imports the library, and give Card the link of Next.js. A click then opens the page without loading the whole site again.
+You can import the components in any page. Give Card the link of Next.js, and a click opens the page without loading the whole site again. A file that does this needs `"use client"` at the top, because Next.js can't send `Link` from the server to the browser.
 
 ```tsx
 "use client";

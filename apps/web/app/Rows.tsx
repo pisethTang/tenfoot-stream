@@ -1,5 +1,5 @@
-// Next.js runs components on the server unless their file says "use client".
-// Rail and Card react to key presses and failed pictures, which only happen in the browser.
+// Card gets Next.js's Link here, and Next.js can't send a component from the server to the browser.
+// "use client" makes this whole file run in the browser too, so nothing has to be sent.
 "use client";
 
 import { Card, Rail } from "@tenfoot-stream/ui";
