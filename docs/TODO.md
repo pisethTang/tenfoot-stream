@@ -18,17 +18,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen.
   - [ ] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)).
 
-### Part 2: the rest of the library
-
-- [ ] **10. Script that measures reuse** (added 27 Dec): divide how many times components are used by how many components there are. Write it so that it can run on another repo too.
-
-  > **Why:** it shows with a number whether components are reused or only written. A ratio near 1 means that almost every component is used once.
-
-  - [ ] Count the components that `packages/ui` exports.
-  - [ ] Count how many times other code uses each one.
-  - [ ] Print the ratio, and the count for each component.
-  - [ ] Let the script take a folder as an option, and run it on a second repo.
-
 ### Part 3: the apps
 
 - [ ] **11. First web and TV screens** (added 27 Dec): build the home screen (a large banner with rows of shows) in `apps/web` and `apps/tv` from the library's parts. The banner (Hero) and the video player go into `packages/catalogue-ui`, which only these two apps use.
@@ -73,6 +62,17 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **10. Script that measures reuse** (added 27 Dec): divide how many times components are used by how many components there are. Write it so that it can run on another repo too.
+
+  > **Why:** it shows with a number whether components are reused or only written. A ratio near 1 means that almost every component is used once.
+
+  - [x] Count the components that `packages/ui` exports ([#26](https://github.com/pisethTang/tenfoot-stream/pull/26)).
+  - [x] Count how many times other code uses each one. Tests, stories and commented-out code don't count.
+  - [x] Print the ratio, and the count for each component: `pnpm reuse`.
+  - [x] Let the script take a folder as an option, and run it on a second repo.
+
+  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It is 0 in this repo until item 11 adds the apps.
 
 - [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 
