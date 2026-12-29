@@ -25,12 +25,13 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** the same Card has to work with a mouse on a laptop and with a remote from a sofa, which is a hard test of reuse. Keeping the player in its own package means other sites that install `ui` don't download one they never use.
 
   - [x] Create `packages/catalogue-ui` with the Hero ([#27](https://github.com/pisethTang/tenfoot-stream/pull/27)).
-  - [ ] Create `apps/web` (Next.js) and show the home screen with sample shows.
+  - [x] Create `apps/web` (Next.js) and show the home screen with sample shows ([#28](https://github.com/pisethTang/tenfoot-stream/pull/28)). Start it with `pnpm dev:web`.
+  - [ ] Add the "use client" mark to the built `packages/ui`. Next.js runs components on the server unless they have that mark, so for now every file in `apps/web` that imports the library needs it.
   - [ ] Let Card use Next.js's own link. Card is a plain link for now, so a click reloads the whole page.
   - [ ] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen.
   - [ ] Move around the TV screen with the arrow keys and OK, using `packages/focus`.
   - [ ] Add the video player to `packages/catalogue-ui`, and open it from both apps.
-  - [ ] Run the typecheck, tests and build of both apps on every PR.
+  - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of `apps/web` already run (#28).
 
 - [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
 
@@ -72,7 +73,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Print the ratio, and the count for each component: `pnpm reuse`.
   - [x] Let the script take a folder as an option, and run it on a second repo.
 
-  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It is 0 in this repo until item 11 adds the apps.
+  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each).
 
 - [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 

@@ -16,9 +16,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The apps use the built library, so it has to be built before they are checked.
+      - run: pnpm --filter @tenfoot-stream/ui build
       - run: pnpm -r typecheck
       - run: pnpm --filter @tenfoot-stream/ui test
-      - run: pnpm --filter @tenfoot-stream/ui build
+      - run: pnpm --filter web build
       - run: pnpm test:scripts
   
 

@@ -1,0 +1,100 @@
+:root {
+    --page-background: #0b1120;
+    --page-text: #f8fafc;
+
+    /* The library's variables */
+    --focus-ring-color: #ffffff;
+    --rail-item-width: 240px;
+}
+
+body {
+    margin: 0;
+    background: var(--page-background);
+    color: var(--page-text);
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* It gets the focus from the skip link, and isn't something to press. */
+main:focus {
+    outline: none;
+}
+
+.site-header {
+    padding: 16px 32px;
+}
+
+.site-name {
+    color: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.site-name:hover {
+    text-decoration: underline;
+}
+
+.site-name:focus-visible {
+    outline: 4px solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
+
+/* The Rail adds 12px of its own, so its titles line up with the hero's text.
+   Nothing on the right: the rows run to the edge of the screen. */
+.rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0 24px 20px;
+}
+
+.title-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.title-picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.site-footer {
+    padding: 24px 32px;
+    font-size: 14px;
+}
+
+/* Only for screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    :root {
+        --rail-item-width: 180px;
+    }
+
+    .site-header,
+    .site-footer {
+        padding: 16px;
+    }
+
+    .rows {
+        padding: 16px 0 16px 4px;
+    }
+
+    .title-page {
+        padding: 0 16px 24px;
+    }
+}
