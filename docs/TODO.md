@@ -22,7 +22,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
   - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)). Later fixed for Firefox, which passed over the first button after the jump ([#20](https://github.com/pisethTang/tenfoot-stream/pull/20)).
   - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
-  - [ ] Tabs
+  - [x] Tabs ([#21](https://github.com/pisethTang/tenfoot-stream/pull/21)).
   - [ ] Rail, with an option to switch off its arrow keys
 
 - [ ] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.

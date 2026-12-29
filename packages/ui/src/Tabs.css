@@ -1,0 +1,35 @@
+.tenfoot-tabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.tenfoot-tabs-tab {
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* A line under the text, so the selected tab doesn't depend on colour. */
+.tenfoot-tabs-tab[aria-selected="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 8px;
+}
+
+/* No display here: it would show the panels that are hidden. */
+.tenfoot-tabs-panel {
+    margin-top: 16px;
+    border-radius: 8px;
+}
+
+.tenfoot-tabs-tab:focus-visible,
+.tenfoot-tabs-panel:focus-visible {
+    outline: 4px solid var(--focus-ring-color);
+    outline-offset: 4px;
+}
