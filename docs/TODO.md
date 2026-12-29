@@ -11,13 +11,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ## Open
 
-- [ ] **Check SkipLink on the live seth-tang.me** (added 29 Dec, waits until the site opens again): the new version is deployed, but the domain doesn't lead to the site at the moment.
-
-  > **Why:** so far, SkipLink has only been checked on a local build of the site. Only the live site shows that visitors get it.
-
-  - [x] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen (29 Dec: works in Chromium, Firefox and WebKit).
-  - [ ] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)).
-
 ### Part 3: the apps
 
 - [ ] **11. First web and TV screens** (added 27 Dec): build the home screen (a large banner with rows of shows) in `apps/web` and `apps/tv` from the library's parts. The banner (Hero) and the video player go into `packages/catalogue-ui`, which only these two apps use.
@@ -64,6 +57,13 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **Check SkipLink on the live seth-tang.me** (added 29 Dec): the new version was deployed while the domain didn't lead to the site.
+
+  > **Why:** so far, SkipLink has only been checked on a local build of the site. Only the live site shows that visitors get it.
+
+  - [x] When the site opens again, press Tab and Enter on it, on a wide and a narrow screen (29 Dec: works in Chromium, Firefox and WebKit).
+  - [x] Run the site's smoke test again (`smoke` in its [deploy run](https://github.com/pisethTang/Personal_Site/actions/runs/52461947033)): it passed.
 
 - [x] **15. Use every component in a real screen** (added 29 Dec): raise the reuse number with features that the website needs.
 
