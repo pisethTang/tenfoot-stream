@@ -4,7 +4,7 @@
 import { moreLike, type Show } from "@tenfoot-stream/sample-shows";
 import { Card, Tabs } from "@tenfoot-stream/ui";
 import Link from "next/link";
-import { pageOf } from "../../pageOf";
+import { pageOf } from "../../../pageOf";
 
 export function ShowTabs({ show }: { show: Show }) {
     const similar = (

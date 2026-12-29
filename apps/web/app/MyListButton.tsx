@@ -8,7 +8,7 @@ export function MyListButton({ slug }: { slug: string }) {
     const isInList = slugs.includes(slug);
 
     return (
-        <Button size="large" onClick={() => (isInList ? remove(slug) : add(slug))}>
+        <Button className="quiet-button" onClick={() => (isInList ? remove(slug) : add(slug))}>
             {isInList ? "Remove from My list" : "Add to My list"}
         </Button>
     );

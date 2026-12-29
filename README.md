@@ -11,7 +11,7 @@ pnpm dev:web   # http://localhost:3000
 pnpm dev:tv    # http://localhost:5173, best in a window of 1920 x 1080
 ```
 
-The shows and their pictures are made up.
+The shows and their pictures are made up. Each one plays the same film, [Tears of Steel](https://mango.blender.org) by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), from a public demo server.
 
 ## What is where
 
@@ -20,7 +20,7 @@ The shows and their pictures are made up.
 | `apps/web` | The website, built with Next.js |
 | `apps/tv` | The TV app, built with Vite for the browser in Samsung and LG TVs from 2023 |
 | `packages/ui` | The component library, published as [`@tenfoot-stream/ui`](https://www.npmjs.com/package/@tenfoot-stream/ui) |
-| `packages/catalogue-ui` | Components that only the web and TV apps use |
+| `packages/catalogue-ui` | Components that only the web and TV apps use: the banner and the video player |
 | `packages/focus` | Moves the focus on the TV screen with the arrow keys of the remote |
 | `packages/sample-shows` | The made-up shows, until there is an API |
 | `docs` | [Architecture](docs/architecture/architecture.md) and the [TODO list](docs/TODO.md) |

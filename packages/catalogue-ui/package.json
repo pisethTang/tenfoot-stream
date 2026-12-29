@@ -10,6 +10,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@tenfoot-stream/ui": "workspace:*",
+    "hls.js": "^1.7.5"
+  },
   "peerDependencies": {
     "react": "^19.0.0"
   },

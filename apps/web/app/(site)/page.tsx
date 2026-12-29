@@ -1,9 +1,9 @@
 import { Hero } from "@tenfoot-stream/catalogue-ui";
 import { featured, rows } from "@tenfoot-stream/sample-shows";
 import Link from "next/link";
-import { MyListRow } from "./MyListRow";
-import { pageOf } from "./pageOf";
-import { Rows } from "./Rows";
+import { MyListRow } from "../MyListRow";
+import { pageOf } from "../pageOf";
+import { Rows } from "../Rows";
 
 export default function HomePage() {
     return (

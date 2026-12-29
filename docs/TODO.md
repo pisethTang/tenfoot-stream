@@ -24,8 +24,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] After Back, put the keyboard focus on the Card that was opened, so someone using a keyboard keeps their place in the row ([#33](https://github.com/pisethTang/tenfoot-stream/pull/33)).
   - [x] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen ([#35](https://github.com/pisethTang/tenfoot-stream/pull/35)). Start it with `pnpm dev:tv`. The sidebar of the plan comes when there is a second screen to go to.
   - [x] Move around the TV screen with the arrow keys and OK, using `packages/focus` ([#37](https://github.com/pisethTang/tenfoot-stream/pull/37)). The Back key of a Samsung remote has its own code, because the TV leaves the work to the app. LG TVs do it themselves.
+  - [x] Add the video player to `packages/catalogue-ui`, and open it from both apps ([#38](https://github.com/pisethTang/tenfoot-stream/pull/38)). Every show plays the same film for now.
+  - [ ] Host our own video files. The film comes from the public demo server of another company, which can change or stop it at any time.
+  - [ ] Add a link that looks like a Button to `packages/ui`. The Hero, the website and the TV app each have their own copy of that style.
   - [ ] Package the TV app for Samsung and LG, and try it on a TV or in its emulator. Measure there that a move takes less than 100 ms ([requirements](requirements.md)). On a computer slowed down 6 times, most moves take 35 to 47 ms, and a few that scroll the screen up to 174 ms.
-  - [ ] Add the video player to `packages/catalogue-ui`, and open it from both apps.
+  - [ ] In the same step, make the Play and Pause keys of the remote work. A Samsung TV only sends them to an app that asks for them first.
   - [ ] Run the typecheck, tests and build of both apps on every PR. The typecheck and build of both already run (#28, #35). Start with a browser test for Back (#33), which the PR checks don't cover yet.
 
 - [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
@@ -86,7 +89,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Print the ratio, and the count for each component: `pnpm reuse`.
   - [x] Let the script take a folder as an option, and run it on a second repo.
 
-  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet. With `apps/tv` (#35), this repo is at 1.00 and both together at 1.67.
+  > **Result (29 Dec):** 0.67 on seth-tang.me, from 4 uses (Button 3, SkipLink 1) of 6 components. It was 0 in this repo until item 11 added `apps/web`, and is now 0.50 (Card, Rail and SkipLink, once each). Both together: 7 uses, 1.17. Dialog and Tabs aren't used yet. With `apps/tv` (#35), this repo is at 1.00 and both together at 1.67. With the video player (#38), this repo is at 3.50 and both together at 4.17, but 7 of the 21 uses here are the Buttons inside the player.
 
 - [x] **9. CODEOWNERS file** (added 27 Dec): a file that lists who owns each folder. GitHub then asks the owner to review any PR that changes it.
 

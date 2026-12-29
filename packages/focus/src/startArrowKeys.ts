@@ -7,12 +7,12 @@ const DIRECTIONS: Record<string, Direction | undefined> = {
     ArrowDown: "down",
 };
 
-const CAN_FOCUS = ["a[href]", "button:not(:disabled)", "[tabindex]"]
+const CAN_FOCUS = ["a[href]", "button:not(:disabled)", "input:not(:disabled)", "[tabindex]"]
     .map((selector) => `${selector}:not([tabindex="-1"])`)
     .join(", ");
 
 /**
- * Moves the focus to the nearest link or button when an arrow key is pressed. Call the function it returns to stop.
+ * Moves the focus to the nearest link, button or input when an arrow key is pressed. Call the function it returns to stop.
  *
  * Something needs to have the focus first, so focus the main link of a screen when it opens.
  */
