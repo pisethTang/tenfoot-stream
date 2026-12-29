@@ -21,6 +21,7 @@ jobs:
       - run: pnpm -r typecheck
       - run: pnpm --filter @tenfoot-stream/ui test
       - run: pnpm --filter web build
+      - run: pnpm --filter tv build
       - run: pnpm test:scripts
   
 

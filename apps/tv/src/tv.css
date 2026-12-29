@@ -1,0 +1,89 @@
+/* Sizes are for a screen of 1920 x 1080, seen from a sofa. */
+:root {
+    --page-background: #0b1120;
+    --page-text: #f8fafc;
+
+    /* Some TVs cut off the edges of the picture, so 5% of the screen stays free on each side. */
+    --side-space: 96px;
+    --top-space: 54px;
+
+    /* The library's variables */
+    --button-padding: 16px 40px;
+    --card-radius: 12px;
+    --card-title-size: 28px;
+    --card-detail-size: 24px;
+    --focus-ring-color: #ffffff;
+    --focus-ring-width: 6px;
+    --rail-gap: 32px;
+    --rail-item-width: 400px;
+    --rail-title-size: 36px;
+
+    /* The Hero's */
+    --hero-height: 640px;
+    --hero-side-space: var(--side-space);
+    --hero-title-size: 72px;
+    --hero-description-size: 32px;
+    --hero-link-size: 28px;
+
+    color-scheme: dark;
+    /* Keeps the title of a row in view when the screen moves up or down to one of its Cards. */
+    scroll-padding: 120px 0 var(--top-space);
+}
+
+body {
+    margin: 0;
+    background: var(--page-background);
+    color: var(--page-text);
+    font-family: system-ui, sans-serif;
+}
+
+/* A remote can't drag a scrollbar. */
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* The Rail adds 12px of its own, so its titles line up with the hero's text. */
+.rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 32px 0 var(--top-space) calc(var(--side-space) - 12px);
+}
+
+.show-screen {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: var(--top-space) var(--side-space);
+}
+
+.show-text {
+    flex: 1;
+    font-size: 32px;
+    line-height: 1.5;
+}
+
+.show-text h1 {
+    margin: 0;
+    font-size: 72px;
+    line-height: 1.15;
+}
+
+.show-picture {
+    width: 1000px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--card-radius);
+}
+
+/* Only for screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

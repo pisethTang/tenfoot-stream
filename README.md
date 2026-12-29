@@ -1,22 +1,25 @@
 # tenfoot-stream
 A web and smart-TV streaming catalogue built from one codebase: remote-control navigation, platform adapters for Samsung and LG, HLS live and on-demand playback, a shared React/TypeScript component library, recommendation rows, and Playwright + axe tests. Uses Creative Commons and public-domain video.
 
-## Run the web app
+## Run the apps
 
 You need Node.js 22 and pnpm 10.
 
 ```sh
 pnpm install
-pnpm dev:web
+pnpm dev:web   # http://localhost:3000
+pnpm dev:tv    # http://localhost:5173, best in a window of 1920 x 1080
 ```
 
-Then open http://localhost:3000. The shows and their pictures are made up.
+The shows and their pictures are made up.
 
 ## What is where
 
 | Folder | What it is |
 | --- | --- |
 | `apps/web` | The website, built with Next.js |
+| `apps/tv` | The TV app, built with Vite for the browser in Samsung and LG TVs from 2023 |
 | `packages/ui` | The component library, published as [`@tenfoot-stream/ui`](https://www.npmjs.com/package/@tenfoot-stream/ui) |
 | `packages/catalogue-ui` | Components that only the web and TV apps use |
+| `packages/sample-shows` | The made-up shows, until there is an API |
 | `docs` | [Architecture](docs/architecture/architecture.md) and the [TODO list](docs/TODO.md) |

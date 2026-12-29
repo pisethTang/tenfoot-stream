@@ -1,8 +1,10 @@
-// Made-up shows, until there is an API. The pictures are in public/shows.
+// Made-up shows for both apps, until there is an API.
 export type Show = {
     slug: string;
     title: string;
     description: string;
+    /** The address of the picture. The files are in apps/web/public/shows. */
+    image: string;
 };
 
 export type Row = {
@@ -15,51 +17,61 @@ const shows = {
         slug: "the-long-reef",
         title: "The Long Reef",
         description: "Ten years under the water with the people who look after it, one season at a time.",
+        image: "/shows/the-long-reef.svg",
     },
     desert: {
         slug: "red-desert",
         title: "Red Desert",
         description: "Four strangers cross the same desert in the same week, and only two of them planned to.",
+        image: "/shows/red-desert.svg",
     },
     forest: {
         slug: "tall-forest",
         title: "Tall Forest",
         description: "A year in the life of one tree, and of everything that lives on it.",
+        image: "/shows/tall-forest.svg",
     },
     harbour: {
         slug: "night-harbour",
         title: "Night Harbour",
         description: "The harbour never closes. Neither does the small café where its night shift meets.",
+        image: "/shows/night-harbour.svg",
     },
     snow: {
         slug: "snow-line",
         title: "Snow Line",
         description: "A rescue team gets ready for winter in a town with one road out.",
+        image: "/shows/snow-line.svg",
     },
     river: {
         slug: "river-mouth",
         title: "River Mouth",
         description: "Three sisters come home to sell the family boat, and find that it still floats.",
+        image: "/shows/river-mouth.svg",
     },
     lake: {
         slug: "salt-lake",
         title: "Salt Lake",
         description: "What happens to a lake that disappears every summer, and to the birds that count on it.",
+        image: "/shows/salt-lake.svg",
     },
     island: {
         slug: "last-island",
         title: "Last Island",
         description: "The last lighthouse keeper on the coast gets a visitor who won't say why they came.",
+        image: "/shows/last-island.svg",
     },
     city: {
         slug: "city-after-rain",
         title: "City After Rain",
         description: "One taxi, one night and nine passengers who all know the driver's brother.",
+        image: "/shows/city-after-rain.svg",
     },
     train: {
         slug: "the-slow-train",
         title: "The Slow Train",
         description: "No plot and no hurry: a full day on a country line, seen from the front seat.",
+        image: "/shows/the-slow-train.svg",
     },
 } satisfies Record<string, Show>;
 
@@ -101,6 +113,3 @@ export const rows: Row[] = [
         ],
     },
 ];
-
-export const pageOf = (show: Show) => `/titles/${show.slug}`;
-export const pictureOf = (show: Show) => `/shows/${show.slug}.svg`;

@@ -1,0 +1,45 @@
+import { Hero } from "@tenfoot-stream/catalogue-ui";
+import { featured, rows } from "@tenfoot-stream/sample-shows";
+import { Card, Rail } from "@tenfoot-stream/ui";
+import { useEffect, useRef } from "react";
+import { pageOf } from "./pageOf";
+
+export function HomeScreen({ hidden }: { hidden: boolean }) {
+    const screen = useRef<HTMLDivElement>(null);
+    const lastFocused = useRef<HTMLElement>(null);
+
+    // A remote can only move on from something that has the focus, so something always needs it:
+    // the first link at the start, and after Back the link that was opened.
+    useEffect(() => {
+        if (hidden) return;
+        const link = lastFocused.current ?? screen.current?.querySelector("a");
+        link?.focus();
+    }, [hidden]);
+
+    return (
+        <div ref={screen} hidden={hidden} onFocus={(event) => (lastFocused.current = event.target)}>
+            <h1 className="visually-hidden">Home</h1>
+            <Hero
+                title={featured.title}
+                description={featured.description}
+                image={featured.image}
+                href={pageOf(featured)}
+            />
+            <div className="rows">
+                {rows.map((row) => (
+                    <Rail key={row.title} title={row.title}>
+                        {row.items.map(({ show, detail }) => (
+                            <Card
+                                key={show.slug}
+                                href={pageOf(show)}
+                                title={show.title}
+                                image={show.image}
+                                detail={detail}
+                            />
+                        ))}
+                    </Rail>
+                ))}
+            </div>
+        </div>
+    );
+}

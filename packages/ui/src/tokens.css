@@ -6,11 +6,15 @@
     --card-picture-shape: 16 / 9;
     --card-picture-background: rgba(128, 128, 128, 0.3);
     --card-radius: 8px;
+    --card-title-size: 16px;
+    --card-detail-size: 14px;
     --dialog-background: #ffffff;
     --dialog-text: #111827;
     --rail-item-width: 200px;
     --rail-gap: 16px;
+    --rail-title-size: 20px;
     --skip-link-background: #ffffff;
     --skip-link-text: #111827;
     --focus-ring-color: #111827;
+    --focus-ring-width: 4px;
 }
