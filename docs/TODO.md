@@ -13,18 +13,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 2: the rest of the library
 
-- [ ] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button, and a Changesets note. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
-
-  > **Why:** together with Button, these cover most of the screens in [architecture.md](architecture/architecture.md), so the screens can be put together from tested parts.
-  >
-  > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
-
-  - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
-  - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)). Later fixed for Firefox, which passed over the first button after the jump ([#20](https://github.com/pisethTang/tenfoot-stream/pull/20)).
-  - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
-  - [x] Tabs ([#21](https://github.com/pisethTang/tenfoot-stream/pull/21)).
-  - [ ] Rail, with an option to switch off its arrow keys
-
 - [ ] **8. Make Storybook easy to search** (added 27 Dec): group the components by purpose (actions, layout, navigation, pop-ups) and tag each with other words people would look for, such as "modal" and "popup" on Dialog. Check first whether Storybook's search box finds tags or only its filter does.
 
   > **Why:** searching by name only works for someone who knows the name. Someone who looks for "popup" and finds nothing builds a second one.
@@ -94,6 +82,18 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ## Done
+
+- [x] **7. Card, SkipLink, Dialog, Tabs and Rail** (added 27 Dec): one PR each, with the same tests, Storybook page and "when to use" note as Button, and a Changesets note. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
+
+  > **Why:** together with Button, these cover most of the screens in [architecture.md](architecture/architecture.md), so the screens can be put together from tested parts.
+  >
+  > **Watch out for:** the TV app gets its own code for moving with the remote (`packages/focus`). If Rail handles the arrow keys too, one press moves twice, so Rail needs an option to switch its own off.
+
+  - [x] Card ([#16](https://github.com/pisethTang/tenfoot-stream/pull/16)).
+  - [x] SkipLink ([#18](https://github.com/pisethTang/tenfoot-stream/pull/18)). Later fixed for Firefox, which passed over the first button after the jump ([#20](https://github.com/pisethTang/tenfoot-stream/pull/20)).
+  - [x] Dialog ([#19](https://github.com/pisethTang/tenfoot-stream/pull/19)).
+  - [x] Tabs ([#21](https://github.com/pisethTang/tenfoot-stream/pull/21)).
+  - [x] Rail, with an option to switch off its arrow keys ([#22](https://github.com/pisethTang/tenfoot-stream/pull/22)).
 
 - [x] **6. Release with Changesets, and put Storybook online** (added 27 Dec): with Changesets, each PR that changes the library adds a short note, such as "minor: Button can show a loading state". At release it reads the notes, raises the version (0.1.0 → 0.2.0), writes the changelog and publishes to npm. Choose the package's name first. Storybook goes to a public link.
 

@@ -1,0 +1,22 @@
+.tenfoot-rail-title {
+    margin: 0;
+    padding: 0 12px;
+    font-size: 20px;
+}
+
+/* A box that scrolls cuts off whatever sticks out of it. The 12px leaves room for the focus ring. */
+.tenfoot-rail-list {
+    display: flex;
+    gap: var(--rail-gap);
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    list-style: none;
+}
+
+.tenfoot-rail-item {
+    flex: none;
+    width: var(--rail-item-width);
+    /* Room for the focus ring when the row scrolls to this item. */
+    scroll-margin: 12px;
+}

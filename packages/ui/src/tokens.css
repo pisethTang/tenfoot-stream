@@ -8,6 +8,8 @@
     --card-radius: 8px;
     --dialog-background: #ffffff;
     --dialog-text: #111827;
+    --rail-item-width: 200px;
+    --rail-gap: 16px;
     --skip-link-background: #ffffff;
     --skip-link-text: #111827;
     --focus-ring-color: #111827;
