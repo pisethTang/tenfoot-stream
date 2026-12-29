@@ -1,0 +1,17 @@
+{
+  "name": "@tenfoot-stream/focus",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Moves the focus on a TV screen with the arrow keys of the remote",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
