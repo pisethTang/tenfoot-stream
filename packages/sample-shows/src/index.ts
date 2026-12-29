@@ -98,12 +98,13 @@ const shows = {
     },
 } satisfies Record<string, Show>;
 
-/** Every made-up show plays the same real film. It is free to use, as long as its makers are named. */
+/** Every made-up show plays the first minute of a real film. It is free to use, as long as its makers are named. */
 export const sampleVideo = {
-    src: "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    // The files are in ../video. The Storybook workflow puts them online with every merge into main.
+    src: "https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/master.m3u8",
     /** The file is in apps/web/public/captions. */
     captions: "/captions/tears-of-steel.en.vtt",
-    credit: "Sample video: Tears of Steel, (CC) Blender Foundation | mango.blender.org",
+    credit: "Sample video: the first minute of Tears of Steel, (CC) Blender Foundation | mango.blender.org",
 };
 
 export const allShows: Show[] = Object.values(shows);

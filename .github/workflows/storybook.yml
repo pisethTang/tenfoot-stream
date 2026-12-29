@@ -19,6 +19,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @tenfoot-stream/ui exec storybook build
+      # The apps play the sample video from the same site.
+      - run: cp -r packages/sample-shows/video packages/ui/storybook-static/video
       - uses: actions/upload-pages-artifact@v5
         with:
           path: packages/ui/storybook-static
