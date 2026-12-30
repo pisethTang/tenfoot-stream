@@ -15,18 +15,33 @@ pnpm package:tv   # make the packages for a TV
 | `lg/` | LG: the same app as a folder, for the simulator |
 | `samsung/` | Samsung: has to be signed first |
 
-Not tried on a real TV yet.
+Works in LG's simulator. Not tried on a real TV yet.
 
 ## LG
 
-You need LG's command line tool: `npm install -g @webos-tools/cli`.
-
 **In the simulator**
 
-1. Download the [webOS TV 23 Simulator](https://webostv.developer.lge.com/develop/tools/simulator-installation), accept its licence, and unzip it.
-2. Run `ares-launch -s 23 -sp <folder of the simulator> apps/tv/packages/lg`.
+1. Download the [webOS TV 23 Simulator](https://webostv.developer.lge.com/develop/tools/simulator-installation), accept its licence, unzip it, and start it. Version 23 has the browser of the oldest LG TVs that the app supports ([why 2023](../../docs/adr.md)).
+2. Choose **File > Launch App**, and select the folder `apps/tv/packages/lg`.
+
+After a new `pnpm package:tv`, open the app again.
+
+**In the simulator on Windows, with this repo in WSL**
+
+Give the Linux files a drive letter first. This is needed only once, because Windows remembers it:
+
+```sh
+net.exe use U: '\\wsl.localhost\'$WSL_DISTRO_NAME /persistent:yes
+wslpath -w apps/tv/packages/lg
+```
+
+The second command prints the folder as `\\wsl.localhost\<distro>\home\...`. Replace `\\wsl.localhost\<distro>` with `U:`, and paste the result, `U:\home\...`, into **File > Launch App**.
+
+Without the drive letter, the app opens but closes as soon as a video starts, with the error "Render frame was disposed before WebFrameMain could be accessed". For Chromium 94, an address that starts with `\\` is on another computer. It doesn't let such a page make the `blob:` address that the player needs for the video.
 
 **On a TV**, with the TV and the computer on the same network
+
+You need LG's command line tool: `pnpm add -g @webos-tools/cli`.
 
 1. On the TV, install the [Developer Mode app](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app), log in with an LG developer account, and switch on Dev Mode and Key Server.
 2. Run `ares-setup-device` and add the TV: its IP address, port 9922, user `prisoner`.
