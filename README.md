@@ -1,6 +1,14 @@
 # tenfoot-stream
 A web and smart-TV streaming catalogue built from one codebase: remote-control navigation, platform adapters for Samsung and LG, HLS live and on-demand playback, a shared React/TypeScript component library, recommendation rows, and Playwright + axe tests. Uses Creative Commons and public-domain video.
 
+![The home screen of the TV app: a banner for The Long Reef, and below it a row of shows with a white ring around The Slow Train](docs/assets/tv-home.png)
+
+*The TV app. The white ring shows where the remote is.*
+
+| The website | The video player |
+| --- | --- |
+| ![The home screen of the website: the same banner, and two rows of shows](docs/assets/web-home.png) | ![The player on a TV, with a caption, a position bar and buttons for pause, rewind, forward and captions](docs/assets/tv-player.jpg) |
+
 ## Run the apps
 
 You need Node.js 22 and pnpm 10.
