@@ -12,6 +12,7 @@ export default defineConfig({
     // For a failed test, keeps a recording of every step to look at.
     use: { trace: "retain-on-failure" },
     projects: [
+        { name: "api", testMatch: "api.spec.ts", use: { baseURL: WEB } },
         { name: "web-chromium", testMatch: "web.spec.ts", use: { ...devices["Desktop Chrome"], baseURL: WEB } },
         { name: "web-firefox", testMatch: "web.spec.ts", use: { ...devices["Desktop Firefox"], baseURL: WEB } },
         { name: "web-webkit", testMatch: "web.spec.ts", use: { ...devices["Desktop Safari"], baseURL: WEB } },

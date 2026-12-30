@@ -39,7 +39,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
 
   - [x] Write the event type in a package that both apps and the API can import: `packages/events` ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The type and the API's check are made from the same description, so they can't differ.
-  - [ ] Add `POST /api/events`, and reject events that don't match the type.
+  - [x] Add `POST /api/events` to the website, and reject events that don't match the type ([#48](https://github.com/pisethTang/tenfoot-stream/pull/48)). The server prints the events, because there is no place to store them yet.
   - [ ] Send the four events from the web app.
   - [ ] Send the same four from the TV app.
   - [x] Check that a wrong name, such as `played`, is an error while typing ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The typecheck on every PR fails if it ever stops being one.
@@ -61,6 +61,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Compare the two on price, setup and limits.
   - [ ] Write the choice in [adr.md](adr.md).
   - [ ] Save and read progress through `/api/progress/:titleId`.
+  - [ ] Store the data events of item 12 too. `/api/events` only prints them for now.
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
 ### Part 4: other sites
