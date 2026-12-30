@@ -22,7 +22,7 @@ type Story = StoryObj<typeof Player>;
 /** Press the arrow keys on the bar to jump 10 seconds. The buttons hide after 4 seconds without a touch. */
 export const Playing: Story = {
     args: { fullScreen: true },
-    play: async ({ canvas }) => {
+    play: async ({ canvas, canvasElement }) => {
         const bar = canvas.getByRole("slider", { name: "Position" });
         await waitFor(() => expect(bar).toHaveAttribute("max", "40"), { timeout: 5000 });
 
@@ -44,6 +44,11 @@ export const Playing: Story = {
         await userEvent.click(canvas.getByRole("button", { name: "Rewind 10 s" }));
         await expect(bar.getAttribute("aria-valuetext")).toMatch(/^0:1\d of 0:40$/);
         await userEvent.click(canvas.getByRole("button", { name: "Captions: off" }));
+
+        // The white line ends at the dot, also between two whole seconds.
+        canvasElement.querySelector("video")!.currentTime = 30.7;
+        await waitFor(() => expect(bar).toHaveValue("30"));
+        await expect(bar.style.getPropertyValue("--played")).toBe("75%");
     },
 };
 

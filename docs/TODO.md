@@ -73,11 +73,17 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Rail: `scrollButtons` for people with a mouse, `hideTitle`, `description`, and `--rail-start-space` for the space at the start of the row ([#44](https://github.com/pisethTang/tenfoot-stream/pull/44)).
   - [x] Check that nothing changes without the options: the same 93 pictures of the stories, the website and the TV app, before and after.
   - [x] Try the buttons in Chromium 94, the browser of the TVs.
-  - [ ] Merge the PR for Card, then the one for Rail, which builds on it.
-  - [ ] After both, merge [#32](https://github.com/pisethTang/tenfoot-stream/pull/32). It releases 0.4.0 with these options and the "use client" change.
+  - [x] Merge the PR for Card, then the one for Rail, which builds on it.
+  - [x] After both, merge [#32](https://github.com/pisethTang/tenfoot-stream/pull/32). It releases 0.4.0 with these options and the "use client" change.
   - [ ] Install 0.4.0 in the movie site, and use Card and Rail there.
 
 ## Done
+
+- [x] **Position bar of the player** (added 30 Dec): the white line stuck out past the dot late in every second.
+
+  > **Why:** the dot moves once a second, but the line used the exact time, so it ran up to a second ahead.
+
+  - [x] Use whole seconds for both, and add a test that failed before the fix ([#45](https://github.com/pisethTang/tenfoot-stream/pull/45)).
 
 - [x] **Check SkipLink on the live seth-tang.me** (added 29 Dec): the new version was deployed while the domain didn't lead to the site.
 
