@@ -33,9 +33,12 @@ type Title = { id: string; slug: string; name: string; synopsis: string;
 type Row = { id: string; label: string;
   kind: "editorial" | "recommended" | "continue" | "live"; items: Title[] };
 type Progress = { titleId: string; positionSec: number; updatedAt: string };
-type Event = { type: "impression" | "click" | "play" | "complete";
-  titleId: string; rowId?: string; position?: number; ts: string };
+type DataEvent =
+  | { type: "impression" | "click"; titleId: string; rowId: string; position: number; ts: string }
+  | { type: "play" | "complete"; titleId: string; ts: string };
 ```
+
+`DataEvent` is real code now, in [packages/events](../../packages/events/src/schema.ts). The others are still drafts.
 
 **Endpoints**
 

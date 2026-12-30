@@ -29,7 +29,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Add a link that looks like a Button to `packages/ui`: ButtonLink ([#41](https://github.com/pisethTang/tenfoot-stream/pull/41)). It replaces three copies of that style, in the Hero, the website and the TV app.
   - [x] Package the TV app for LG and Samsung with `pnpm package:tv` ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). The packaged app works from its files in Chromium 94, the browser of these TVs.
   - [x] Make the play, pause, rewind and forward keys of the remote work ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). A Samsung TV only sends them to an app that asks for them first.
-  - [x] Run the package in [LG's simulator](../apps/tv/README.md#lg) for webOS TV 23 ([#46](https://github.com/pisethTang/tenfoot-stream/pull/46)). The arrow, OK, play, pause and forward keys work, and so do the video and its captions. On Windows with WSL, the folder needs a drive letter, or the app closes when a video starts.
+  - [x] Run the package in [LG's simulator](../apps/tv/README.md#lg) for webOS TV 23 ([#46](https://github.com/pisethTang/tenfoot-stream/pull/46)). All the keys of the remote that the app uses work, and so do the video and its captions. On Windows with WSL, the folder needs a drive letter, or the app closes when a video starts.
   - [ ] Run it on a real TV, and measure that a move takes less than 100 ms ([requirements](requirements.md)). In Chromium 94 on a computer slowed down 6 times, the slowest of 49 moves took 33 ms. A Samsung TV also needs a certificate, made with a Samsung account.
   - [ ] Play a video in Safari, on a Mac or an iPhone. The tests use WebKit for Linux, which has other video code.
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
@@ -38,11 +38,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
 
-  - [ ] Write the event type in a package that both apps and the API can import.
+  - [x] Write the event type in a package that both apps and the API can import: `packages/events` ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The type and the API's check are made from the same description, so they can't differ.
   - [ ] Add `POST /api/events`, and reject events that don't match the type.
   - [ ] Send the four events from the web app.
   - [ ] Send the same four from the TV app.
-  - [ ] Check that a wrong name, such as `played`, is an error while typing.
+  - [x] Check that a wrong name, such as `played`, is an error while typing ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The typecheck on every PR fails if it ever stops being one.
 
 - [ ] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
 
