@@ -47,6 +47,7 @@ docker push "$repository:first"
 ```
 
 - `get-login-password` asks AWS for a password that works for 12 hours, and `docker login` uses it.
+- With Docker Desktop on Windows, `docker login` can end with `The stub received bad data`: the password is longer than Windows can store. Run `export DOCKER_CONFIG=$(mktemp -d)` first, and Docker keeps it in a temporary folder.
 - `--provenance=false` leaves out an extra list that Docker adds to an image. Lambda refuses images with that list.
 - `--platform linux/amd64` is the kind of processor that `lambda.tf` asks for.
 
