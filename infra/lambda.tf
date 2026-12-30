@@ -68,9 +68,9 @@ resource "aws_lambda_function" "web" {
   memory_size   = 1024                                             # MB. More memory also means a faster processor
   timeout       = 10                                               # seconds
 
-  # At most 10 requests at the same time, so a flood can't start thousands of copies.
-  # The first visit to the home page needs 4, because code and pictures come from S3.
-  reserved_concurrent_executions = 10
+  # There is no limit of its own here. This AWS account runs at most 10 Lambdas at the same time, all projects together,
+  # and AWS doesn't let one of them reserve any of those 10. The first visit to the home page needs 4, because code and
+  # pictures come from S3. If AWS ever raises the 10, add a limit here: a flood could then start many more copies.
 
   lifecycle {
     ignore_changes = [

@@ -60,11 +60,13 @@ The website has no code files or pictures until the first release uploads them.
 
 ## Switch it back on
 
-When the website gets 1,000 calls in 5 minutes, the alarm sets its limit to 0. AWS then refuses every call, and pages that CloudFront has a copy of still open. The alarm says "OK" soon after, because the calls have stopped. The website stays off until you set the limit back to 10:
+When the website gets 1,000 calls in 5 minutes, the alarm sets its limit to 0. AWS then refuses every call, and pages that CloudFront has a copy of still open. The alarm says "OK" soon after, because the calls have stopped. The website stays off until you remove that limit:
 
 ```sh
 aws logs tail /aws/lambda/tenfoot-web --since 1h    # first look at what was called
-aws lambda put-function-concurrency --function-name tenfoot-web --reserved-concurrent-executions 10
+aws lambda delete-function-concurrency --function-name tenfoot-web
 ```
 
-The limit covers the Lambda. CloudFront has its own free amount: 1 TB and 10 million requests a month.
+Without a limit of its own, the website shares the 10 Lambdas that this AWS account may run at the same time with the other projects in it.
+
+All of this covers the Lambda. CloudFront has its own free amount: 1 TB and 10 million requests a month.
