@@ -1,0 +1,119 @@
+name: Website
+
+# Puts the website online after a merge that changes it. infra/README.md describes the parts on AWS.
+on:
+  push:
+    branches: [main]
+    # Everything that ends up in the image.
+    paths:
+      - apps/web/**
+      - packages/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .dockerignore
+      - .github/workflows/website.yml
+  # A button on GitHub's Actions page, to release again without a change.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # to ask GitHub for the signed note that AWS checks
+
+# One release at a time, so an older one can't finish last.
+concurrency:
+  group: website
+
+env:
+  AWS_REGION: ap-southeast-2
+  LAMBDA: tenfoot-web
+  SITE: https://tenfoot.seth-tang.me
+
+jobs:
+  release:
+    # AWS only lets in the main branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Without --provenance=false, Docker adds an extra list to the image, and Lambda refuses it.
+      - name: Build the image
+        run: docker build --provenance=false --platform linux/amd64 -f apps/web/Dockerfile -t tenfoot-web .
+
+      - name: Test the image
+        run: bash apps/web/test-image.sh tenfoot-web
+
+      # After the build, so that nothing in the build can use the login.
+      - name: Log in to AWS
+        id: aws
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_RELEASE_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true # anyone can read the logs of this repo
+
+      # The storage never replaces an image, so every try gets a name of its own.
+      - name: Push the image
+        id: push
+        env:
+          REGISTRY: ${{ steps.aws.outputs.aws-account-id }}.dkr.ecr.${{ env.AWS_REGION }}.amazonaws.com
+          TAG: ${{ github.run_number }}.${{ github.run_attempt }}-${{ github.sha }}
+        run: |
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          docker tag tenfoot-web "$REGISTRY/tenfoot-web:$TAG"
+          docker push --quiet "$REGISTRY/tenfoot-web:$TAG"
+          echo "image=$REGISTRY/tenfoot-web:$TAG" >> "$GITHUB_OUTPUT"
+
+      # Before the switch, so that a new page never asks for a file that isn't there yet. Files of older versions stay,
+      # because a page that is already open still needs them.
+      # Code gets a new name with every change, so a browser may keep it for a year. Pictures keep their names.
+      - name: Upload the code files and pictures
+        env:
+          BUCKET: ${{ vars.FILES_BUCKET }}
+        run: |
+          container=$(docker create tenfoot-web)
+          docker cp "$container:/app/apps/web/.next/static" "$RUNNER_TEMP/static"
+          docker cp "$container:/app/apps/web/public/shows" "$RUNNER_TEMP/shows"
+          aws s3 cp "$RUNNER_TEMP/static" "s3://$BUCKET/_next/static" --recursive --only-show-errors \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp "$RUNNER_TEMP/shows" "s3://$BUCKET/shows" --recursive --only-show-errors \
+            --cache-control "public, max-age=86400"
+
+      - name: Remember the image that runs now
+        id: previous
+        run: |
+          image=$(aws lambda get-function --function-name "$LAMBDA" --query Code.ImageUri --output text)
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Switch to the new image
+        env:
+          IMAGE: ${{ steps.push.outputs.image }}
+        run: |
+          aws lambda update-function-code --function-name "$LAMBDA" --image-uri "$IMAGE" > /dev/null
+          aws lambda wait function-updated-v2 --function-name "$LAMBDA"
+
+      - name: Check the website
+        run: bash apps/web/test-live.sh "$SITE"
+
+      - name: Go back to the previous image
+        if: failure() && steps.previous.outcome == 'success'
+        env:
+          IMAGE: ${{ steps.previous.outputs.image }}
+        run: |
+          # AWS refuses a change while the last one is still going on.
+          aws lambda wait function-updated-v2 --function-name "$LAMBDA" || true
+          aws lambda update-function-code --function-name "$LAMBDA" --image-uri "$IMAGE" > /dev/null
+          aws lambda wait function-updated-v2 --function-name "$LAMBDA"
+          echo "::error::The new version didn't work, so the website is back on the previous one."
+
+      # CloudFront keeps pages for up to a year. This also runs after going back, because it may have kept a broken page.
+      - name: Clear CloudFront's copies
+        if: always() && steps.previous.outcome == 'success'
+        env:
+          DISTRIBUTION: ${{ vars.DISTRIBUTION_ID }}
+        run: |
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" \
+            --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$id"

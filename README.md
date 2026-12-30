@@ -2,9 +2,7 @@
 
 A streaming catalogue for the web and for Samsung and LG TVs, both built from one React component library. It works with a mouse, a keyboard, a finger or the remote of a TV.
 
-**Try the components: [Storybook](https://pisethtang.github.io/tenfoot-stream/)** · **[@tenfoot-stream/ui on npm](https://www.npmjs.com/package/@tenfoot-stream/ui)**
-
-The website isn't online yet. [Two commands](#run-the-apps) start it on your computer.
+**Open the website: [tenfoot.seth-tang.me](https://tenfoot.seth-tang.me)** · **Try the components: [Storybook](https://pisethtang.github.io/tenfoot-stream/)** · **[@tenfoot-stream/ui on npm](https://www.npmjs.com/package/@tenfoot-stream/ui)**
 
 ![The home screen of the TV app: a banner for The Long Reef, and below it a row of shows with a white ring around The Slow Train](docs/assets/tv-home.png)
 

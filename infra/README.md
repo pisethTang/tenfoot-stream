@@ -57,7 +57,31 @@ docker push "$repository:first"
 terraform apply
 ```
 
-The website has no code files or pictures until the first release uploads them.
+**5. Tell GitHub where to release.** The website has no code files or pictures until the first release uploads them.
+
+```sh
+gh secret set AWS_RELEASE_ROLE --body "$(terraform output -raw release_role)"
+gh variable set FILES_BUCKET --body "$(terraform output -raw files_bucket)"
+gh variable set DISTRIBUTION_ID --body "$(terraform output -raw distribution_id)"
+gh workflow run website.yml
+```
+
+- The role is a secret only because its name contains the account number, and anyone can read the logs of this repo. Nobody can use it with the name alone.
+- `gh workflow run` starts the first release. After that, merges do.
+
+## Release a new version
+
+Merge a change to the website into `main`. [website.yml](../.github/workflows/website.yml) does the rest in a few minutes:
+
+```
+build and test the image ──► push it to ECR ──► upload code and pictures to S3
+                                                            │
+clear CloudFront's copies ◄── check the website ◄── switch Lambda to the new image
+                                     │
+                                     └─ it doesn't work: switch back to the previous image
+```
+
+If a new version works but is a mistake, undo its pull request on GitHub with Revert, and merge that.
 
 ## Switch it back on
 
