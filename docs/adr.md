@@ -149,3 +149,44 @@ People with a 2022 or older TV can't use the TV app. The website is still availa
 **Cost:**
 - An event that can't be sent is lost, so the counts are a little too low.
 - The API takes events from any site, because it has to let the TV app in. Someone could send made-up ones.
+
+## 11. The website runs on AWS Lambda
+
+**Decided:** 30 December 2026
+
+**Chosen:** the website is a Docker image that runs on Lambda, with CloudFront in front of it. Lambda starts the image when a request comes in. CloudFront keeps copies of the pages close to visitors, so most page views never reach Lambda.
+
+**Why:** nothing runs, and nothing is billed, while nobody visits. The image is a normal web server. [Lambda Web Adapter](https://github.com/aws/aws-lambda-web-adapter) is the only part made for Lambda, so the same image also runs on a laptop or on another service.
+
+| Other choice | Why not |
+|---|---|
+| ECS, which keeps containers running | About $25 a month without any visitors: $9 for the smallest container and $16 for the load balancer that gives it an address |
+| EKS, which is Kubernetes run by AWS | $73 a month before anything runs on it. It is made for many services, and this is one |
+| Amplify | Its docs list Next.js 12 to 15, and this is 16 |
+| OpenNext | Splits a site into several functions, a queue and a table, for sites whose pages change often. These pages only change with a release |
+| Lambda Web Functions | Made for this, but only released in October 2026. Support for Sydney and for Terraform couldn't be confirmed |
+
+The prices are for the US East region in December 2026. Sydney's can differ.
+
+**Cost:**
+- The first request after a quiet period waits until the image has started.
+- After a release, the copies at CloudFront have to be cleared, or visitors keep getting the old pages.
+
+## 12. Postgres at Neon for events and progress
+
+**Decided:** 30 December 2026
+
+**Chosen:** the data events, and how far someone is in a video, go into a Postgres database at [Neon](https://neon.com), in Sydney. It replaces SQLite in the first plan, because Lambda doesn't keep files.
+
+**Why:** the events are there to be counted, for each row and each show, and SQL is made for that. Neon's free plan has no end date. Its database sleeps after 5 minutes without use, and wakes up by itself in less than a second.
+
+| Other choice | Why not |
+|---|---|
+| DynamoDB (AWS) | Counting has to be planned ahead or done in code, because it has no `GROUP BY` |
+| MongoDB Atlas | Can do it all. The events have fixed fields, so they fit in a table |
+| Supabase (Postgres) | The free plan stops after a week without use, and has to be started again by hand |
+| Aurora DSQL (AWS) | Close to Postgres, but without some of its features |
+
+**Cost:**
+- The free plan has 1 GB, and about 400 hours a month of being awake. When the hours run out, the database stops until the next month. The pages have to keep working without it.
+- It is outside AWS, so there is one more account, and a password that has to stay out of this repo.

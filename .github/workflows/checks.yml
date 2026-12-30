@@ -52,3 +52,12 @@ jobs:
           name: failed-tests
           path: e2e/test-results
           if-no-files-found: ignore
+
+  # The website runs on Lambda from this image.
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -f apps/web/Dockerfile -t tenfoot-web .
+      - run: docker image ls tenfoot-web
+      - run: bash apps/web/test-image.sh tenfoot-web
