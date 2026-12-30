@@ -12,6 +12,7 @@
     --dialog-background: #ffffff;
     --dialog-text: #111827;
     --rail-item-width: 200px;
+    --rail-start-space: 12px;
     --rail-end-space: 12px;
     --rail-gap: 16px;
     --rail-title-size: 20px;
