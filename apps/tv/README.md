@@ -58,6 +58,17 @@ A Samsung TV only installs apps that are signed with a certificate from Samsung,
 3. Run `tizen package -t wgt -s <name of the certificate profile> -- apps/tv/packages/samsung`.
 4. Run `tizen install -n <the .wgt file> --target <name of the TV>`.
 
+## Data events
+
+The app can report which shows were seen, opened, started and finished, to `/api/events` of the website. Give it the address of the website, and it sends the same events as the website does:
+
+```sh
+pnpm dev:web                                      # prints every event it gets
+VITE_API_URL=http://localhost:3000 pnpm dev:tv    # in a second terminal
+```
+
+`pnpm package:tv` takes the address in the same way. A real TV needs the IP address of the computer instead of `localhost`. Without an address, the app sends nothing.
+
 ## How it differs from the website
 
 - **Its files are on the TV.** So the build makes a plain script instead of a module, which browsers don't load from a file, and every address starts from `index.html`.

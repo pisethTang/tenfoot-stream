@@ -23,6 +23,9 @@ importers:
       '@tenfoot-stream/catalogue-ui':
         specifier: workspace:*
         version: link:../../packages/catalogue-ui
+      '@tenfoot-stream/events':
+        specifier: workspace:*
+        version: link:../../packages/events
       '@tenfoot-stream/focus':
         specifier: workspace:*
         version: link:../../packages/focus

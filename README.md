@@ -11,6 +11,8 @@ pnpm dev:web   # http://localhost:3000
 pnpm dev:tv    # http://localhost:5173, best in a window of 1920 x 1080
 ```
 
+The website reports which shows were seen, opened, started and finished. `pnpm dev:web` prints these events. The TV app [can send them too](apps/tv/README.md#data-events).
+
 To put the TV app on an LG or Samsung TV, see [apps/tv](apps/tv/README.md).
 
 The shows and their pictures are made up. Each one plays the first minute of [Tears of Steel](https://mango.blender.org) by the Blender Foundation ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)).

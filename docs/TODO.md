@@ -34,16 +34,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Play a video in Safari, on a Mac or an iPhone. The tests use WebKit for Linux, which has other video code.
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
 
-- [ ] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
-
-  > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
-
-  - [x] Write the event type in a package that both apps and the API can import: `packages/events` ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The type and the API's check are made from the same description, so they can't differ.
-  - [x] Add `POST /api/events` to the website, and reject events that don't match the type ([#48](https://github.com/pisethTang/tenfoot-stream/pull/48)). The server prints the events, because there is no place to store them yet.
-  - [x] Send the four events from the web app ([#49](https://github.com/pisethTang/tenfoot-stream/pull/49)). A show counts as seen after a second with at least half of it in view, and only once until the page loads again.
-  - [ ] Send the same four from the TV app.
-  - [x] Check that a wrong name, such as `played`, is an error while typing ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The typecheck on every PR fails if it ever stops being one.
-
 - [ ] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
 
   > **Why:** [FR5](requirements.md) says a video can be resumed on another device, but there is no login, so the TV and the laptop look like two strangers. The planned cookie may not work either: the TV app loads from the TV itself, so for its browser the API is a different site, and browsers restrict cookies between sites.
@@ -79,6 +69,16 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Install 0.4.0 in the movie site, and use Card and Rail there.
 
 ## Done
+
+- [x] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
+
+  > **Why:** if the web app sends `play` and the TV app sends `played`, the count is split in two and nothing warns about it. With a shared type, the wrong name is an error while typing.
+
+  - [x] Write the event type in a package that both apps and the API can import: `packages/events` ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The type and the API's check are made from the same description, so they can't differ.
+  - [x] Add `POST /api/events` to the website, and reject events that don't match the type ([#48](https://github.com/pisethTang/tenfoot-stream/pull/48)). The server prints the events, because there is no place to store them yet.
+  - [x] Send the four events from the web app ([#49](https://github.com/pisethTang/tenfoot-stream/pull/49)). A show counts as seen after a second with at least half of it in view, and only once until the page loads again.
+  - [x] Send the same four from the TV app ([#50](https://github.com/pisethTang/tenfoot-stream/pull/50)). It needs the [address of the website](../apps/tv/README.md#data-events), because its own files are on the TV.
+  - [x] Check that a wrong name, such as `played`, is an error while typing ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The typecheck on every PR fails if it ever stops being one.
 
 - [x] **Position bar of the player** (added 30 Dec): the white line stuck out past the dot late in every second.
 
