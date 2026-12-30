@@ -14,6 +14,7 @@ A streaming catalogue as a website and a TV app, both built from one component l
 | `packages/focus/` | Moves the focus on a TV with the arrow keys |
 | `packages/sample-shows/` | The made-up shows, and the video |
 | `e2e/` | Tests that use both apps in real browsers |
+| `infra/` | What the website needs on AWS, as Terraform files |
 | `docs/` | `TODO.md` (the plan and what's done), `requirements.md` (targets), `adr.md` (decisions), `data-model.md` (the data) |
 
 ## Commands
@@ -52,7 +53,8 @@ bash apps/web/test-image.sh tenfoot-web                # runs the image the way 
 - **Change a data event in `packages/events/src/schema.ts` only,** and update `docs/data-model.md`. The type and the check in the API are made from it.
 - **Only use pictures and video that are free to use,** and name their makers.
 - **Write short, plain comments** that give a reason the code can't show.
-- **Keep secrets out of the repo.**
+- **Keep secrets and the AWS account number out of the repo.**
+- **Never run `terraform apply` without asking the owner.** It changes a real AWS account, and can cost money.
 
 ## Branches and pull requests
 

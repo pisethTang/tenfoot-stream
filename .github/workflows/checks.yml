@@ -61,3 +61,18 @@ jobs:
       - run: docker build -f apps/web/Dockerfile -t tenfoot-web .
       - run: docker image ls tenfoot-web
       - run: bash apps/web/test-image.sh tenfoot-web
+
+  # Finds mistakes in infra/ without an AWS login: wrong names, missing settings and untidy files.
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.1
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

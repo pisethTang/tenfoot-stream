@@ -65,9 +65,10 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Choose the host, and write it in [adr.md](adr.md): AWS Lambda.
   - [x] Put the website in an image that runs on Lambda, and test it on every PR ([#52](https://github.com/pisethTang/tenfoot-stream/pull/52)).
   - [ ] Add an icon for the browser tab. Every page asks for one and gets "not found", which is the one mistake that Lighthouse finds.
-  - [ ] Describe what it needs on AWS in Terraform files, in `infra/`: a place for the images (ECR), the Lambda, CloudFront, and the address.
-  - [ ] Limit how much of it can run at once, so that a flood of requests can't run up the bill.
-  - [ ] Put it online from GitHub with every merge into `main`, without a saved AWS key.
+  - [x] Describe what it needs on AWS in Terraform files, in [infra/](../infra/README.md): a place for the images (ECR), the Lambda, a bucket for code and pictures (S3), CloudFront, and the address `tenfoot.seth-tang.me` ([#53](https://github.com/pisethTang/tenfoot-stream/pull/53)).
+  - [x] Stop it at 1,000 calls in 5 minutes, so that a flood of requests can't run up the bill (also #53). This AWS account runs at most 10 Lambdas at the same time, and the website shares them with the other projects in it.
+  - [x] Read Terraform's list of what it would create, then create it with the steps in [infra/README.md](../infra/README.md#create-it) (31 Dec: 25 things, also #53).
+  - [ ] Release it from GitHub with every merge into `main`, without a saved AWS key: push the image, upload the code and pictures, and clear CloudFront's copies of the pages.
   - [ ] Measure how long the first request takes after a quiet period.
   - [ ] Link it at the top of the README, run Lighthouse on it, and update the scores.
 
