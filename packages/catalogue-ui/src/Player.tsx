@@ -22,6 +22,10 @@ type PlayerProps = {
     fullScreen?: boolean;
     /** Runs when the person presses Back. Leave the player here. */
     onBack: () => void;
+    /** Runs once, when the video starts. Not again after a pause. */
+    onStart?: () => void;
+    /** Runs once, when the video reaches its end. */
+    onEnd?: () => void;
 };
 
 const JUMP = 10;
@@ -30,16 +34,32 @@ const KEYS_FOR_CONTROLS = ["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "
 /** Plays a video on the whole screen, with a mouse, a keyboard or a remote. */
 export function Player(props: PlayerProps) {
     const [{ attempt, startAt }, setAttempt] = useState({ attempt: 1, startAt: 0 });
+    // Here and not in Screen, because "Try again" makes a new Screen.
+    const onStart = useOnce(props.onStart);
+    const onEnd = useOnce(props.onEnd);
 
     // A new key makes React start the screen again: a new <video>, no error message, loading.
     return (
         <Screen
             key={attempt}
             {...props}
+            onStart={onStart}
+            onEnd={onEnd}
             startAt={startAt}
             onTryAgain={(time) => setAttempt({ attempt: attempt + 1, startAt: time })}
         />
     );
+}
+
+/** Makes a function that only runs the first time. */
+function useOnce(run?: () => void) {
+    const done = useRef(false);
+
+    return () => {
+        if (done.current) return;
+        done.current = true;
+        run?.();
+    };
 }
 
 type ScreenProps = PlayerProps & {
@@ -48,7 +68,7 @@ type ScreenProps = PlayerProps & {
     onTryAgain: (time: number) => void;
 };
 
-function Screen({ title, detail, src, captions, fullScreen = false, onBack, startAt, onTryAgain }: ScreenProps) {
+function Screen({ title, detail, src, captions, fullScreen = false, onBack, onStart, onEnd, startAt, onTryAgain }: ScreenProps) {
     const playerRef = useRef<HTMLElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -134,7 +154,11 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, star
                 onDurationChange={(event) => setLength(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
                 onWaiting={() => setLoading(true)}
                 onCanPlay={() => setLoading(false)}
-                onPlaying={() => setLoading(false)}
+                onPlaying={() => {
+                    setLoading(false);
+                    onStart?.();
+                }}
+                onEnded={onEnd}
                 onError={() => setFailed(true)}
             >
                 {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}

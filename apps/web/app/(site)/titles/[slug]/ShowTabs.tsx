@@ -1,6 +1,7 @@
 // "use client" for the same reason as in Rows.tsx: Card gets Next.js's Link here.
 "use client";
 
+import { TrackedShow } from "@tenfoot-stream/catalogue-ui";
 import { moreLike, type Show } from "@tenfoot-stream/sample-shows";
 import { Card, Tabs } from "@tenfoot-stream/ui";
 import Link from "next/link";
@@ -9,8 +10,10 @@ import { pageOf } from "../../../pageOf";
 export function ShowTabs({ show }: { show: Show }) {
     const similar = (
         <div className="card-grid">
-            {moreLike(show).map((other) => (
-                <Card key={other.slug} href={pageOf(other)} linkAs={Link} title={other.title} image={other.image} />
+            {moreLike(show).map((other, index) => (
+                <TrackedShow key={other.slug} titleId={other.slug} rowId="more-like-this" position={index + 1}>
+                    <Card href={pageOf(other)} linkAs={Link} title={other.title} image={other.image} />
+                </TrackedShow>
             ))}
         </div>
     );

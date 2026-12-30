@@ -1,6 +1,7 @@
 "use client";
 
 import { Player } from "@tenfoot-stream/catalogue-ui";
+import { track } from "@tenfoot-stream/events";
 import { sampleVideo, type Show } from "@tenfoot-stream/sample-shows";
 import { useRouter } from "next/navigation";
 import { pageOf } from "../../pageOf";
@@ -22,6 +23,8 @@ export function WatchScreen({ show }: { show: Show }) {
             captions={sampleVideo.captions}
             fullScreen
             onBack={goBack}
+            onStart={() => track({ type: "play", titleId: show.slug })}
+            onEnd={() => track({ type: "complete", titleId: show.slug })}
         />
     );
 }

@@ -90,6 +90,36 @@ test("Back in the player works for someone who opened its address directly", asy
     await expect(page.getByRole("heading", { level: 1, name: "Tall Forest" })).toBeVisible();
 });
 
+test("the API hears which shows were seen, opened, started and finished", async ({ page, sentEvents }) => {
+    test.slow(); // Events are sent every 5 seconds, and the video has to play to its end.
+    const soon = { timeout: 10_000 };
+    await page.goto("/");
+    await expect.poll(() => sentEvents, soon).toContainEqual({
+        type: "impression",
+        titleId: "the-slow-train",
+        rowId: "continue-watching",
+        position: 2,
+    });
+    // This row is still below the screen.
+    expect(sentEvents.filter((event) => event.rowId === "new-this-week")).toEqual([]);
+
+    const row = page.getByRole("list", { name: "New this week" });
+    await row.getByRole("link", { name: "Red Desert" }).click();
+    await page.getByRole("link", { name: "Watch" }).click();
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    // A pause doesn't start the video again.
+    await page.getByRole("button", { name: "Pause" }).click();
+    await page.getByRole("button", { name: "Play" }).click();
+    await page.locator("video").evaluate((video: HTMLVideoElement) => (video.currentTime = 58));
+
+    await expect.poll(() => sentEvents.filter((event) => event.type !== "impression"), { timeout: 20_000 }).toEqual([
+        { type: "click", titleId: "red-desert", rowId: "new-this-week", position: 2 },
+        { type: "play", titleId: "red-desert" },
+        { type: "complete", titleId: "red-desert" },
+    ]);
+});
+
 for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/not-a-page"]) {
     test(`${path} has no accessibility mistakes that axe can find`, async ({ page }) => {
         await page.goto(path);

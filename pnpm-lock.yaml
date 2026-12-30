@@ -100,6 +100,9 @@ importers:
 
   packages/catalogue-ui:
     dependencies:
+      '@tenfoot-stream/events':
+        specifier: workspace:*
+        version: link:../events
       '@tenfoot-stream/ui':
         specifier: workspace:*
         version: link:../ui

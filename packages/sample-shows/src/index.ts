@@ -11,6 +11,8 @@ export type Show = {
 };
 
 export type Row = {
+    /** For the data events. It stays the same when the title changes, such as after watching something else. */
+    id: string;
     title: string;
     items: { show: Show; detail?: string }[];
 };
@@ -112,6 +114,7 @@ export const featured: Show = shows.reef;
 
 export const rows: Row[] = [
     {
+        id: "continue-watching",
         title: "Continue watching",
         items: [
             { show: shows.harbour, detail: "24 min left" },
@@ -120,6 +123,7 @@ export const rows: Row[] = [
         ],
     },
     {
+        id: "because-you-watched",
         title: "Because you watched The Long Reef",
         items: [
             { show: shows.lake },
@@ -133,6 +137,7 @@ export const rows: Row[] = [
         ],
     },
     {
+        id: "new-this-week",
         title: "New this week",
         items: [
             { show: shows.city, detail: "New series" },
