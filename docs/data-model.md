@@ -1,0 +1,109 @@
+# Data
+
+What the apps read, what they send, and what they remember. There is no database yet, and the shows are made up.
+
+```
+packages/sample-shows ──► shows, rows, video ──► website and TV app
+                                                       │
+                                 seen, opened, started, finished
+                                                       ▼
+                                              POST /api/events ──► checked, then printed
+```
+
+A slug is the last part of a web address. It also says which show something is about: `red-desert` is the page `/titles/red-desert`.
+
+## Shows
+
+In [sample-shows](../packages/sample-shows/src/index.ts), as TypeScript. There are ten.
+
+| Field | Type | What it is |
+|---|---|---|
+| `slug` | text | Small letters, digits and dashes. Different for every show |
+| `title` | text | The name on the card |
+| `description` | text | One sentence, on the page of the show and in the banner |
+| `image` | text | The address of the picture. The files are in `apps/web/public/shows` |
+| `genres` | list of text | At least one. "More like this" shows the shows that share the most genres |
+| `minutes` | number | How long it is, or one episode of it |
+
+```json
+{
+  "slug": "red-desert",
+  "title": "Red Desert",
+  "description": "Four strangers cross the same desert in the same week, and only two of them planned to.",
+  "image": "/shows/red-desert.svg",
+  "genres": ["Drama", "Adventure"],
+  "minutes": 104
+}
+```
+
+## Rows
+
+The rows of the home screen, in the same file.
+
+| Field | Type | What it is |
+|---|---|---|
+| `id` | text | The name of the row in the data events. It stays the same when the title changes |
+| `title` | text | What people see, such as "Because you watched The Long Reef" |
+| `items` | list | The shows in the row. Each has a `show`, and can have a `detail`: a line under the title, such as "24 min left" |
+
+The same file has `sampleVideo`: the address of the video, the address of its captions, and the names of its makers. Every show plays this video.
+
+## Data events
+
+Both apps send what happened to a show as JSON, to `POST /api/events` of the website.
+
+| Event | When | Fields |
+|---|---|---|
+| `impression` | At least half of a show was in view for a second. Counted once for each place, until the page or app loads again | `titleId`, `ts`, `rowId`, `position` |
+| `click` | Someone opened a show from there | `titleId`, `ts`, `rowId`, `position` |
+| `play` | Its video started. Play after a pause doesn't count again | `titleId`, `ts` |
+| `complete` | Its video reached the end | `titleId`, `ts` |
+
+| Field | Type | What it is |
+|---|---|---|
+| `titleId` | text | The slug of the show |
+| `ts` | text | When it happened, in UTC |
+| `rowId` | text | The `id` of the row, or one of these: `featured` (the banner), `my-list`, `more-like-this` |
+| `position` | number | The place in the row. The first one is 1 |
+
+```json
+[
+  { "type": "impression", "titleId": "red-desert", "rowId": "new-this-week", "position": 2, "ts": "2026-12-30T07:00:00.000Z" },
+  { "type": "click", "titleId": "red-desert", "rowId": "new-this-week", "position": 2, "ts": "2026-12-30T07:00:04.000Z" },
+  { "type": "play", "titleId": "red-desert", "ts": "2026-12-30T07:00:09.000Z" }
+]
+```
+
+No event says who did it. There are no accounts, and no cookies are sent.
+
+**What they are for:** they answer questions such as these, once they are stored ([to-do list](TODO.md), entry 14).
+
+| Question | How to work it out |
+|---|---|
+| Which row do people choose from? | `click` ÷ `impression`, for each `rowId` |
+| Do people look past the first few shows? | `impression`, for each `position` |
+| Which show do people start and not finish? | `complete` ÷ `play`, for each `titleId` |
+
+## My list
+
+The website keeps it in the browser, in `localStorage` under `my-list`. It is a line of slugs, with the newest first: `red-desert,snow-line`. The TV app doesn't have this list yet.
+
+## What the TV reads about the app
+
+These files tell a TV what the app is called and how to start it.
+
+| File | What is in it |
+|---|---|
+| [appinfo.json](../apps/tv/lg/appinfo.json) (LG) | The id, version, name and icons, the size of the screen, and the file to open first |
+| [config.xml](../apps/tv/samsung/config.xml) (Samsung) | The same, and the oldest system it runs on, the only site it may load from, and permission to use the internet and the play and pause keys |
+
+## What gets checked
+
+| What | Checked by | What has to be true |
+|---|---|---|
+| Shows and rows | TypeScript, while typing and on every pull request | Every field is there and has the right type |
+| Data events | [schema.ts](../packages/events/src/schema.ts), in the API | The name is one of the four, every field is there with the right type, and there are no others. 1 to 100 events at a time. One mistake refuses the whole list |
+
+## Not built yet
+
+[architecture.md](architecture/architecture.md) has drafts of what comes later, such as how far someone is in a video.

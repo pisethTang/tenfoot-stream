@@ -1,6 +1,6 @@
 # Decisions
 
-The choices behind this project, and why each one was made.
+Each entry says what was chosen, why, and what it costs. The newest is at the bottom.
 
 ## 1. Support Samsung and LG TVs from 2023 on
 
@@ -55,3 +55,97 @@ People with a 2022 or older TV can't use the TV app. The website is still availa
 - LG: [Web API and Web Engine](https://webostv.developer.lge.com/develop/specifications/web-api-and-web-engine)
 - CSS and HTML support: [MDN browser-compat-data](https://github.com/mdn/browser-compat-data) and [Can I use](https://caniuse.com)
 - Vite: [Build options](https://vite.dev/config/build-options)
+
+## 2. Two apps, built from shared packages in one repo
+
+**Decided:** 27 December 2026
+
+**Chosen:** the website uses Next.js, and the TV app uses Vite. What both need is in `packages/`, in the same repo.
+
+**Why:** Next.js makes a ready HTML page for each show, which opens fast and is easy for search engines to read. A TV app is a folder of files on the TV, with no server to make pages, and Vite builds exactly that. With one repo, a pull request can change a component and both apps together, and the tests of both run on it.
+
+**Cost:** each app has its own screens and its own way to open a page, so a new screen has to be put together twice.
+
+## 3. pnpm for the packages
+
+**Decided:** 27 December 2026
+
+**Chosen:** pnpm installs the packages, and its workspace lets the projects in this repo use each other's code.
+
+**Why:** a project can only use the packages that it lists. With npm, `ui` could use a package that it forgot to list, because another project here installed it. The library would then break for whoever installs it. pnpm gives an error straight away.
+
+**Cost:** everyone who works on this repo has to install pnpm first.
+
+## 4. The components are a library on npm
+
+**Decided:** 27 December 2026
+
+**Chosen:** `packages/ui` has the components that any site can use, and is published as [@tenfoot-stream/ui](https://www.npmjs.com/package/@tenfoot-stream/ui). `packages/catalogue-ui` has the banner and the video player, and stays in this repo.
+
+**Why:** other sites use the same components, and each one is tested and fixed in one place. The version number tells them how big a change is. The player is separate, so that a site that only wants a button doesn't get a video player with it.
+
+**Cost:** a change to the library needs a note for the changelog and a release. Other sites only get it when they update.
+
+## 5. CSS variables for the look
+
+**Decided:** 27 December 2026
+
+**Chosen:** the colours and sizes that a site may want to change are CSS variables, such as `--button-background`. The components have no options for colours.
+
+**Why:** the website, the TV app and the other sites look different. Each one sets the variables once, and the same Button fits in. The TV app uses them for its larger text and thicker focus ring.
+
+**Cost:** nothing warns about a mistyped variable name. The component then keeps its standard look.
+
+## 6. Our own code for the arrow keys on a TV
+
+**Decided:** 29 December 2026
+
+**Chosen:** `packages/focus` moves the focus with the arrow keys of the remote. It is about 100 lines, and looks at where the links and buttons are on the screen.
+
+**Why:** it works with every link and button that is already there, so the components don't have to know about it. [Norigin Spatial Navigation](https://github.com/NoriginMedia/Norigin-Spatial-Navigation), a well-known library for this, needs code in each component that can get the focus.
+
+**Cost:** it only knows positions. It doesn't remember which show was last selected in a row, and it measures everything on the screen at each press. The two haven't been compared in the same app yet.
+
+## 7. One video player, with hls.js
+
+**Decided:** 29 December 2026
+
+**Chosen:** both apps use the same player. The video is HLS, which means that it is cut into short pieces, each in several qualities. [hls.js](https://github.com/video-dev/hls.js) picks the quality that fits the connection, and joins the pieces.
+
+**Why:** a slow connection gets a smaller picture, so the video keeps playing. With one player, the captions, the buttons and the "Try again" message are the same everywhere, and are tested once.
+
+**Cost:** hls.js is large: 120 kB compressed. The website only loads it when a player opens. The TV app is one file, so it reads hls.js at every start.
+
+## 8. Our own short video, on GitHub Pages
+
+**Decided:** 29 December 2026
+
+**Chosen:** the video is the first minute of Tears of Steel in three qualities. Its files are in `packages/sample-shows/video`, and go online together with Storybook.
+
+**Why:** the first version played a film from another company's demo server, which could stop at any time. This film is free to use, as long as its makers are named.
+
+**Cost:** every copy of this repo contains 13 MB of video, so there is only one minute, and every show plays the same one.
+
+## 9. The TV app's files are on the TV
+
+**Decided:** 29 December 2026
+
+**Chosen:** the packages for LG and Samsung contain the whole app. The other way is a tiny app that opens a website.
+
+**Why:** the app opens without waiting for a website. The shows and their pictures are in the package too, and only the video comes from the internet.
+
+**Cost:**
+- Every fix needs a new package on every TV. With a website, everyone would get it at once.
+- For the TV's browser, the API is on another site. The app has to be given its address when it is built, as `VITE_API_URL`, and cookies between the two may be blocked.
+
+## 10. One description for the data events
+
+**Decided:** 30 December 2026
+
+**Chosen:** `packages/events` describes the four events with [zod](https://zod.dev), a library that checks data. The TypeScript type for both apps and the check in the API are made from that description.
+
+**Why:** if the website sent `play` and the TV app sent `played`, the count would be split in two, and nothing would warn about it. Now the wrong name is an error while typing, and the API refuses it as well.
+
+**Cost:**
+- An event that can't be sent is lost, so the counts are a little too low.
+- The API takes events from any site, because it has to let the TV app in. Someone could send made-up ones.

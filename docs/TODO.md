@@ -54,9 +54,40 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Store the data events of item 12 too. `/api/events` only prints them for now.
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
-### Part 4: other sites
+### Part 4: show it to people
 
-- [ ] **16. Card and Rail for a movie site** (added 30 Dec): a few new options, all off by default, so that a second site can use both components. That site is a Next.js movie recommender. Its covers are drawn in code, and its rows sit inside Tabs.
+- [ ] **18. Put the website online** (added 30 Dec): give the website an address that anyone can open.
+
+  > **Why:** the README can only link to Storybook. To see the website itself, a visitor has to install it first, and most won't.
+
+  - [ ] Add an icon for the browser tab. Every page asks for one and gets "not found", which is the one mistake that Lighthouse finds.
+  - [ ] Choose the host together with item 14, because the API has to keep its data there.
+  - [ ] Put it online, and link it at the top of the README.
+  - [ ] Run Lighthouse on the live site, and update the scores in the README.
+
+- [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
+
+  > **Why:** none of them stops anyone, but they are the kind of thing people notice on a first look.
+
+  - [ ] TV home: with the second row selected, the top 8 px of the title "Continue watching" are cut off.
+  - [ ] Website on a phone: nothing shows that a row can be moved sideways, because the second Card ends right at the edge of the screen.
+  - [ ] Website player at 1440 x 900: the captions lie across the bottom edge of the picture.
+  - [ ] Show page: its content starts further to the right than the name of the site above it.
+
+## Done
+
+- [x] **17. Docs for visitors** (added 30 Dec): show in the README what the project is and how well it works, and write down the choices, the data and the rules for AI coding tools.
+
+  > **Why:** the README is what a visitor sees first, and it had no picture. Its first line also promised live channels, which aren't built.
+
+  - [x] README: pictures, how it works, scores, how to run it, and licences ([#51](https://github.com/pisethTang/tenfoot-stream/pull/51)).
+  - [x] [adr.md](adr.md): nine more choices, each with its reason and its cost.
+  - [x] [data-model.md](data-model.md): what the apps read, send and remember, and what the data events are for.
+  - [x] [AGENTS.md](../AGENTS.md): commands and rules for AI coding tools.
+  - [x] Licences: MIT for the code, CC BY 3.0 for the video.
+  - [x] Measure the scores: Lighthouse on three pages, and `pnpm reuse` on three sites.
+
+- [x] **16. Card and Rail for a movie site** (added 30 Dec): a few new options, all off by default, so that a second site can use both components. That site is a Next.js movie recommender. Its covers are drawn in code, and its rows sit inside Tabs.
 
   > **Why:** without them, that site would need its own copy of Card and Rail. Card only takes a picture file, and a mouse without a sideways wheel can't move a Rail.
 
@@ -66,9 +97,9 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Try the buttons in Chromium 94, the browser of the TVs.
   - [x] Merge the PR for Card, then the one for Rail, which builds on it.
   - [x] After both, merge [#32](https://github.com/pisethTang/tenfoot-stream/pull/32). It releases 0.4.0 with these options and the "use client" change.
-  - [ ] Install 0.4.0 in the movie site, and use Card and Rail there.
+  - [x] Install 0.4.0 in the movie site, and use Card and Rail there ([Recommendation_Engine #15](https://github.com/pisethTang/Recommendation_Engine/pull/15)).
 
-## Done
+  > **Result (30 Dec):** 32 uses of 7 components in this repo, the movie site and seth-tang.me together, so 4.57 on average. This repo alone is at 3.43.
 
 - [x] **12. Typed data events** (added 27 Dec): send the four events drafted in [architecture.md](architecture/architecture.md) (`impression`, `click`, `play`, `complete`) to `/api/events`, with one TypeScript type that both apps and the API share.
 
