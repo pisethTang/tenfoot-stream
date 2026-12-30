@@ -1,0 +1,14 @@
+# What the image of the website doesn't need. See apps/web/Dockerfile.
+.git
+.github
+**/node_modules
+**/dist
+**/.next
+**/.env*
+**/*.tsbuildinfo
+**/storybook-static
+apps/tv/packages
+docs
+e2e/test-results
+packages/sample-shows/video
+screenshots

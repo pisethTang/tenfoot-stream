@@ -44,15 +44,17 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] On the website: add a page to type the code in.
   - [ ] Send the token with every TV request, and check that the API sees the TV and the laptop as one person.
 
-- [ ] **14. Choose where viewing progress is stored** (added 27 Dec): a hosted SQLite service, or a server with its own disk.
+- [ ] **14. Save progress and events in Postgres** (added 27 Dec): the website keeps how far someone is in a video, and the data events of item 12, in a Postgres database at Neon.
 
-  > **Why:** the plan uses SQLite, which keeps its data in a file. Hosts such as Vercel don't keep files between requests, so everyone's progress would disappear.
+  > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
 
-  - [ ] Compare the two on price, setup and limits.
-  - [ ] Write the choice in [adr.md](adr.md).
+  - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
+  - [ ] Make a Neon account, with a project in Sydney.
+  - [ ] Create the tables for events and progress, from files in this repo.
+  - [ ] Store the data events. `/api/events` only prints them for now.
   - [ ] Save and read progress through `/api/progress/:titleId`.
-  - [ ] Store the data events of item 12 too. `/api/events` only prints them for now.
-  - [ ] Stop a video on one device, and check that it resumes on the other.
+  - [ ] Check that every page still opens when the database can't be reached.
+  - [ ] Stop a video on one device, and check that it resumes on the other. This needs item 13.
 
 ### Part 4: show it to people
 
@@ -60,10 +62,14 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   > **Why:** the README can only link to Storybook. To see the website itself, a visitor has to install it first, and most won't.
 
+  - [x] Choose the host, and write it in [adr.md](adr.md): AWS Lambda.
+  - [x] Put the website in an image that runs on Lambda, and test it on every PR ([#52](https://github.com/pisethTang/tenfoot-stream/pull/52)).
   - [ ] Add an icon for the browser tab. Every page asks for one and gets "not found", which is the one mistake that Lighthouse finds.
-  - [ ] Choose the host together with item 14, because the API has to keep its data there.
-  - [ ] Put it online, and link it at the top of the README.
-  - [ ] Run Lighthouse on the live site, and update the scores in the README.
+  - [ ] Describe what it needs on AWS in Terraform files, in `infra/`: a place for the images (ECR), the Lambda, CloudFront, and the address.
+  - [ ] Limit how much of it can run at once, so that a flood of requests can't run up the bill.
+  - [ ] Put it online from GitHub with every merge into `main`, without a saved AWS key.
+  - [ ] Measure how long the first request takes after a quiet period.
+  - [ ] Link it at the top of the README, run Lighthouse on it, and update the scores.
 
 - [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
 

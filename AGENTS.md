@@ -32,9 +32,12 @@ pnpm -r test                                 # unit tests
 pnpm test:scripts                            # tests of the scripts in scripts/
 pnpm --filter @tenfoot-stream/ui test:browsers   # every story, in three browsers
 pnpm test:apps                               # builds both apps, then uses them in the browsers
+
+docker build -f apps/web/Dockerfile -t tenfoot-web .   # the website as an image for AWS Lambda
+bash apps/web/test-image.sh tenfoot-web                # runs the image the way Lambda does
 ```
 
-The last two need the browsers once: `pnpm --filter @tenfoot-stream/ui exec playwright install`.
+`test:browsers` and `test:apps` need the browsers once: `pnpm --filter @tenfoot-stream/ui exec playwright install`.
 
 `.github/workflows/checks.yml` runs the typecheck and all of the tests on every pull request.
 
