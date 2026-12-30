@@ -40,7 +40,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [x] Write the event type in a package that both apps and the API can import: `packages/events` ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The type and the API's check are made from the same description, so they can't differ.
   - [x] Add `POST /api/events` to the website, and reject events that don't match the type ([#48](https://github.com/pisethTang/tenfoot-stream/pull/48)). The server prints the events, because there is no place to store them yet.
-  - [ ] Send the four events from the web app.
+  - [x] Send the four events from the web app ([#49](https://github.com/pisethTang/tenfoot-stream/pull/49)). A show counts as seen after a second with at least half of it in view, and only once until the page loads again.
   - [ ] Send the same four from the TV app.
   - [x] Check that a wrong name, such as `played`, is an error while typing ([#47](https://github.com/pisethTang/tenfoot-stream/pull/47)). The typecheck on every PR fails if it ever stops being one.
 

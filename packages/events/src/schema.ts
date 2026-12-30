@@ -1,6 +1,9 @@
 // The one description of a data event. The type for both apps and the check in the API are made from it,
 // so they can't differ. Only the API imports this file: the apps don't need the check, only the type.
 import { z } from "zod";
+import { MOST_AT_ONCE } from "./sendEvents";
+
+export { MOST_AT_ONCE };
 
 /** Small letters, digits and dashes, such as "red-desert". */
 const id = z.string().regex(/^[a-z0-9-]{1,100}$/);
@@ -34,5 +37,4 @@ const dataEvent = z.discriminatedUnion("type", [
 export type DataEvent = z.infer<typeof dataEvent>;
 
 /** The apps save up events, and send them together. */
-export const MOST_AT_ONCE = 100;
 export const dataEvents = z.array(dataEvent).min(1).max(MOST_AT_ONCE);

@@ -1,5 +1,6 @@
 "use client";
 
+import { TrackedShow } from "@tenfoot-stream/catalogue-ui";
 import { allShows } from "@tenfoot-stream/sample-shows";
 import { Button, Card, Dialog, Rail } from "@tenfoot-stream/ui";
 import Link from "next/link";
@@ -28,8 +29,10 @@ export function MyListRow() {
     return (
         <div className="my-list">
             <Rail title="My list">
-                {shows.map((show) => (
-                    <Card key={show.slug} href={pageOf(show)} linkAs={Link} title={show.title} image={show.image} />
+                {shows.map((show, index) => (
+                    <TrackedShow key={show.slug} titleId={show.slug} rowId="my-list" position={index + 1}>
+                        <Card href={pageOf(show)} linkAs={Link} title={show.title} image={show.image} />
+                    </TrackedShow>
                 ))}
             </Rail>
             <Button className="quiet-button" onClick={() => setAsking(true)}>Clear My list</Button>

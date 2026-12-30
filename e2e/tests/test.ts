@@ -18,7 +18,10 @@ type VideoSite = {
     down: boolean;
 };
 
-export const test = base.extend<{ videoSite: VideoSite; noErrors: void }>({
+/** A data event, without the time. */
+type SentEvent = { type: string; titleId: string; rowId?: string; position?: number };
+
+export const test = base.extend<{ videoSite: VideoSite; sentEvents: SentEvent[]; noErrors: void }>({
     /** Answers with the files of this repo, so a test sees the video of its own branch and needs no internet. */
     videoSite: [
         async ({ page }, use) => {
@@ -37,6 +40,17 @@ export const test = base.extend<{ videoSite: VideoSite; noErrors: void }>({
         },
         { auto: true },
     ],
+
+    /** The data events that the API has accepted from the page so far. */
+    sentEvents: async ({ page }, use) => {
+        const sent: SentEvent[] = [];
+        page.on("response", (response) => {
+            if (!response.url().endsWith("/api/events")) return;
+            expect(response.status()).toBe(204);
+            for (const { ts, ...event } of JSON.parse(response.request().postData()!)) sent.push(event);
+        });
+        await use(sent);
+    },
 
     /** Every test also fails if the page throws an error. */
     noErrors: [
