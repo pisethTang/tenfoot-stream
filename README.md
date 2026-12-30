@@ -30,6 +30,7 @@ pnpm test:apps                                             # builds both apps, t
 | `apps/tv` | The TV app, built with Vite for the browser in Samsung and LG TVs from 2023 |
 | `packages/ui` | The component library, published as [`@tenfoot-stream/ui`](https://www.npmjs.com/package/@tenfoot-stream/ui) |
 | `packages/catalogue-ui` | Components that only the web and TV apps use: the banner and the video player |
+| `packages/events` | What the apps report about the shows, such as "someone started a video" |
 | `packages/focus` | Moves the focus on the TV screen with the arrow keys of the remote |
 | `packages/sample-shows` | The made-up shows, until there is an API |
 | `e2e` | Tests that use the website and the TV app in real browsers, on every PR |

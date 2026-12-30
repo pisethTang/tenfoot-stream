@@ -1,0 +1,21 @@
+{
+  "name": "@tenfoot-stream/events",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What the web and TV apps report about the shows, and how they send it",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
