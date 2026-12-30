@@ -59,6 +59,10 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, star
     const [length, setLength] = useState(0);
     const [captionsOn, setCaptionsOn] = useState(true);
 
+    // The dot of the position bar moves once a second, so its white line has to do the same.
+    const second = Math.floor(time);
+    const lastSecond = Math.floor(length);
+
     const caption = useCaptions(videoRef, captionsOn);
     const { idle, wake } = useIdle(!paused && !failed);
     const canFillScreen = useSyncExternalStore(listenToFullScreen, () => document.fullscreenEnabled, () => false);
@@ -162,9 +166,9 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, star
                                 aria-label="Position"
                                 aria-valuetext={`${formatTime(time)} of ${formatTime(length)}`}
                                 min={0}
-                                max={Math.floor(length)}
-                                value={Math.floor(time)}
-                                style={{ "--played": `${length ? (time / length) * 100 : 0}%` } as CSSProperties}
+                                max={lastSecond}
+                                value={second}
+                                style={{ "--played": `${lastSecond ? (second / lastSecond) * 100 : 0}%` } as CSSProperties}
                                 onChange={(event) => goTo(event.currentTarget.valueAsNumber)}
                                 onKeyDown={jumpWithArrowKeys}
                             />
