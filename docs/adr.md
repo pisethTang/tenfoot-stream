@@ -154,7 +154,7 @@ People with a 2022 or older TV can't use the TV app. The website is still availa
 
 **Decided:** 30 December 2026
 
-**Chosen:** the website is a Docker image that runs on Lambda, with CloudFront in front of it. Lambda starts the image when a request comes in. CloudFront keeps copies of the pages close to visitors, so most page views never reach Lambda.
+**Chosen:** the website is a Docker image that runs on Lambda, with CloudFront in front of it. Lambda starts the image when a request comes in. CloudFront keeps copies of the pages close to visitors, so most page views never reach Lambda. The code files and pictures come from S3, which is file storage: they are 21 of the 45 requests of a first visit to the home page. [infra/](../infra/README.md) has the Terraform files.
 
 **Why:** nothing runs, and nothing is billed, while nobody visits. The image is a normal web server. [Lambda Web Adapter](https://github.com/aws/aws-lambda-web-adapter) is the only part made for Lambda, so the same image also runs on a laptop or on another service.
 

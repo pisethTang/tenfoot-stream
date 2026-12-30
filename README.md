@@ -82,6 +82,7 @@ pnpm test:apps                                             # builds both apps, t
 | [packages/focus](packages/focus) | Moves the focus on the TV screen with the arrow keys of the remote |
 | [packages/sample-shows](packages/sample-shows) | The made-up shows, until there is an API |
 | [e2e](e2e) | Tests that use the website and the TV app in real browsers, on every PR |
+| [infra](infra) | What the website needs on AWS, as Terraform files |
 | [docs](docs) | [To-do list](docs/TODO.md), [requirements](docs/requirements.md), [architecture](docs/architecture/architecture.md), [decisions](docs/adr.md) and [data](docs/data-model.md) |
 | [AGENTS.md](AGENTS.md) | Commands and rules for AI coding tools |
 

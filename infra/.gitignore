@@ -1,0 +1,9 @@
+# What `terraform init` downloads
+.terraform/
+# Names the bucket that keeps the state, and with it the AWS account
+backend.hcl
+# The state itself is in that bucket
+*.tfstate
+*.tfstate.*
+# Made from lambda/ during a plan
+.build/

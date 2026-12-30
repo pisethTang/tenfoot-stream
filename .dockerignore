@@ -9,6 +9,7 @@
 **/storybook-static
 apps/tv/packages
 docs
+infra
 e2e/test-results
 packages/sample-shows/video
 screenshots
