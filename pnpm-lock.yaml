@@ -57,6 +57,9 @@ importers:
       '@tenfoot-stream/catalogue-ui':
         specifier: workspace:*
         version: link:../../packages/catalogue-ui
+      '@tenfoot-stream/events':
+        specifier: workspace:*
+        version: link:../../packages/events
       '@tenfoot-stream/sample-shows':
         specifier: workspace:*
         version: link:../../packages/sample-shows
