@@ -1,0 +1,13 @@
+/*
+ * Only for screen readers. display: none would hide it from them too.
+ * Put it in an element with position: relative. Otherwise, in a row that scrolls, it can make the page wider.
+ */
+.tenfoot-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

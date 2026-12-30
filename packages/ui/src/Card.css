@@ -32,6 +32,23 @@
     object-fit: cover;
 }
 
+/* Fills the frame with the cover, whatever kind of element it is. The grid makes that work for a span too. */
+.tenfoot-card-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template: 100% / 100%;
+    width: 100%;
+    height: 100%;
+}
+
+.tenfoot-card-cover > * {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+}
+
 .tenfoot-card-title,
 .tenfoot-card-detail {
     display: block;

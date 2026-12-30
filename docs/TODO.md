@@ -63,6 +63,20 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Save and read progress through `/api/progress/:titleId`.
   - [ ] Stop a video on one device, and check that it resumes on the other.
 
+### Part 4: other sites
+
+- [ ] **16. Card and Rail for a movie site** (added 30 Dec): a few new options, all off by default, so that a second site can use both components. That site is a Next.js movie recommender. Its covers are drawn in code, and its rows sit inside Tabs.
+
+  > **Why:** without them, that site would need its own copy of Card and Rail. Card only takes a picture file, and a mouse without a sideways wheel can't move a Rail.
+
+  - [x] Card: `cover` for something drawn in code, and `hideTitle` for a cover that already shows the title ([#43](https://github.com/pisethTang/tenfoot-stream/pull/43)).
+  - [ ] Rail: `scrollButtons` for people with a mouse, `hideTitle`, `description`, and `--rail-start-space` for the space at the start of the row.
+  - [ ] Check that nothing changes without the options: the same 93 pictures of the stories, the website and the TV app, before and after.
+  - [ ] Try the buttons in Chromium 94, the browser of the TVs.
+  - [ ] Merge the PR for Card, then the one for Rail, which builds on it.
+  - [ ] After both, merge [#32](https://github.com/pisethTang/tenfoot-stream/pull/32). It releases 0.4.0 with these options and the "use client" change.
+  - [ ] Install 0.4.0 in the movie site, and use Card and Rail there.
+
 ## Done
 
 - [x] **Check SkipLink on the live seth-tang.me** (added 29 Dec): the new version was deployed while the domain didn't lead to the site.

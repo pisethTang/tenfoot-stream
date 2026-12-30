@@ -40,3 +40,29 @@ test("uses the link component you give it", () => {
     expect(link.getAttribute("href")).toBe("/titles/the-long-reef");
     expect(link.className).toBe("tenfoot-card");
 });
+
+test("shows a cover in place of the picture, and a screen reader skips it", () => {
+    render(<Card href="/titles/the-long-reef" title="The Long Reef" cover={<svg><text>REEF 2026</text></svg>} detail="24 min left" />);
+
+    const link = screen.getByRole("link", { name: /^The Long Reef ?24 min left$/ });
+
+    expect(link.textContent).toContain("REEF 2026");
+    expect(link.querySelector("img")).toBeNull();
+});
+
+test("a hidden title is still in the link's name", () => {
+    render(<Card href="/titles/the-long-reef" title="The Long Reef" image="/reef.jpg" hideTitle detail="24 min left" />);
+
+    const link = screen.getByRole("link", { name: /^The Long Reef ?24 min left$/ });
+
+    expect(link.querySelector(".tenfoot-card-title")).toBeNull();
+    expect(screen.getByText("The Long Reef").className).toBe("tenfoot-visually-hidden");
+});
+
+test("TypeScript asks for either a picture or a cover", () => {
+    // `pnpm typecheck` fails if one of these stops being a mistake.
+    // @ts-expect-error: neither of them
+    <Card href="/titles/the-long-reef" title="The Long Reef" />;
+    // @ts-expect-error: both of them
+    <Card href="/titles/the-long-reef" title="The Long Reef" image="/reef.jpg" cover={<svg />} />;
+});
