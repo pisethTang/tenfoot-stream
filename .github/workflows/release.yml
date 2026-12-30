@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
 
+# Two runs at once both rewrite the "Version Packages" branch, and both fail.
+# "max" keeps every waiting run. Otherwise a third merge cancels the second, which may be the one that publishes.
+concurrency:
+  group: release
+  queue: max
+
 permissions:
   contents: write
   pull-requests: write
