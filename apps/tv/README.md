@@ -60,14 +60,20 @@ A Samsung TV only installs apps that are signed with a certificate from Samsung,
 
 ## Data events
 
-The app can report which shows were seen, opened, started and finished, to `/api/events` of the website. Give it the address of the website, and it sends the same events as the website does:
+The app can report which shows were seen, opened, started and finished, to `/api/events` of the website.
+
+**It has to be told where the website is.** A page of the website sends to the address it came from. The TV app came from the TV itself, or from port 5173 while you work on it, and there is no API there. So you give it the address when you start or build it:
 
 ```sh
 pnpm dev:web                                      # prints every event it gets
 VITE_API_URL=http://localhost:3000 pnpm dev:tv    # in a second terminal
 ```
 
-`pnpm package:tv` takes the address in the same way. A real TV needs the IP address of the computer instead of `localhost`. Without an address, the app sends nothing.
+- `VITE_API_URL=…` in front of a command sets a value for that one command. Vite, the tool that builds the app, puts it into the app's code. It only does that with names that start with `VITE_`.
+- `http://localhost:3000` is where `pnpm dev:web` runs. If something else uses port 3000, it takes the next one, such as 3001, and prints the address. Use that one.
+- Without an address, the app works as usual and sends nothing.
+
+`pnpm package:tv` takes the address in the same way. A real TV needs the IP address of the computer instead of `localhost`, because on the TV, `localhost` is the TV.
 
 ## How it differs from the website
 
