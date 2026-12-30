@@ -1,4 +1,4 @@
-import { Hero } from "@tenfoot-stream/catalogue-ui";
+import { Hero, TrackedShow } from "@tenfoot-stream/catalogue-ui";
 import { featured, rows } from "@tenfoot-stream/sample-shows";
 import { Card, Rail } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
@@ -19,24 +19,27 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
     return (
         <div ref={screen} hidden={hidden} onFocus={(event) => (lastFocused.current = event.target)}>
             <h1 className="visually-hidden">Home</h1>
-            <Hero
-                title={featured.title}
-                description={featured.description}
-                image={pictureOf(featured)}
-                href={pageOf(featured)}
-            />
+            <TrackedShow titleId={featured.slug} rowId="featured" position={1}>
+                <Hero
+                    title={featured.title}
+                    description={featured.description}
+                    image={pictureOf(featured)}
+                    href={pageOf(featured)}
+                />
+            </TrackedShow>
             <div className="rows">
                 {rows.map((row) => (
                     // The app moves the focus itself. With the Rail's own arrow keys on, one press would move twice.
-                    <Rail key={row.title} title={row.title} arrowKeys={false}>
-                        {row.items.map(({ show, detail }) => (
-                            <Card
-                                key={show.slug}
-                                href={pageOf(show)}
-                                title={show.title}
-                                image={pictureOf(show)}
-                                detail={detail}
-                            />
+                    <Rail key={row.id} title={row.title} arrowKeys={false}>
+                        {row.items.map(({ show, detail }, index) => (
+                            <TrackedShow key={show.slug} titleId={show.slug} rowId={row.id} position={index + 1}>
+                                <Card
+                                    href={pageOf(show)}
+                                    title={show.title}
+                                    image={pictureOf(show)}
+                                    detail={detail}
+                                />
+                            </TrackedShow>
                         ))}
                     </Rail>
                 ))}

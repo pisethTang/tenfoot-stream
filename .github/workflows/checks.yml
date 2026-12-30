@@ -41,6 +41,9 @@ jobs:
       - run: pnpm --filter @tenfoot-stream/ui build
       - run: pnpm --filter web build
       - run: pnpm --filter tv build
+        env:
+          # The website that the tests start. The TV app sends its data events there.
+          VITE_API_URL: http://127.0.0.1:4310
       - run: pnpm --filter e2e test:apps
       # A recording of every step of a failed test. Download it, and open it with: npx playwright show-trace <file>
       - uses: actions/upload-artifact@v7

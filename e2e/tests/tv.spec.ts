@@ -129,6 +129,36 @@ test("the play, pause, rewind and forward keys of the remote work", async ({ pag
     await expect(play).toBeVisible();
 });
 
+test("the API hears the same events as from the website", async ({ page, sentEvents }) => {
+    test.slow(); // Events are sent every 5 seconds, and the video has to play to its end.
+    await page.goto(APP);
+    await expect.poll(() => sentEvents, { timeout: 10_000 }).toContainEqual({
+        type: "impression",
+        titleId: "the-slow-train",
+        rowId: "continue-watching",
+        position: 2,
+    });
+
+    // To the second show of the row "Because you watched", then to its video.
+    for (const key of ["ArrowDown", "ArrowDown", "ArrowRight"]) await page.keyboard.press(key);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    // A pause doesn't start the video again.
+    await pressRemoteKey(page, 19);
+    await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+    await pressRemoteKey(page, 415);
+    await page.locator("video").evaluate((video: HTMLVideoElement) => (video.currentTime = 58));
+
+    await expect.poll(() => sentEvents.filter((event) => event.type !== "impression"), { timeout: 20_000 }).toEqual([
+        { type: "click", titleId: "tall-forest", rowId: "because-you-watched", position: 2 },
+        { type: "play", titleId: "tall-forest" },
+        { type: "complete", titleId: "tall-forest" },
+    ]);
+});
+
 for (const screen of ["#", "#/titles/the-long-reef", "#/watch/the-long-reef"]) {
     test(`${screen} has no accessibility mistakes that axe can find`, async ({ page }) => {
         await page.goto(APP + screen);
