@@ -68,9 +68,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Describe what it needs on AWS in Terraform files, in [infra/](../infra/README.md): a place for the images (ECR), the Lambda, a bucket for code and pictures (S3), CloudFront, and the address `tenfoot.seth-tang.me` ([#53](https://github.com/pisethTang/tenfoot-stream/pull/53)).
   - [x] Stop it at 1,000 calls in 5 minutes, so that a flood of requests can't run up the bill (also #53). This AWS account runs at most 10 Lambdas at the same time, and the website shares them with the other projects in it.
   - [x] Read Terraform's list of what it would create, then create it with the steps in [infra/README.md](../infra/README.md#create-it) (31 Dec: 25 things, also #53).
-  - [ ] Release it from GitHub with every merge into `main`, without a saved AWS key: push the image, upload the code and pictures, and clear CloudFront's copies of the pages.
+  - [x] Upload the code and pictures of the first version by hand, and run the browser tests on the live site (31 Dec: 28 files, 15 of 15 tests pass).
+  - [x] Release it from GitHub with every merge that changes it, without a saved AWS key: push the image, upload the code and pictures, check the website, and clear CloudFront's copies of the pages. When the check fails, the previous version comes back ([#55](https://github.com/pisethTang/tenfoot-stream/pull/55)).
   - [ ] Measure how long the first request takes after a quiet period.
-  - [ ] Link it at the top of the README, run Lighthouse on it, and update the scores.
+  - [x] Link it at the top of the README (also #55).
+  - [ ] Run Lighthouse on it, and update the scores.
 
 - [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
 

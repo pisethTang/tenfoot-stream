@@ -36,6 +36,7 @@ pnpm test:apps                               # builds both apps, then uses them 
 
 docker build -f apps/web/Dockerfile -t tenfoot-web .   # the website as an image for AWS Lambda
 bash apps/web/test-image.sh tenfoot-web                # runs the image the way Lambda does
+bash apps/web/test-live.sh https://tenfoot.seth-tang.me   # checks the website that is online
 ```
 
 `test:browsers` and `test:apps` need the browsers once: `pnpm --filter @tenfoot-stream/ui exec playwright install`.
@@ -61,4 +62,4 @@ bash apps/web/test-image.sh tenfoot-web                # runs the image the way 
 - Give each change its own branch and pull request into `main`, named like `feat/…`, `fix/…` or `docs/…`. Commit messages start the same way, such as `feat: add Rail`.
 - Update `docs/TODO.md` in the same pull request.
 - Merge with a merge commit, and keep the branch.
-- Ask the owner before every merge. Merging into `main` updates the online Storybook, and merging the pull request called "Version Packages" publishes the library on npm.
+- Ask the owner before every merge. Merging into `main` updates the online Storybook, a change to `apps/web` or `packages` also puts [the website](https://tenfoot.seth-tang.me) online ([how](infra/README.md#release-a-new-version)), and merging the pull request called "Version Packages" publishes the library on npm.
