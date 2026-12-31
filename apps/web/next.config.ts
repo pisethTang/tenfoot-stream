@@ -4,7 +4,7 @@ const config: NextConfig = {
     // For the image that runs on Lambda (see the Dockerfile). `next start` and the tests use a normal build.
     output: process.env.STANDALONE ? "standalone" : undefined,
     // These have no build of their own, so Next.js compiles their TypeScript.
-    transpilePackages: ["@tenfoot-stream/catalogue-ui", "@tenfoot-stream/events", "@tenfoot-stream/sample-shows"],
+    transpilePackages: ["@tenfoot-stream/catalogue-ui", "@tenfoot-stream/events", "@tenfoot-stream/progress", "@tenfoot-stream/sample-shows"],
     // Next.js doesn't let anyone keep the icons, so every visit would ask the Lambda for one. A day, like the pictures.
     headers: async () =>
         ["/icon.svg", "/favicon.ico"].map((source) => ({

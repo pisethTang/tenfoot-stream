@@ -53,7 +53,8 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
   - [x] Store the data events. `/api/events` only printed them (also #63).
   - [ ] Run `terraform apply` for the locked place that keeps the address of the database, then follow [the steps](../infra/README.md#connect-the-database).
-  - [ ] Save and read progress through `/api/progress/:titleId`.
+  - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
+  - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
   - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.
   - [ ] Stop a video on one device, and check that it resumes on the other. This needs item 13.
 

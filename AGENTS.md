@@ -11,6 +11,7 @@ A streaming catalogue as a website and a TV app, both built from one component l
 | `packages/ui/` | The component library, published as `@tenfoot-stream/ui` |
 | `packages/catalogue-ui/` | Components that only the two apps use: the banner and the video player |
 | `packages/events/` | What the apps report about the shows, and the code that sends it |
+| `packages/progress/` | Remembers how far someone is in a video |
 | `packages/focus/` | Moves the focus on a TV with the arrow keys |
 | `packages/sample-shows/` | The made-up shows, and the video |
 | `e2e/` | Tests that use both apps in real browsers |

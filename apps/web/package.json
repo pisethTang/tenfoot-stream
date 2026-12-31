@@ -15,6 +15,7 @@
     "@aws-sdk/client-ssm": "^3.1200.0",
     "@tenfoot-stream/catalogue-ui": "workspace:*",
     "@tenfoot-stream/events": "workspace:*",
+    "@tenfoot-stream/progress": "workspace:*",
     "@tenfoot-stream/sample-shows": "workspace:*",
     "@tenfoot-stream/ui": "workspace:*",
     "next": "^16.5.3",

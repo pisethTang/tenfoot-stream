@@ -8,6 +8,8 @@ packages/sample-shows ──► shows, rows, video ──► website and TV app
                                  seen, opened, started, finished
                                                        ▼
                                               POST /api/events ──► checked ──► Postgres
+                                                                                  ▲
+website ◄── where someone stopped ──► GET and PUT /api/progress/red-desert ───────┘
 ```
 
 A slug is the last part of a web address. It also says which show something is about: `red-desert` is the page `/titles/red-desert`.
@@ -74,7 +76,7 @@ Both apps send what happened to a show as JSON, to `POST /api/events` of the web
 ]
 ```
 
-No event says who did it. There are no accounts, and no cookies are sent.
+No event says who did it. They are sent without the cookie from the next part.
 
 **Where they go:** each event is a row in the table [`events`](../apps/web/database/tables/001-events.sql). A database column has small letters and no capitals, so `titleId` is `title_id` there, `ts` is `happened_at`, and `saved_at` is when it arrived. Without a database, the website prints the events instead.
 
@@ -99,6 +101,34 @@ group by row_id
 order by percent desc nulls last;
 ```
 
+## Where someone stopped
+
+The player reports the place every 10 seconds, on a pause, and when the person leaves. When the video is over, it reports 0, so that it starts again next time.
+
+| Request | Answer |
+|---|---|
+| `GET /api/progress/red-desert` | `{ "positionSec": 24 }`, in whole seconds. 0 if this person hasn't watched it |
+| `PUT /api/progress/red-desert` with `{ "positionSec": 24 }` | 204: saved |
+
+There are no accounts. The first time a browser saves a place, the API makes up a long secret text (a token) and gives it to that browser in a cookie. The cookie comes along with every later request, and says that it is the same browser.
+
+Three [tables](../apps/web/database/tables/002-progress.sql) keep this:
+
+```
+people           devices                              progress
+id      ◄────    person_id                 ┌──────    person_id
+        ◄──────────────────────────────────┘          title_id, position_sec, updated_at
+                 token_hash, used_at
+```
+
+| Table | One row is | Why it is like this |
+|---|---|---|
+| `people` | A number, and nothing else | Several devices can belong to one person. No name or email is needed for that |
+| `devices` | A browser | It has a fingerprint (SHA-256) of the token. Someone who reads the table can't work out the token from it |
+| `progress` | One person's place in one show | |
+
+A second cookie, `known-device`, only says that the first one is there, because the code of a page can't read the first. A browser without it starts the video right away, and doesn't ask where. A device that hasn't saved anything for a year is forgotten.
+
 ## My list
 
 The website keeps it in the browser, in `localStorage` under `my-list`. It is a line of slugs, with the newest first: `red-desert,snow-line`. The TV app doesn't have this list yet.
@@ -117,8 +147,9 @@ These files tell a TV what the app is called and how to start it.
 | What | Checked by | What has to be true |
 |---|---|---|
 | Shows and rows | TypeScript, while typing and on every pull request | Every field is there and has the right type |
+| The place in a video | [schema.ts](../packages/progress/src/schema.ts), in the API | A whole number of seconds from 0 to a day, for a show that exists |
 | Data events | [schema.ts](../packages/events/src/schema.ts), in the API | The name is one of the four, every field is there with the right type, and there are no others. 1 to 100 events at a time. One mistake refuses the whole list |
 
 ## Not built yet
 
-[architecture.md](architecture/architecture.md) has drafts of what comes later, such as how far someone is in a video.
+[architecture.md](architecture/architecture.md) has drafts of what comes later, such as search and live channels.
