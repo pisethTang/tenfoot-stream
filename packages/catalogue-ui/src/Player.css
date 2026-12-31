@@ -1,6 +1,8 @@
 /* The --button and --focus-ring variables come from the CSS of @tenfoot-stream/ui. */
 .tenfoot-player {
     --focus-ring-color: #ffffff;
+    /* How tall the black bars above and below the picture are. */
+    --player-bar: max(0px, (100vh - 100vw / var(--video-shape, 1.78)) / 2);
 
     /* As tall as the window. When the title and the buttons need more, such as at 400% zoom, it gets taller, and the page
        scrolls. */
@@ -143,10 +145,16 @@
     flex: none;
 }
 
-/* Above the buttons while they show, and near the edge of the screen while they don't. */
+/*
+ * Above the buttons while they show, and near the edge of the screen while they don't. That is the lowest place.
+ * A caption of two lines, 3.2em, may not fit into the black bar there, and would lie across the edge of the picture. Then
+ * the part with * 1000 is large, so min() picks the place just inside the picture. If it fits, that part is below zero.
+ */
 .tenfoot-player-caption {
+    --lowest: 100%;
+
     position: absolute;
-    bottom: 100%;
+    bottom: max(var(--lowest), min(var(--player-bar) + 8px, (var(--lowest) + 3.2em - var(--player-bar)) * 1000));
     left: 0;
     right: 0;
     padding: 0 var(--player-side-space, 16px);
@@ -158,7 +166,7 @@
 }
 
 .tenfoot-player-idle .tenfoot-player-caption {
-    bottom: var(--player-top-space, 16px);
+    --lowest: var(--player-top-space, 16px);
 }
 
 .tenfoot-player-caption span {

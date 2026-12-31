@@ -90,6 +90,8 @@ function Screen({ title, detail, src, captions, descriptions, fullScreen = false
     const [paused, setPaused] = useState(true);
     const [time, setTime] = useState(startAt);
     const [length, setLength] = useState(0);
+    /** Width divided by height. Unknown until the video loads. */
+    const [shape, setShape] = useState<number>();
     const [captionsOn, setCaptionsOn] = useState(true);
     const [descriptionsOn, setDescriptionsOn] = useState(false);
 
@@ -152,6 +154,7 @@ function Screen({ title, detail, src, captions, descriptions, fullScreen = false
             ref={playerRef}
             aria-label="Video player"
             className={`tenfoot-player ${idle ? "tenfoot-player-idle" : ""}`.trim()}
+            style={{ "--video-shape": shape } as CSSProperties}
             onKeyDownCapture={showButtonsFirst}
             onPointerMove={wake}
             onPointerDown={wake}
@@ -167,6 +170,7 @@ function Screen({ title, detail, src, captions, descriptions, fullScreen = false
                 onPointerUp={playWithMouse}
                 onPlay={() => setPaused(false)}
                 onPause={() => setPaused(true)}
+                onLoadedMetadata={({ currentTarget: { videoWidth, videoHeight } }) => videoHeight && setShape(videoWidth / videoHeight)}
                 onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
                 onDurationChange={(event) => setLength(Number.isFinite(event.currentTarget.duration) ? event.currentTarget.duration : 0)}
                 onWaiting={() => setLoading(true)}

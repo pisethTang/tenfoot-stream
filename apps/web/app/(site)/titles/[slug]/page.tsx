@@ -20,12 +20,16 @@ export default async function TitlePage({ params }: ShowPageProps) {
 
     return (
         <article className="title-page">
-            <img alt="" src={show.image} className="title-picture" />
-            <h1>{show.title}</h1>
-            <p>{show.description}</p>
-            <div className="title-actions">
-                <ButtonLink href={watchPageOf(show)} linkAs={Link}>Watch</ButtonLink>
-                <MyListButton slug={show.slug} />
+            <div className="title-top">
+                <img alt="" src={show.image} className="title-picture" />
+                <div className="title-text">
+                    <h1>{show.title}</h1>
+                    <p>{show.description}</p>
+                    <div className="title-actions">
+                        <ButtonLink href={watchPageOf(show)} linkAs={Link}>Watch</ButtonLink>
+                        <MyListButton slug={show.slug} />
+                    </div>
+                </div>
             </div>
             <ShowTabs show={show} />
         </article>

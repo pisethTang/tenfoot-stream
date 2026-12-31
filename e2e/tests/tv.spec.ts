@@ -41,6 +41,19 @@ test("the focused item is never in the outer 5% of the screen, which some TVs cu
     }
 });
 
+test("the top of the screen never cuts through the title of a row", async ({ page }) => {
+    await page.goto(APP);
+    await expect(page.getByRole("link").first()).toBeFocused();
+
+    for (let row = 1; row <= 3; row++) {
+        await page.keyboard.press("ArrowDown");
+        const cut = page.getByRole("heading", { level: 2 }).evaluateAll((titles) =>
+            titles.filter((title) => title.getBoundingClientRect().top < 0 && title.getBoundingClientRect().bottom > 0).map((title) => title.textContent),
+        );
+        expect(await cut, `with row ${row} selected`).toEqual([]);
+    }
+});
+
 test("Samsung's Back key returns to the same Card, and closes the app on the home screen", async ({ page }) => {
     await page.addInitScript(() => {
         // A stand-in for the function that only exists on a Samsung TV.

@@ -1,6 +1,7 @@
 :root {
     --page-background: #0b1120;
     --page-text: #f8fafc;
+    --side-space: 32px; /* left of the site's name, and of the content of every page */
 
     /* The browser draws its own parts, such as scrollbars, to match a dark page. */
     color-scheme: dark;
@@ -30,7 +31,7 @@ main:focus {
     align-items: baseline;
     justify-content: space-between;
     gap: 8px 24px;
-    padding: 16px 32px;
+    padding: 16px var(--side-space);
 }
 
 .site-name,
@@ -62,15 +63,37 @@ main:focus {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-    padding: 24px 0 24px 20px;
+    padding: 24px 0 24px calc(var(--side-space) - 12px);
 }
 
 .title-page {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 32px 32px;
+    padding: 0 var(--side-space) 32px;
     font-size: 18px;
     line-height: 1.5;
+}
+
+/* The text is under the site's name, and the picture is next to it, so Watch is in view without scrolling. */
+@media (min-width: 801px) {
+    .title-top {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 48px;
+    }
+
+    .title-text {
+        flex: 1;
+    }
+
+    .title-text h1 {
+        margin: 0;
+        font-size: 48px;
+        line-height: 1.15;
+    }
+
+    .title-top .title-picture {
+        width: min(55%, 1000px);
+    }
 }
 
 .title-picture {
@@ -83,8 +106,7 @@ main:focus {
 
 .link-tv {
     max-width: 480px;
-    margin: 0 auto;
-    padding: 0 32px 32px;
+    padding: 0 var(--side-space) 32px;
     font-size: 18px;
     line-height: 1.5;
 }
@@ -135,7 +157,7 @@ main:focus {
 }
 
 .my-list {
-    padding: 0 0 24px 20px;
+    padding: 0 0 24px calc(var(--side-space) - 12px);
 }
 
 .my-list .quiet-button {
@@ -185,7 +207,7 @@ main:focus {
 }
 
 .site-footer {
-    padding: 24px 32px;
+    padding: 24px var(--side-space);
     font-size: 14px;
 }
 
@@ -201,23 +223,28 @@ main:focus {
 
 @media (max-width: 800px) {
     :root {
-        --rail-item-width: 180px;
+        --side-space: 16px;
+        /* On a phone, a part of the third Card shows, so people see that the row goes on. */
+        --rail-item-width: min(40vw, 180px);
     }
 
     .site-header,
     .site-footer {
-        padding: 16px;
+        padding-top: 16px;
+        padding-bottom: 16px;
     }
 
     .rows {
-        padding: 16px 0 16px 4px;
+        padding-top: 16px;
+        padding-bottom: 16px;
     }
 
-    .title-page {
-        padding: 0 16px 24px;
+    .title-page,
+    .link-tv {
+        padding-bottom: 24px;
     }
 
     .my-list {
-        padding: 0 0 16px 4px;
+        padding-bottom: 16px;
     }
 }
