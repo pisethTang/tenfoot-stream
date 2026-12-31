@@ -49,11 +49,11 @@ resource "aws_iam_role_policy" "release" {
         Resource = "*"
       },
       {
-        # The other half of that login, and only for that store.
-        Effect    = "Allow"
-        Action    = "sts:GetServiceBearerToken"
-        Resource  = "*"
-        Condition = { StringEquals = { "sts:AWSServiceName" = "ecr-public.amazonaws.com" } }
+        # The other half of that login. It does nothing without the half above. Don't limit it to the name of that store
+        # with sts:AWSServiceName: AWS then refuses the login.
+        Effect   = "Allow"
+        Action   = "sts:GetServiceBearerToken"
+        Resource = "*"
       },
       {
         # Push an image.
