@@ -33,7 +33,7 @@ const video = () =>
         const { currentTime, paused, videoWidth, error, src } = document.querySelector("video");
         return { currentTime, paused, videoWidth, error: error && error.message, src: src.slice(0, 40) };
     `);
-const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 10_000);
+const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 20_000);
 
 /** What is on the screen. On GitHub's Mac, Safari doesn't draw text or pictures on any website, only the video. */
 function picture(name) {
@@ -55,8 +55,11 @@ try {
     console.log(capabilities.get("browserName"), capabilities.get("browserVersion"), capabilities.get("platformName"));
 
     await driver.get(`${site}/titles/red-desert`);
-    await (await driver.wait(until.elementLocated(By.linkText("Watch")), 10_000)).click();
-    await driver.wait(until.elementLocated(By.css("video")), 10_000);
+    const watch = await driver.wait(until.elementLocated(By.linkText("Watch")), 10_000);
+    // GitHub's iPhone is so slow that a tap becomes a long press, which opens a preview of the link.
+    if (device === "iphone") await driver.executeScript("arguments[0].click()", watch);
+    else await watch.click();
+    await driver.wait(until.elementLocated(By.css("video")), 20_000);
 
     await expectVideo("the video is ready", ({ videoWidth }) => videoWidth > 0);
     // Safari may wait for the person to press Play before it plays a video with sound.
