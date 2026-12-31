@@ -84,6 +84,17 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Website player at 1440 x 900: the captions lie across the bottom edge of the picture.
   - [ ] Show page: its content starts further to the right than the name of the site above it.
 
+- [ ] **21. Check the website against WCAG 2.2 AA** (added 31 Dec): WCAG is the standard list of accessibility rules, and [requirements.md](requirements.md) promises level AA.
+
+  > **Why:** axe finds no mistakes, but a tool can only judge some of the rules. It can't see whether text is readable on a moving picture, or whether a blind person can follow a video.
+
+  - [x] Run axe with every A and AA rule on 16 pages and states: 47 different rules pass, and none fails.
+  - [x] Use every page with only the keyboard: everything can be reached, always shows a ring, and nothing holds on to the focus.
+  - [x] Check zoom up to 400%, wider text spacing, and the size of everything that can be pressed.
+  - [x] Measure the contrast of all text. In the player, "Loading…" and the times were hard to read on a bright picture, and now they aren't ([#59](https://github.com/pisethTang/tenfoot-stream/pull/59)).
+  - [ ] Add an audio description to the video: a voice that says what the picture shows. A blind person now misses the rocket launch and the text "40 years later". Rules 1.2.3 and 1.2.5 ask for it.
+  - [ ] Listen to every page with a real screen reader: NVDA on Windows, and VoiceOver on an iPhone.
+
 ## Done
 
 - [x] **17. Docs for visitors** (added 30 Dec): show in the README what the project is and how well it works, and write down the choices, the data and the rules for AI coding tools.
