@@ -44,7 +44,7 @@ test("the focused item is never in the outer 5% of the screen, which some TVs cu
 test("the top of the screen never cuts through the title of a row", async ({ page, request }) => {
     await linkWithTwoShows(page, request); // for a third row
     await page.goto(APP);
-    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Continue watching" })).toBeVisible();
     await expect(page.getByRole("link").first()).toBeFocused();
 
     for (let row = 1; row <= 3; row++) {

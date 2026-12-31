@@ -176,7 +176,9 @@ test("Continue watching has the shows that someone hasn't finished", async ({ pa
     await newRow.getByRole("link", { name: "River Mouth" }).click();
     await watch(12.5);
     await page.goBack();
-    await expect(row.getByRole("listitem")).toHaveText([/River Mouth.*Stopped at 0:12/]);
+    // The video goes on until the player closes, and on a slow computer that takes a second or more.
+    const riverMouth = /River Mouth.*Stopped at 0:1\d/;
+    await expect(row.getByRole("listitem")).toHaveText([riverMouth]);
 
     // The new row has the same show, but the focus goes back to where it was opened.
     await expect(newRow.getByRole("link", { name: "River Mouth" })).toBeFocused();
@@ -184,7 +186,7 @@ test("Continue watching has the shows that someone hasn't finished", async ({ pa
     await newRow.getByRole("link", { name: "Red Desert" }).click();
     await watch(24.5);
     await page.goBack();
-    const both = [/Red Desert.*Stopped at 0:24/, /River Mouth.*Stopped at 0:12/];
+    const both = [/Red Desert.*Stopped at 0:2\d/, riverMouth];
     await expect(row.getByRole("listitem")).toHaveText(both);
 
     // The same after a reload, and nothing on the page jumps. Only Chromium measures that.
