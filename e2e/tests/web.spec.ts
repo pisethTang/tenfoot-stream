@@ -235,6 +235,11 @@ for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/tv",
     });
 }
 
+test("a screen reader can say how many shows are like this one", async ({ page }) => {
+    await page.goto("/titles/red-desert");
+    await expect(page.getByRole("tabpanel", { name: "More like this" }).getByRole("list").getByRole("listitem")).toHaveCount(5);
+});
+
 test("the browser tab has an icon", async ({ page, request }) => {
     await page.goto("/");
     const icons = await page

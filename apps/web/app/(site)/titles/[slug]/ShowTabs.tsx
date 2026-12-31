@@ -9,13 +9,16 @@ import { pageOf } from "../../../pageOf";
 
 export function ShowTabs({ show }: { show: Show }) {
     const similar = (
-        <div className="card-grid">
+        // A list, so that a screen reader says how many there are. Safari needs the role, because the bullets are hidden.
+        <ul role="list" className="card-grid">
             {moreLike(show).map((other, index) => (
-                <TrackedShow key={other.slug} titleId={other.slug} rowId="more-like-this" position={index + 1}>
-                    <Card href={pageOf(other)} linkAs={Link} title={other.title} image={other.image} />
-                </TrackedShow>
+                <li key={other.slug}>
+                    <TrackedShow titleId={other.slug} rowId="more-like-this" position={index + 1}>
+                        <Card href={pageOf(other)} linkAs={Link} title={other.title} image={other.image} />
+                    </TrackedShow>
+                </li>
             ))}
-        </div>
+        </ul>
     );
     const details = (
         <dl className="details">
