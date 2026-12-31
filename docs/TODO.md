@@ -86,6 +86,12 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ## Done
 
+- [x] **20. Let releases wait for each other** (added 31 Dec): when two PRs are merged right after each other, the second release run starts after the first one is finished.
+
+  > **Why:** each merge into `main` starts a run that rewrites the "Version Packages" PR. #43 and #44 were merged seconds apart, so two runs rewrote it at once. Both failed, and the PR was missing the notes of both changes until one run was started again by hand.
+
+  - [x] Allow one release run at a time in [release.yml](../.github/workflows/release.yml), and keep all the others waiting ([#54](https://github.com/pisethTang/tenfoot-stream/pull/54)).
+
 - [x] **17. Docs for visitors** (added 30 Dec): show in the README what the project is and how well it works, and write down the choices, the data and the rules for AI coding tools.
 
   > **Why:** the README is what a visitor sees first, and it had no picture. Its first line also promised live channels, which aren't built.
