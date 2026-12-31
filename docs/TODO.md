@@ -36,29 +36,22 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Play a video in the real Safari ([#62](https://github.com/pisethTang/tenfoot-stream/pull/62)). The other tests use WebKit for Linux, which has other video code. GitHub lends a Mac, and Safari 27 on it plays, pauses, jumps and shows the captions. It does that on every PR now. Safari 26 on a simulated iPhone does the same, but the simulator often starts too slowly there, so that one is [started by hand](../.github/workflows/iphone.yml).
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
 
-- [ ] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
-
-  > **Why:** [FR5](requirements.md) says a video can be resumed on another device, but there is no login, so the TV and the laptop look like two strangers. The planned cookie may not work either: the TV app loads from the TV itself, so for its browser the API is a different site, and browsers restrict cookies between sites.
-
-  - [ ] Decide how long the code and the token last, and write it in [adr.md](adr.md).
-  - [ ] In the API: create a code, and swap a used code for a token.
-  - [ ] On the TV: show the code, then save the token.
-  - [ ] On the website: add a page to type the code in.
-  - [ ] Send the token with every TV request, and check that the API sees the TV and the laptop as one person.
-
 - [ ] **14. Save progress and events in Postgres** (added 27 Dec): the website keeps how far someone is in a video, and the data events of item 12, in a Postgres database at Neon.
 
   > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
 
   - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
-  - [ ] Make a Neon account, with a project in Sydney.
+  - [x] Make a Neon account, with a project in Sydney.
   - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
   - [x] Store the data events. `/api/events` only printed them (also #63).
-  - [ ] Run `terraform apply` for the locked place that keeps the address of the database, then follow [the steps](../infra/README.md#connect-the-database).
+  - [x] Run `terraform apply` for the locked place that keeps the address of the database.
+  - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
+  - [ ] Run that command, restart the website, and check on the live website that it saves ([the steps](../infra/README.md#connect-the-database)).
   - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
   - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
   - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.
-  - [ ] Stop a video on one device, and check that it resumes on the other. This needs item 13.
+  - [x] Stop a video on one device, and check that it resumes on the other ([#65](https://github.com/pisethTang/tenfoot-stream/pull/65)). A test does it in both directions, with the built website and TV app.
+  - [ ] Do the same on the live website, once the database is connected.
 
 ### Part 4: show it to people
 
@@ -84,6 +77,16 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
 
 ## Done
+
+- [x] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
+
+  > **Why:** [FR5](requirements.md) says a video can be resumed on another device, but there is no login, so the TV and the laptop looked like two strangers. A cookie can't solve it: the TV app loads from the TV itself, so for its browser the API is a different site, and browsers restrict cookies between sites.
+
+  - [x] Decide how long the code and the token last, and write it in [adr.md](adr.md): 10 minutes, and a year without use ([#65](https://github.com/pisethTang/tenfoot-stream/pull/65)).
+  - [x] In the API: create a code, and swap a used code for a token (also #65).
+  - [x] On the TV: show the code, then save the token. The same screen unlinks the TV (also #65).
+  - [x] On the website: a page to type the code in, `/tv` (also #65).
+  - [x] Send the token with every request about the place in a video, and check that the API sees the TV and the laptop as one person (also #65). The data events stay without it, so that they don't say who watched what.
 
 - [x] **18. Put the website online** (added 30 Dec): give the website an address that anyone can open.
 

@@ -1,6 +1,5 @@
 // Creates the tables that a database doesn't have yet, from the files in tables/. It remembers which files it has run,
-// so a change to a table is a new file:
-//   DATABASE_URL=postgresql://... pnpm --filter web database:tables
+// so a change to a table is a new file.
 import { readdir, readFile } from "node:fs/promises";
 import pg from "pg";
 
@@ -26,10 +25,4 @@ export async function createTables(address) {
     } finally {
         await database.end();
     }
-}
-
-if (import.meta.main) {
-    if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL to the address of the database.");
-    await createTables(process.env.DATABASE_URL);
-    console.log("All tables are there.");
 }

@@ -24,6 +24,10 @@ test("a video starts from the beginning when nobody can say where it stopped", a
     await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
 });
 
+test("a TV hears that it can't be linked right now", async ({ request }) => {
+    expect((await request.post("/api/tv/code")).status()).toBe(503);
+});
+
 test("/api/events says that nothing was saved", async ({ request }) => {
     const event = { type: "play", titleId: "red-desert", ts: "2026-12-30T07:00:00.000Z" };
     expect((await request.post("/api/events", { data: [event] })).status()).toBe(503);

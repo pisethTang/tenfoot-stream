@@ -26,11 +26,12 @@ packages/ui ──► npm ──► other sites
 - When someone presses an arrow key on the remote, [packages/focus](packages/focus/src) finds the nearest link or button in that direction and moves the focus there.
 - The video is cut into short pieces in three qualities, so the player can pick the one that fits the connection.
 - People who can't see the picture can switch on an audio description, and the browser's own voice then tells them what happens whenever nobody in the film is speaking.
+- You can stop a video on one device and go on watching on another. The TV shows a code of six letters, and once you've typed it in on the website, the two devices share your place in every video. Nobody needs an account for that.
 - Both apps report when a show is seen, opened, started or finished. The TypeScript type of these events and the check in the API are made from one description, so the two apps can't end up using different names.
 
 If you want to know why something was built the way it was, [docs/adr.md](docs/adr.md) has the reason for each choice and what it costs, and [docs/data-model.md](docs/data-model.md) describes the data.
 
-Live channels, search and continuing on another device aren't built yet, and the [to-do list](docs/TODO.md) shows what comes next.
+Live channels and search aren't built yet, and the [to-do list](docs/TODO.md) shows what comes next.
 
 ## Scores
 

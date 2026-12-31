@@ -7,8 +7,9 @@
     <tizen:profile name="tv-samsung"/>
     <content src="index.html"/>
     <icon src="icon.png"/>
-    <!-- The only site that the app may load from: the one with the video. -->
+    <!-- The only sites that the app may load from: the one with the video, and the website, which has the API. -->
     <access origin="https://pisethtang.github.io" subdomains="false"/>
+    <access origin="https://tenfoot.seth-tang.me" subdomains="false"/>
     <tizen:privilege name="http://tizen.org/privilege/internet"/>
     <!-- For the play and pause keys of the remote. -->
     <tizen:privilege name="http://tizen.org/privilege/tv.inputdevice"/>

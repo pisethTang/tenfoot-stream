@@ -9,7 +9,7 @@ packages/sample-shows ──► shows, rows, video ──► website and TV app
                                                        ▼
                                               POST /api/events ──► checked ──► Postgres
                                                                                   ▲
-website ◄── where someone stopped ──► GET and PUT /api/progress/red-desert ───────┘
+both apps ◄─ where someone stopped ─► GET and PUT /api/progress/red-desert ───────┘
 ```
 
 A slug is the last part of a web address. It also says which show something is about: `red-desert` is the page `/titles/red-desert`.
@@ -124,8 +124,28 @@ id      ◄────    person_id                 ┌──────    pe
 | Table | One row is | Why it is like this |
 |---|---|---|
 | `people` | A number, and nothing else | Several devices can belong to one person. No name or email is needed for that |
-| `devices` | A browser | It has a fingerprint (SHA-256) of the token. Someone who reads the table can't work out the token from it |
+| `devices` | A browser or a TV | It has a fingerprint (SHA-256) of the token. Someone who reads the table can't work out the token from it |
 | `progress` | One person's place in one show | |
+
+**A linked TV** has a token of its own, which it keeps in its `localStorage` and sends in a header: `Authorization: Bearer …`. It gets one with a code ([why like this](adr.md)):
+
+```
+TV                               API                              website
+POST /api/tv/code ─────────────► makes a code and a secret
+shows "BCD FGH"
+POST /api/tv/token (secret) ───► 202: nobody typed it in yet
+        every 3 seconds                                    ◄───── POST /api/tv/link (code, cookie)
+POST /api/tv/token (secret) ───► 200: a token for the same person
+```
+
+| Request | Who | Answer |
+|---|---|---|
+| `POST /api/tv/code` | TV | `{ "code": "BCDFGH", "secret": "…", "expiresInSec": 600 }` |
+| `POST /api/tv/token` with `{ "secret": "…" }` | TV | 200 with `{ "token": "…" }`, 202 while it waits, or 410 when the code has expired or was used |
+| `POST /api/tv/link` with `{ "code": "bcd fgh" }` | Website | 204, or 404 if no TV has this code |
+| `DELETE /api/tv/token` | TV | 204: unlinked |
+
+The table [`link_codes`](../apps/web/database/tables/003-link-codes.sql) has the codes that wait. A code is deleted when the TV gets its token.
 
 A second cookie, `known-device`, only says that the first one is there, because the code of a page can't read the first. A browser without it starts the video right away, and doesn't ask where. A device that hasn't saved anything for a year is forgotten.
 

@@ -60,6 +60,24 @@ A Samsung TV only installs apps that are signed with a certificate from Samsung,
 3. Run `tizen package -t wgt -s <name of the certificate profile> -- apps/tv/packages/samsung`.
 4. Run `tizen install -n <the .wgt file> --target <name of the TV>`.
 
+## Link the TV
+
+With the address of a website (see the next part), the home screen has a button "Link this TV" at the top right. It shows six letters to type in on the website, under "Link your TV". After that, a video goes on where it stopped on the other device.
+
+To try it on a computer, start these three, each in its own terminal:
+
+```sh
+pnpm dev:database                                 # keeps where people stopped. It prints the next command
+DATABASE_URL=postgresql://postgres@127.0.0.1:5433/postgres pnpm dev:web
+VITE_API_URL=http://localhost:3000 pnpm dev:tv
+```
+
+For a real TV or a simulator, use the website that is online:
+
+```sh
+VITE_API_URL=https://tenfoot.seth-tang.me pnpm package:tv
+```
+
 ## Data events
 
 The app can report which shows were seen, opened, started and finished, to `/api/events` of the website.

@@ -74,22 +74,25 @@ gh workflow run website.yml
 
 Without a database, the website works, but it only prints the data events in its log. The database is at [Neon](https://neon.com), outside AWS, so Terraform doesn't create it.
 
-**1. Make a project** at Neon, in the region AWS Asia Pacific 2 (Sydney), which is where the Lambda runs. Under "Connect", copy the connection string with "Connection pooling" on. It starts with `postgresql://`, and has the password in it.
+**1. Make a project** at Neon, in the region AWS Asia Pacific 2 (Sydney), which is where the Lambda runs.
 
-**2. Create the tables, and save the address.** Run this at the top of the repo:
+**2. Put its addresses into a file** called `.env`, at the top of the repo. Git ignores this file, because the addresses have the password in them. Neon shows both under "Connect":
 
-```sh
-read -rs DATABASE_URL && export DATABASE_URL
-pnpm --filter web database:tables
-aws ssm put-parameter --name /tenfoot-web/database-url --type SecureString --overwrite --value "$DATABASE_URL"
-unset DATABASE_URL
+```
+DATABASE_URL=postgresql://...            # with "Connection pooling" on, for the website
+DATABASE_URL_UNPOOLED=postgresql://...   # with it off, for changing the tables
 ```
 
-- `read -rs` waits for you to paste the address and press Enter. It shows nothing, and the password doesn't end up in the list of old commands.
-- `database:tables` runs the files in [apps/web/database/tables](../apps/web/database/tables) that this database hasn't run yet. **Do it again before you merge a change that adds a file there.** To get the address back: `aws ssm get-parameter --name /tenfoot-web/database-url --with-decryption --query Parameter.Value --output text`
-- `put-parameter` writes the address into the locked place that [database.tf](database.tf) made. Only the Lambda and the owner can read it.
+**3. Create the tables, and save the address on AWS.** `--profile` is the name of your AWS login:
 
-**3. Restart the website,** because it only looks for the address when it starts: `gh workflow run website.yml`.
+```sh
+pnpm database:connect --profile <name>
+```
+
+- It runs the files in [apps/web/database/tables](../apps/web/database/tables) that this database hasn't run yet. **Do it again before you merge a change that adds a file there.**
+- Then it writes `DATABASE_URL` into the locked place that [database.tf](database.tf) made. Only the Lambda and the owner can read it.
+
+**4. Restart the website,** because it only looks for the address when it starts: `gh workflow run website.yml`.
 
 ## Release a new version
 

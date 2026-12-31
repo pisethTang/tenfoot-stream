@@ -1,8 +1,9 @@
 import { Hero, TrackedShow } from "@tenfoot-stream/catalogue-ui";
 import { featured, rows } from "@tenfoot-stream/sample-shows";
-import { Card, Rail } from "@tenfoot-stream/ui";
+import { ButtonLink, Card, Rail } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
-import { pageOf, pictureOf } from "./pageOf";
+import { API, readToken } from "./api";
+import { LINK_SCREEN, pageOf, pictureOf } from "./pageOf";
 
 export function HomeScreen({ hidden }: { hidden: boolean }) {
     const screen = useRef<HTMLDivElement>(null);
@@ -44,6 +45,12 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
                     </Rail>
                 ))}
             </div>
+            {/* At the top right of the screen. It comes last here, so that the app starts on the first show. */}
+            {API && (
+                <ButtonLink href={LINK_SCREEN} className="quiet-button link-button">
+                    {readToken() ? "Linked TV" : "Link this TV"}
+                </ButtonLink>
+            )}
         </div>
     );
 }
