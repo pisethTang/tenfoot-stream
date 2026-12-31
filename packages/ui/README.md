@@ -1,8 +1,6 @@
 # @tenfoot-stream/ui
 
-Accessible React components for web and TV apps. Works with React 18 and 19.
-
-It has Button, ButtonLink, Card, Dialog, Rail, SkipLink and Tabs. [Try them in Storybook](https://pisethtang.github.io/tenfoot-stream/).
+This is a library of accessible React components for web and TV apps, and it works with React 18 and 19. It has Button, ButtonLink, Card, Dialog, Rail, SkipLink and Tabs, which you can [try in Storybook](https://pisethtang.github.io/tenfoot-stream/).
 
 ## Install
 
@@ -25,7 +23,7 @@ import "@tenfoot-stream/ui/style.css";
 
 ## Use with Next.js
 
-You can import the components in any page. Give Card or ButtonLink the link of Next.js, and a click opens the page without loading the whole site again. A file that does this needs `"use client"` at the top, because Next.js can't send `Link` from the server to the browser.
+You can import the components in any page. If you give Card or ButtonLink the `Link` of Next.js, a click opens the page without loading the whole site again. A file that does this needs `"use client"` at the top, because Next.js can't send `Link` from the server to the browser.
 
 ```tsx
 "use client";
@@ -38,7 +36,7 @@ import Link from "next/link";
 
 ## Change the look
 
-Set the CSS variables in your own CSS, loaded after `style.css`:
+The colours and sizes are CSS variables, which you can set in your own CSS. Load it after `style.css`, so that your values win:
 
 ```css
 :root {

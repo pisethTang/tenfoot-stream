@@ -14,7 +14,8 @@ const db = await PGlite.create(folder);
 const server = new PGLiteSocketServer({ db, host: "127.0.0.1", port: PORT, maxConnections: 50 });
 await server.start();
 await createTables(address);
-console.log(`The database is on. Start the website with:\n  DATABASE_URL=${address} pnpm dev:web`);
+console.log(`The database is on. To use it, put this line into apps/web/.env.local, and start the website with "pnpm dev:web":
+  DATABASE_URL=${address}`);
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
     process.once(signal, async () => {
