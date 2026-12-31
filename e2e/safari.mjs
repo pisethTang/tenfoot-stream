@@ -2,15 +2,19 @@
 // the same engine but other video code. Playwright can't use the real Safari, so this uses the driver that Apple makes.
 //
 //   sudo safaridriver --enable      once
-//   node safari.mjs mac             or iphone. Needs the website on http://127.0.0.1:4310
+//   safaridriver -p 4444            in a second terminal
+//   node safari.mjs mac             or iphone, with a simulator open. Needs the website on http://127.0.0.1:4310
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { Builder, By, until } from "selenium-webdriver";
 
 const [device = "mac", site = "http://127.0.0.1:4310"] = process.argv.slice(2);
-const iPhone = { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceType": "iPhone" };
+const iPhone = { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true };
 
-const driver = await new Builder().withCapabilities(device === "iphone" ? iPhone : { browserName: "safari" }).build();
+const driver = await new Builder()
+    .usingServer("http://127.0.0.1:4444")
+    .withCapabilities(device === "iphone" ? iPhone : { browserName: "Safari" })
+    .build();
 
 const video = () =>
     driver.executeScript(`

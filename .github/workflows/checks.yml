@@ -70,8 +70,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @tenfoot-stream/ui build
       - run: pnpm --filter web build
+      - name: Start an iPhone
+        if: matrix.device == 'iphone'
+        run: |
+          iphone=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$iphone" -b
+        timeout-minutes: 8
       - run: sudo safaridriver --enable
       - run: |
+          safaridriver -p 4444 &
           pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
           curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
           pnpm --filter e2e test:safari ${{ matrix.device }}
