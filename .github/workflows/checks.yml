@@ -53,6 +53,36 @@ jobs:
           path: e2e/test-results
           if-no-files-found: ignore
 
+  # The real Safari only runs on Apple's computers. GitHub lends one, with an iPhone simulator on it.
+  safari:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mac, iphone]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tenfoot-stream/ui build
+      - run: pnpm --filter web build
+      - run: sudo safaridriver --enable
+      - run: |
+          pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
+          curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
+          pnpm --filter e2e test:safari ${{ matrix.device }}
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: safari-${{ matrix.device }}
+          path: e2e/test-results
+          if-no-files-found: ignore
+
   # The website runs on Lambda from this image.
   image:
     runs-on: ubuntu-latest

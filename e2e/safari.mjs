@@ -1,0 +1,66 @@
+// Plays a video in the real Safari, on a Mac or in the iPhone simulator. The other tests use WebKit for Linux, which has
+// the same engine but other video code. Playwright can't use the real Safari, so this uses the driver that Apple makes.
+//
+//   sudo safaridriver --enable      once
+//   node safari.mjs mac             or iphone. Needs the website on http://127.0.0.1:4310
+import assert from "node:assert/strict";
+import { mkdir, writeFile } from "node:fs/promises";
+import { Builder, By, until } from "selenium-webdriver";
+
+const [device = "mac", site = "http://127.0.0.1:4310"] = process.argv.slice(2);
+const iPhone = { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true, "safari:deviceType": "iPhone" };
+
+const driver = await new Builder().withCapabilities(device === "iphone" ? iPhone : { browserName: "safari" }).build();
+
+const video = () =>
+    driver.executeScript(`
+        const { currentTime, paused, videoWidth, error, src } = document.querySelector("video");
+        return { currentTime, paused, videoWidth, error: error && error.message, src: src.slice(0, 40) };
+    `);
+const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 10_000);
+const picture = async (name) => writeFile(`test-results/safari-${device}-${name}.png`, await driver.takeScreenshot(), "base64");
+
+/** Waits until the video says what it should, and shows what it said if it never does. */
+async function expectVideo(what, isTrue, timeout = 20_000) {
+    let last;
+    await driver.wait(async () => isTrue((last = await video())), timeout, what).catch(() => assert.fail(`${what}: ${JSON.stringify(last)}`));
+    console.log("ok:", what, JSON.stringify(last));
+}
+
+try {
+    await mkdir("test-results", { recursive: true });
+    const capabilities = await driver.getCapabilities();
+    console.log(capabilities.get("browserName"), capabilities.get("browserVersion"), capabilities.get("platformName"));
+
+    await driver.get(`${site}/titles/red-desert`);
+    await (await driver.wait(until.elementLocated(By.linkText("Watch")), 10_000)).click();
+    await driver.wait(until.elementLocated(By.css("video")), 10_000);
+
+    await expectVideo("the video is ready", ({ videoWidth }) => videoWidth > 0);
+    // Safari may wait for the person to press Play before it plays a video with sound.
+    await driver.sleep(1500);
+    console.log("starts by itself:", !(await video()).paused);
+    if ((await video()).paused) await (await button("Play")).click();
+    await expectVideo("it plays", ({ currentTime }) => currentTime > 3);
+
+    await (await button("Pause")).click();
+    await expectVideo("it pauses", ({ paused }) => paused);
+
+    const { currentTime } = await video();
+    await (await button("Forward 10 s")).click();
+    await (await button("Forward 10 s")).click();
+    await expectVideo("it jumps forward", (now) => now.currentTime > currentTime + 15);
+
+    await (await button("Play")).click();
+    const caption = await driver.wait(until.elementLocated(By.css(".tenfoot-player-caption")), 20_000);
+    console.log("ok: a caption:", await caption.getText());
+    await picture("playing");
+
+    const names = await Promise.all((await driver.findElements(By.css("button"))).map((element) => element.getText()));
+    console.log("buttons:", names.join(" | "));
+} catch (error) {
+    await picture("failed").catch(() => {});
+    throw error;
+} finally {
+    await driver.quit();
+}
