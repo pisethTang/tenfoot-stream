@@ -1,5 +1,5 @@
-import type { Page } from "@playwright/test";
-import { answerVideos, expect, expectNoAxeViolations, test, videoTime } from "./test";
+import type { APIRequestContext, Page } from "@playwright/test";
+import { answerVideos, expect, expectNoAxeViolations, stopAt, test, videoTime } from "./test";
 
 // These tests only press the keys that a remote has. The OK key is Enter.
 
@@ -41,8 +41,10 @@ test("the focused item is never in the outer 5% of the screen, which some TVs cu
     }
 });
 
-test("the top of the screen never cuts through the title of a row", async ({ page }) => {
+test("the top of the screen never cuts through the title of a row", async ({ page, request }) => {
+    await linkWithTwoShows(page, request); // for a third row
     await page.goto(APP);
+    await expect(page.getByRole("heading", { name: "Continue watching" })).toBeVisible();
     await expect(page.getByRole("link").first()).toBeFocused();
 
     for (let row = 1; row <= 3; row++) {
@@ -111,19 +113,12 @@ test("a video goes on where it stopped on the other device, once the TV is linke
     test.slow();
     const website = await browser.newPage({ baseURL: "http://127.0.0.1:4310", viewport: { width: 1280, height: 720 } });
     await answerVideos(website);
-    const saved = (page: Page, positionSec: number) =>
-        page.waitForResponse((response) => {
-            const request = response.request();
-            return request.method() === "PUT" && request.postDataJSON().positionSec === positionSec && response.status() === 204;
-        });
-    const goTo = (page: Page, time: number) =>
-        page.locator("video").evaluate((video: HTMLVideoElement, time) => (video.currentTime = time), time);
 
     // Watch a bit on the website, and stop.
     await website.goto("/titles/red-desert");
     await website.getByRole("link", { name: "Watch" }).click();
     await expect.poll(() => videoTime(website)).toBeGreaterThan(0.2);
-    await Promise.all([saved(website, 24), goTo(website, 24.5)]);
+    await stopAt(website, 24.5);
     await website.goto("/");
 
     // Link the TV, with only a remote.
@@ -151,7 +146,7 @@ test("a video goes on where it stopped on the other device, once the TV is linke
     await tv.keyboard.press("Enter");
     await expect.poll(() => videoTime(tv)).toBeGreaterThan(24.2);
     expect(await videoTime(tv)).toBeLessThan(35);
-    await Promise.all([saved(tv, 40), goTo(tv, 40.5)]);
+    await stopAt(tv, 40.5);
 
     // And the website goes on where the TV stopped.
     await website.goto("/titles/red-desert");
@@ -168,20 +163,44 @@ test("a video goes on where it stopped on the other device, once the TV is linke
     await expect(tv.getByRole("button", { name: "Back" })).toBeFocused();
 });
 
+test("Continue watching on a linked TV, where something always has the focus", async ({ page, request }) => {
+    test.slow();
+    await linkWithTwoShows(page, request);
+    await page.goto(APP);
+    const shows = page.getByRole("list", { name: "Continue watching" }).getByRole("listitem");
+    await expect(shows).toHaveText([/Red Desert.*Stopped at 0:24/, /Snow Line.*Stopped at 0:10/]);
+
+    // Watch the first one to its end. An LG TV goes back in the browser's history.
+    await page.keyboard.press("ArrowDown");
+    await expect(shows.first().getByRole("link")).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(24.2);
+    await stopAt(page, 59, 0);
+    await page.goBack();
+    await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
+    await page.goBack();
+
+    // Its Card, which had the focus, is gone now.
+    await expect(shows).toHaveText([/Snow Line/]);
+    await expect(page.getByRole("link", { name: "See details" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(shows.first().getByRole("link")).toBeFocused();
+});
+
 test("a TV that the website doesn't know any more can be linked again", async ({ page }) => {
     await page.goto(APP);
     await page.evaluate(() => localStorage.setItem("token", "from-long-ago"));
-    await page.reload();
-    await expect(page.getByRole("link", { name: "Linked TV" })).toBeVisible();
-
-    await page.goto(`${APP}#/titles/red-desert`);
-    const [answer] = await Promise.all([page.waitForResponse("**/api/progress/red-desert"), page.keyboard.press("Enter")]);
+    const [answer] = await Promise.all([page.waitForResponse("**/api/progress"), page.reload()]);
     expect(answer.status()).toBe(401);
-    // The video plays all the same.
-    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
-
-    await page.goto(APP);
     await expect(page.getByRole("link", { name: "Link this TV" })).toBeVisible();
+
+    // A video plays all the same.
+    await page.goto(`${APP}#/titles/red-desert`);
+    await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
 });
 
 test("the play, pause, rewind and forward keys of the remote work", async ({ page }) => {
@@ -227,13 +246,13 @@ test("the API hears the same events as from the website", async ({ page, sentEve
     await page.goto(APP);
     await expect.poll(() => sentEvents, { timeout: 10_000 }).toContainEqual({
         type: "impression",
-        titleId: "the-slow-train",
-        rowId: "continue-watching",
+        titleId: "tall-forest",
+        rowId: "because-you-watched",
         position: 2,
     });
 
     // To the second show of the row "Because you watched", then to its video.
-    for (const key of ["ArrowDown", "ArrowDown", "ArrowRight"]) await page.keyboard.press(key);
+    for (const key of ["ArrowDown", "ArrowRight"]) await page.keyboard.press(key);
     await page.keyboard.press("Enter");
     await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
     await page.keyboard.press("Enter");
@@ -258,6 +277,18 @@ for (const screen of ["#", "#/titles/the-long-reef", "#/watch/the-long-reef", "#
         await expect(page.locator(":focus")).toBeVisible();
         await expectNoAxeViolations(page);
     });
+}
+
+/** The app then belongs to someone who stopped Snow Line at 0:10, and after that Red Desert at 0:24. */
+async function linkWithTwoShows(page: Page, request: APIRequestContext) {
+    const api = "http://127.0.0.1:4310/api";
+    await request.put(`${api}/progress/snow-line`, { data: { positionSec: 10 } });
+    await request.put(`${api}/progress/red-desert`, { data: { positionSec: 24 } });
+
+    const { code, secret } = await (await request.post(`${api}/tv/code`)).json();
+    await request.post(`${api}/tv/link`, { data: { code } });
+    const { token } = await (await request.post(`${api}/tv/token`, { data: { secret } })).json();
+    await page.addInitScript((token) => localStorage.setItem("token", token), token);
 }
 
 /** A show can be in several rows, so its name alone doesn't say which Card it is. */

@@ -68,6 +68,28 @@ test("/api/progress gives each browser its own place", async ({ request, playwri
     expect(await place()).toEqual({ positionSec: 30 });
 });
 
+test("/api/progress lists what someone hasn't finished, with the newest first", async ({ request, playwright, baseURL }) => {
+    const save = (show: string, positionSec: number) => request.put(`/api/progress/${show}`, { data: { positionSec } });
+    const list = async (from = request) => (await from.get("/api/progress")).json();
+    expect(await list()).toEqual([]);
+
+    await save("red-desert", 24);
+    await save("snow-line", 10);
+    await save("salt-lake", 5);
+    await save("red-desert", 30);
+    await save("salt-lake", 0); // to its end
+    expect(await list()).toEqual([{ titleId: "red-desert", positionSec: 30 }, { titleId: "snow-line", positionSec: 10 }]);
+
+    await save("red-desert", 0);
+    await save("snow-line", 0);
+    expect(await list()).toEqual([]);
+
+    const someoneElse = await playwright.request.newContext({ baseURL });
+    expect(await list(someoneElse)).toEqual([]);
+    const unknownTv = await request.get("/api/progress", { headers: { authorization: "Bearer made-up" } });
+    expect(unknownTv.status()).toBe(401);
+});
+
 test("/api/tv links a TV with a code that works once", async ({ request, playwright, baseURL }) => {
     const tv = await playwright.request.newContext({ baseURL, extraHTTPHeaders: { origin: "null" } });
     const place = (token: string) => tv.get("/api/progress/red-desert", { headers: { authorization: `Bearer ${token}` } });

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { rememberPlace, waitForSaving } from "./places";
 import { makeSaver } from "./saver";
 import type { Progress } from "./schema";
 
@@ -40,17 +41,17 @@ export function useProgress(titleId: string, api: ProgressApi) {
         };
     }, [api, titleId]);
 
-    const save = useMemo(
-        () =>
-            makeSaver((progress) =>
-                api.ask(pathOf(titleId), {
-                    method: "PUT",
-                    body: JSON.stringify(progress),
-                    keepalive: true, // the browser finishes sending even if the page closes
-                }),
-            ),
-        [api, titleId],
-    );
+    const save = useMemo(() => {
+        const saver = makeSaver(async (progress) => {
+            const response = await api.ask(pathOf(titleId), {
+                method: "PUT",
+                body: JSON.stringify(progress),
+                keepalive: true, // the browser finishes sending even if the page closes
+            });
+            if (response.ok) rememberPlace({ titleId, ...progress });
+        });
+        return (seconds: number) => waitForSaving(saver(seconds));
+    }, [api, titleId]);
 
     return { startAt, save };
 }

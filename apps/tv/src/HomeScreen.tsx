@@ -1,21 +1,25 @@
-import { Hero, TrackedShow } from "@tenfoot-stream/catalogue-ui";
-import { featured, rows } from "@tenfoot-stream/sample-shows";
+import { Hero, makeContinueRow, TrackedShow } from "@tenfoot-stream/catalogue-ui";
+import { usePlaces } from "@tenfoot-stream/progress";
+import { allShows, featured, rows } from "@tenfoot-stream/sample-shows";
 import { ButtonLink, Card, Rail } from "@tenfoot-stream/ui";
 import { useEffect, useRef } from "react";
-import { API, readToken } from "./api";
+import { API, progressApi, readToken } from "./api";
 import { LINK_SCREEN, pageOf, pictureOf } from "./pageOf";
 
 export function HomeScreen({ hidden }: { hidden: boolean }) {
     const screen = useRef<HTMLDivElement>(null);
     const lastFocused = useRef<HTMLElement>(null);
+    const places = usePlaces(progressApi, !hidden);
+    const continueRow = makeContinueRow(places ?? [], allShows);
 
-    // A remote can only move on from something that has the focus, so something always needs it:
-    // the first link at the start, and after Back the link that was opened.
+    // A remote can only move on from something that has the focus, so something always needs it: the first link at the
+    // start, and after Back the link that was opened. That one is gone if it was in "Continue watching" and the video is
+    // over, and a list that arrives later can also take away the link that has the focus.
     useEffect(() => {
-        if (hidden) return;
-        const link = lastFocused.current ?? screen.current?.querySelector("a");
-        link?.focus();
-    }, [hidden]);
+        if (hidden || screen.current!.contains(document.activeElement)) return;
+        const last = lastFocused.current;
+        (last?.isConnected ? last : screen.current!.querySelector("a"))?.focus();
+    }, [hidden, places]);
 
     return (
         <div ref={screen} hidden={hidden} onFocus={(event) => (lastFocused.current = event.target)}>
@@ -29,7 +33,9 @@ export function HomeScreen({ hidden }: { hidden: boolean }) {
                 />
             </TrackedShow>
             <div className="rows">
-                {rows.map((row) => (
+                {/* Keeps the space free, so that the rows below don't jump down when this one arrives. */}
+                {!places && progressApi.isKnown() && <div className="continue-space" />}
+                {(continueRow.items.length > 0 ? [continueRow, ...rows] : rows).map((row) => (
                     // The app moves the focus itself. With the Rail's own arrow keys on, one press would move twice.
                     <Rail key={row.id} title={row.title} arrowKeys={false}>
                         {row.items.map(({ show, detail }, index) => (

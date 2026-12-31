@@ -11,6 +11,8 @@ const OPEN = {
 export const letTvIn = () => new Response(null, { status: 204, headers: OPEN });
 
 export const answer = (body: unknown, status = 200) => Response.json(body, { status, headers: OPEN });
+/** The TV then forgets its token, and offers to link it again. */
+export const unknownTv = () => answer({ error: "This TV isn't linked" }, 401);
 export const done = () => new Response(null, { status: 204, headers: OPEN });
 
 /** Runs the part of a route that needs the database, and answers 503 if that fails. */

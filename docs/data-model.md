@@ -40,13 +40,13 @@ The ten shows are written in TypeScript, in [sample-shows](../packages/sample-sh
 
 ## Rows
 
-The rows of the home screen are in the same file.
+The rows of the home screen are in the same file, except for "Continue watching". The apps make that one from [the places where someone stopped](#where-someone-stopped).
 
 | Field | Type | What it is |
 |---|---|---|
 | `id` | text | The name of the row in the data events, which stays the same when the title changes |
 | `title` | text | What people see, such as "Because you watched The Long Reef" |
-| `items` | list | The shows in the row. Each item has a `show`, and it can have a `detail`, which is a line under the title such as "24 min left" |
+| `items` | list | The shows in the row. Each item has a `show`, and it can have a `detail`, which is a line under the title such as "New series" |
 
 The file also has `sampleVideo`, with the addresses of the video, its captions and its audio description, and the names of its makers. Every show plays this one video.
 
@@ -109,6 +109,9 @@ The player reports the place in the video every 10 seconds, when someone pauses 
 |---|---|
 | `GET /api/progress/red-desert` | `{ "positionSec": 24 }`, in whole seconds, or 0 if this person hasn't watched it |
 | `PUT /api/progress/red-desert` with `{ "positionSec": 24 }` | 204: saved |
+| `GET /api/progress` | `[{ "titleId": "red-desert", "positionSec": 24 }]`, which is every show that this person hasn't finished, up to 20 and with the newest first |
+
+The last one is for the row "Continue watching". After a video, the apps change the row themselves, so they only ask for the list when the home screen opens. Someone who has nothing to continue doesn't see the row.
 
 There are no accounts, so the API has to recognise people in another way. The first time a browser saves a place, the API makes up a long secret text (a token) and gives it to that browser in a cookie. The browser sends the cookie along with every later request, and that is how the API knows that it is the same one.
 

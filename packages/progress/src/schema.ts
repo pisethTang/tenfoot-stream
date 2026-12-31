@@ -8,3 +8,6 @@ export const progressSchema = z.strictObject({
 });
 
 export type Progress = z.infer<typeof progressSchema>;
+
+/** Where someone stopped in a show that they haven't finished. */
+export type Place = Progress & { titleId: string };

@@ -3,14 +3,14 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-type Opened = { href: string; nth: number };
+type Opened = { href: string; row?: string };
 
 /** Runs before Next.js opens the page. The browser gives this note back when it returns to this page. */
 function remember(event: MouseEvent) {
     const link = (event.target as Element).closest<HTMLAnchorElement>("#main a");
     if (!link) return;
 
-    const opened: Opened = { href: link.href, nth: linksTo(link.href).indexOf(link) };
+    const opened: Opened = { href: link.href, row: rowOf(link) };
     history.replaceState({ ...history.state, opened }, "");
 }
 
@@ -28,13 +28,17 @@ export function KeepPlace() {
         lastPath.current = path;
 
         const opened: Opened | undefined = history.state?.opened;
-        if (opened) linksTo(opened.href)[opened.nth]?.focus();
+        if (!opened) return;
+
+        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("#main a")).filter(({ href }) => href === opened.href);
+        // The row can be gone, such as "Continue watching" once the video is over. Then any link to the show will do.
+        (links.find((link) => rowOf(link) === opened.row) ?? links[0])?.focus();
     }, [path]);
 
     return null;
 }
 
-/** A show can be in several rows, so there can be more than one link to it. */
-function linksTo(href: string) {
-    return Array.from(document.querySelectorAll<HTMLAnchorElement>("#main a")).filter((link) => link.href === href);
+/** The title of the row. A show can be in several, and watching it can add one more above them. */
+function rowOf(link: Element) {
+    return link.closest(".tenfoot-rail")?.querySelector("h2")?.textContent;
 }
