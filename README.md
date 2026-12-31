@@ -33,17 +33,18 @@ packages/ui ──► npm ──► other sites
 
 ## Scores
 
-Measured on 30 December 2026.
+Measured on 30 and 31 December 2026.
 
 | What | Result | Target |
 | --- | --- | --- |
-| Speed of the website, in [Lighthouse](https://developer.chrome.com/docs/lighthouse) on a simulated slow phone | 99 to 100 out of 100 | |
-| Time until the main content shows, in the same test | about 1 second | 2.5 seconds |
+| Speed, accessibility, best practices and findability of the [live website](https://tenfoot.seth-tang.me), in [Lighthouse](https://developer.chrome.com/docs/lighthouse) on a simulated slow phone | 100 out of 100 each | |
+| Time until the main content shows, in the same test | 0.9 to 1 second | 2.5 seconds |
+| First visit after 16 quiet minutes, when the server has to start | 1.2 seconds, and 0.2 after that | |
 | Slowest move with the remote, in the browser version of a 2023 TV, on a computer slowed down 6 times | 38 ms | 100 ms |
 | Mistakes found by [axe](https://github.com/dequelabs/axe-core), a tool that checks accessibility, in both apps and every component | 0 | 0 |
 | Reuse: how often each component is used on average, in this repo and two other sites ([one](https://move-recommender.vercel.app), [two](https://seth-tang.me)) | 4.57 times | |
 
-Lighthouse ran on a laptop, on the home page, a show and the player. While the laptop was busy with other work, the page of a show got 83 to 94. The app hasn't run on a real TV yet, only in LG's simulator.
+Lighthouse ran three times each on the home page, a show and the player. CloudFront keeps copies of the pages, so a visitor only waits for the server to start when there is no copy yet. The TV app hasn't run on a real TV yet, only in LG's simulator.
 
 axe, the unit tests and the tests in Chromium, Firefox and WebKit (Safari's engine) run on every pull request.
 

@@ -169,7 +169,7 @@ People with a 2022 or older TV can't use the TV app. The website is still availa
 The prices are for the US East region in December 2026. Sydney's can differ.
 
 **Cost:**
-- The first request after a quiet period waits until the image has started.
+- The first request after a quiet period waits about a second longer, until the image has started. Pages that CloudFront has a copy of open right away.
 - After a release, the copies at CloudFront have to be cleared, or visitors keep getting the old pages.
 
 ## 12. Postgres at Neon for events and progress

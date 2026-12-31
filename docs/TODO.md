@@ -58,7 +58,18 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 4: show it to people
 
-- [ ] **18. Put the website online** (added 30 Dec): give the website an address that anyone can open.
+- [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
+
+  > **Why:** none of them stops anyone, but they are the kind of thing people notice on a first look.
+
+  - [ ] TV home: with the second row selected, the top 8 px of the title "Continue watching" are cut off.
+  - [ ] Website on a phone: nothing shows that a row can be moved sideways, because the second Card ends right at the edge of the screen.
+  - [ ] Website player at 1440 x 900: the captions lie across the bottom edge of the picture.
+  - [ ] Show page: its content starts further to the right than the name of the site above it.
+
+## Done
+
+- [x] **18. Put the website online** (added 30 Dec): give the website an address that anyone can open.
 
   > **Why:** the README can only link to Storybook. To see the website itself, a visitor has to install it first, and most won't.
 
@@ -71,20 +82,9 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Upload the code and pictures of the first version by hand, and run the browser tests on the live site (31 Dec: 28 files, 15 of 15 tests pass).
   - [x] Release it from GitHub with every merge that changes it, without a saved AWS key: push the image, upload the code and pictures, check the website, and clear CloudFront's copies of the pages. When the check fails, the previous version comes back ([#55](https://github.com/pisethTang/tenfoot-stream/pull/55)).
   - [x] Log in to AWS's public image store before each release. The build downloads two images there, and without a login it was refused twice on 31 December, because GitHub's computers share the download limit with others ([#56](https://github.com/pisethTang/tenfoot-stream/pull/56), [#57](https://github.com/pisethTang/tenfoot-stream/pull/57)).
-  - [ ] Measure how long the first request takes after a quiet period.
+  - [x] Measure how long the first request takes after a quiet period: 1.2 seconds, and 0.2 after that ([#60](https://github.com/pisethTang/tenfoot-stream/pull/60)).
   - [x] Link it at the top of the README (also #55).
-  - [ ] Run Lighthouse on it, and update the scores.
-
-- [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
-
-  > **Why:** none of them stops anyone, but they are the kind of thing people notice on a first look.
-
-  - [ ] TV home: with the second row selected, the top 8 px of the title "Continue watching" are cut off.
-  - [ ] Website on a phone: nothing shows that a row can be moved sideways, because the second Card ends right at the edge of the screen.
-  - [ ] Website player at 1440 x 900: the captions lie across the bottom edge of the picture.
-  - [ ] Show page: its content starts further to the right than the name of the site above it.
-
-## Done
+  - [x] Run Lighthouse on it, and update the scores: 100 in every category, on three pages (also #60).
 
 - [x] **17. Docs for visitors** (added 30 Dec): show in the README what the project is and how well it works, and write down the choices, the data and the rules for AI coding tools.
 
