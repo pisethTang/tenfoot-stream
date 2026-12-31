@@ -55,15 +55,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
 ### Part 4: show it to people
 
-- [ ] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
-
-  > **Why:** none of them stops anyone, but they are the kind of thing people notice on a first look.
-
-  - [ ] TV home: with the second row selected, the top 8 px of the title "Continue watching" are cut off.
-  - [ ] Website on a phone: nothing shows that a row can be moved sideways, because the second Card ends right at the edge of the screen.
-  - [ ] Website player at 1440 x 900: the captions lie across the bottom edge of the picture.
-  - [ ] Show page: its content starts further to the right than the name of the site above it.
-
 - [ ] **21. Check the website against WCAG 2.2 AA** (added 31 Dec): WCAG is the standard list of accessibility rules, and [requirements.md](requirements.md) promises level AA.
 
   > **Why:** axe finds no mistakes, but a tool can only judge some of the rules. It can't see whether text is readable on a moving picture, or whether a blind person can follow a video.
@@ -77,6 +68,15 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
 
 ## Done
+
+- [x] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
+
+  > **Why:** none of them stops anyone, but they are the kind of thing people notice on a first look.
+
+  - [x] TV home: the title of a row was cut off at the top of the screen when the row below it was selected. Now three whole rows fit on the screen ([#73](https://github.com/pisethTang/tenfoot-stream/pull/73)).
+  - [x] Website on a phone: a part of the third Card shows, so people see that a row can be moved sideways (also #73).
+  - [x] Website player: the captions lay across the bottom edge of the picture. Now they are just inside it (also #73).
+  - [x] Show page: its text starts under the name of the site, with the picture next to it, so Watch is in view without scrolling. The page for linking a TV lines up as well (also #73).
 
 - [x] **13. Link the TV to a person** (added 27 Dec): the TV shows a short code, which is typed in on the website. The TV then gets a token (a long secret text) that it sends with every request.
 
