@@ -19,7 +19,7 @@ const placeOnScreen = {
     /** The row the show is in. It stays the same when the title above the row changes. */
     rowId: id,
     /** Its place in that row. The first one is 1. */
-    position: z.int().min(1),
+    position: z.int().min(1).max(1000),
 };
 
 // "strict": a field with a wrong name is a mistake too. Otherwise it would disappear without a word.

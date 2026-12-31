@@ -1,13 +1,13 @@
 # Data
 
-What the apps read, what they send, and what they remember. There is no database yet, and the shows are made up.
+What the apps read, what they send, and what they remember. The shows are made up.
 
 ```
 packages/sample-shows ──► shows, rows, video ──► website and TV app
                                                        │
                                  seen, opened, started, finished
                                                        ▼
-                                              POST /api/events ──► checked, then printed
+                                              POST /api/events ──► checked ──► Postgres
 ```
 
 A slug is the last part of a web address. It also says which show something is about: `red-desert` is the page `/titles/red-desert`.
@@ -64,7 +64,7 @@ Both apps send what happened to a show as JSON, to `POST /api/events` of the web
 | `titleId` | text | The slug of the show |
 | `ts` | text | When it happened, in UTC |
 | `rowId` | text | The `id` of the row, or one of these: `featured` (the banner), `my-list`, `more-like-this` |
-| `position` | number | The place in the row. The first one is 1 |
+| `position` | number | The place in the row, from 1 to 1,000 |
 
 ```json
 [
@@ -76,13 +76,28 @@ Both apps send what happened to a show as JSON, to `POST /api/events` of the web
 
 No event says who did it. There are no accounts, and no cookies are sent.
 
-**What they are for:** they answer questions such as these, once they are stored ([to-do list](TODO.md), entry 14).
+**Where they go:** each event is a row in the table [`events`](../apps/web/database/tables/001-events.sql). A database column has small letters and no capitals, so `titleId` is `title_id` there, `ts` is `happened_at`, and `saved_at` is when it arrived. Without a database, the website prints the events instead.
+
+**What they are for:** they answer questions such as these.
 
 | Question | How to work it out |
 |---|---|
 | Which row do people choose from? | `click` ÷ `impression`, for each `rowId` |
 | Do people look past the first few shows? | `impression`, for each `position` |
 | Which show do people start and not finish? | `complete` ÷ `play`, for each `titleId` |
+
+The first one, in SQL:
+
+```sql
+select row_id,
+       count(*) filter (where type = 'impression') as seen,
+       count(*) filter (where type = 'click') as opened,
+       round(100.0 * count(*) filter (where type = 'click') / nullif(count(*) filter (where type = 'impression'), 0), 1) as percent
+from events
+where row_id is not null
+group by row_id
+order by percent desc nulls last;
+```
 
 ## My list
 

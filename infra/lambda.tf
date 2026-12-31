@@ -38,7 +38,7 @@ resource "aws_iam_role" "web" {
   })
 }
 
-# Write its own logs, and nothing else.
+# Write its own logs. The only other thing it may do is read the address of the database (database.tf).
 resource "aws_iam_role_policy" "web_logs" {
   name = "write-logs"
   role = aws_iam_role.web.name
@@ -67,6 +67,12 @@ resource "aws_lambda_function" "web" {
   architectures = ["x86_64"]                                       # the same as GitHub's computers, which build the image
   memory_size   = 1024                                             # MB. More memory also means a faster processor
   timeout       = 10                                               # seconds
+
+  environment {
+    variables = {
+      DATABASE_URL_PARAMETER = aws_ssm_parameter.database_url.name # only the name of the place, see database.tf
+    }
+  }
 
   # There is no limit of its own here. This AWS account runs at most 10 Lambdas at the same time, all projects together,
   # and AWS doesn't let one of them reserve any of those 10. The first visit to the home page needs 4, because code and

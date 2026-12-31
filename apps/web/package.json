@@ -7,19 +7,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "database:local": "node database/local.mjs",
+    "database:tables": "node database/create-tables.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@aws-sdk/client-ssm": "^3.1200.0",
     "@tenfoot-stream/catalogue-ui": "workspace:*",
     "@tenfoot-stream/events": "workspace:*",
     "@tenfoot-stream/sample-shows": "workspace:*",
     "@tenfoot-stream/ui": "workspace:*",
     "next": "^16.5.3",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
     "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0"
   }
