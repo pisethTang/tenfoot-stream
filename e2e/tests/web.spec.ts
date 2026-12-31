@@ -281,3 +281,53 @@ test("nothing is wider than a phone", async ({ page }) => {
         expect(width, path).toBeLessThanOrEqual(375);
     }
 });
+
+for (const width of [1440, 390]) {
+    test(`every page starts in line with the site's name, ${width} px wide`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        const left = (name: string) => page.locator(name).evaluate((element) => element.getBoundingClientRect().left);
+
+        for (const path of ["/titles/red-desert", "/tv", "/not-a-page"]) {
+            await page.goto(path);
+            expect(await left("h1"), path).toBe(await left(".site-name"));
+        }
+    });
+}
+
+test("on a phone, the edge of the screen cuts through a Card, so people see that the row goes on", async ({ page }) => {
+    await page.goto("/");
+    for (const width of [320, 360, 375, 390, 412, 430]) {
+        await page.setViewportSize({ width, height: 800 });
+        // How much of the last Card in view shows.
+        const inView = await page.locator(".tenfoot-rail-list").nth(1).locator("li").evaluateAll((cards) => {
+            const last = cards.map((card) => card.getBoundingClientRect()).findLast((card) => card.left < innerWidth)!;
+            return (innerWidth - last.left) / last.width;
+        });
+        expect(inView, `${width} px wide`).toBeGreaterThan(0.1);
+        expect(inView, `${width} px wide`).toBeLessThan(0.9);
+    }
+});
+
+test("captions never lie across the edge of the picture", async ({ page }) => {
+    await page.goto("/watch/red-desert");
+    const video = page.locator("video");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+    await video.evaluate((element: HTMLVideoElement) => {
+        element.pause();
+        element.currentTime = 24;
+    });
+    const caption = page.getByText("You're a jerk, Thom.");
+    await expect(caption).toBeVisible();
+
+    // 600 leaves a black bar that is lower than a caption.
+    for (const [width, height] of [[1440, 900], [1920, 1080], [1280, 720], [1280, 600], [390, 844]] as const) {
+        await page.setViewportSize({ width, height });
+        for (const buttons of ["shown", "hidden"]) {
+            // The player does this itself after a few seconds, but only while the video plays.
+            await page.locator(".tenfoot-player").evaluate((player, hide) => player.classList.toggle("tenfoot-player-idle", hide), buttons === "hidden");
+            const { top, bottom } = await caption.evaluate((element) => element.getBoundingClientRect());
+            const edge = await video.evaluate((element: HTMLVideoElement) => (innerHeight + (innerWidth * element.videoHeight) / element.videoWidth) / 2);
+            expect(top < edge && bottom > edge, `${width} x ${height}, buttons ${buttons}`).toBe(false);
+        }
+    }
+});

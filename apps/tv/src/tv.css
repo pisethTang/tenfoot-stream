@@ -17,7 +17,7 @@
     --focus-ring-width: 6px;
     --rail-end-space: var(--side-space);
     --rail-gap: 32px;
-    --rail-item-width: 400px;
+    --rail-item-width: 352px; /* two whole rows fit on the screen, with their titles */
     --rail-title-size: 36px;
 
     /* The Hero's */
@@ -54,7 +54,7 @@ body {
 .rows {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 16px;
     padding: 32px 0 var(--top-space) calc(var(--side-space) - 12px);
 }
 
