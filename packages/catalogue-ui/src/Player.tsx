@@ -9,14 +9,20 @@ import "./Player.css";
 import { useCaptions } from "./useCaptions";
 import { useCanSpeak, useDescriptions } from "./useDescriptions";
 import { useIdle } from "./useIdle";
+import { useReportProgress } from "./useReportProgress";
 
 type PlayerProps = {
     /** The name of the film or show. */
     title: string;
     /** A few words under the title, such as who made the video. */
     detail?: string;
-    /** The address of the video: an HLS stream (.m3u8) or a video file. */
-    src: string;
+    /**
+     * The address of the video: an HLS stream (.m3u8) or a video file. Leave it out while the app still finds out what
+     * to play, or where to start. The player says "Loading…" until then.
+     */
+    src?: string;
+    /** Where to start, in seconds. */
+    startAt?: number;
     /** The address of the English captions, a .vtt file. Another site has to allow it, with a CORS header. */
     captions?: string;
     /**
@@ -32,6 +38,8 @@ type PlayerProps = {
     onStart?: () => void;
     /** Runs once, when the video reaches its end. */
     onEnd?: () => void;
+    /** Runs every 10 seconds, on a pause and when the person leaves, with the place to start next time, in seconds. */
+    onProgress?: (seconds: number) => void;
 };
 
 const JUMP = 10;
@@ -39,7 +47,7 @@ const KEYS_FOR_CONTROLS = ["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "
 
 /** Plays a video on the whole screen, with a mouse, a keyboard or a remote. */
 export function Player(props: PlayerProps) {
-    const [{ attempt, startAt }, setAttempt] = useState({ attempt: 1, startAt: 0 });
+    const [{ attempt, startAt }, setAttempt] = useState<{ attempt: number; startAt?: number }>({ attempt: 1 });
     // Here and not in Screen, because "Try again" makes a new Screen.
     const onStart = useOnce(props.onStart);
     const onEnd = useOnce(props.onEnd);
@@ -51,7 +59,7 @@ export function Player(props: PlayerProps) {
             {...props}
             onStart={onStart}
             onEnd={onEnd}
-            startAt={startAt}
+            startAt={startAt ?? props.startAt ?? 0}
             onTryAgain={(time) => setAttempt({ attempt: attempt + 1, startAt: time })}
         />
     );
@@ -69,12 +77,11 @@ function useOnce(run?: () => void) {
 }
 
 type ScreenProps = PlayerProps & {
-    /** Where to start, in seconds. */
     startAt: number;
     onTryAgain: (time: number) => void;
 };
 
-function Screen({ title, detail, src, captions, descriptions, fullScreen = false, onBack, onStart, onEnd, startAt, onTryAgain }: ScreenProps) {
+function Screen({ title, detail, src, captions, descriptions, fullScreen = false, startAt, onBack, onStart, onEnd, onProgress, onTryAgain }: ScreenProps) {
     const playerRef = useRef<HTMLElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -92,12 +99,13 @@ function Screen({ title, detail, src, captions, descriptions, fullScreen = false
 
     const caption = useCaptions(videoRef, captionsOn);
     useDescriptions(videoRef, descriptionsOn);
+    useReportProgress(videoRef, onProgress);
     const canSpeak = useCanSpeak();
     const { idle, wake } = useIdle(!paused && !failed);
     const canFillScreen = useSyncExternalStore(listenToFullScreen, () => document.fullscreenEnabled, () => false);
     const fillsScreen = useSyncExternalStore(listenToFullScreen, () => Boolean(document.fullscreenElement), () => false);
 
-    useEffect(() => loadVideo(videoRef.current!, src, startAt, () => setFailed(true)), [src, startAt]);
+    useEffect(() => (src ? loadVideo(videoRef.current!, src, startAt, () => setFailed(true)) : undefined), [src, startAt]);
 
     function playOrPause() {
         const video = videoRef.current!;

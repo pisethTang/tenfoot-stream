@@ -1,3 +1,4 @@
+import type { Request } from "@playwright/test";
 import { expect, expectNoAxeViolations, setVoices, test, videoTime } from "./test";
 
 test("after Back, the focus is on the Card that was opened", async ({ page }) => {
@@ -126,6 +127,42 @@ test("a browser without an English voice has no button for the audio description
     await page.goto("/watch/red-desert");
     await expect(page.getByRole("button", { name: "Captions: on" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Audio description/ })).toBeHidden();
+});
+
+test("a video goes on where it stopped, and starts again once it is over", async ({ page }) => {
+    /** Runs something, and waits until the API has saved the place. */
+    async function saved(positionSec: number, action: () => Promise<unknown>) {
+        const isIt = (request: Request) => request.method() === "PUT" && request.postDataJSON().positionSec === positionSec;
+        const [response] = await Promise.all([page.waitForResponse((response) => isIt(response.request())), action()]);
+        expect(response.status()).toBe(204);
+    }
+    const goTo = (time: number) => page.locator("video").evaluate((video: HTMLVideoElement, time) => (video.currentTime = time), time);
+    /** Presses Watch, because a browser only plays sound after a click. */
+    async function watch(show: string) {
+        await page.goto(`/titles/${show}`);
+        await page.getByRole("link", { name: "Watch" }).click();
+    }
+
+    await watch("red-desert");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+    await saved(24, () => goTo(24.5));
+
+    await watch("red-desert");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(24.2);
+    expect(await videoTime(page)).toBeLessThan(35);
+
+    // Another show has its own place.
+    await watch("snow-line");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+    expect(await videoTime(page)).toBeLessThan(10);
+
+    await watch("red-desert");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(24.2);
+    await saved(0, () => goTo(59));
+
+    await watch("red-desert");
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+    expect(await videoTime(page)).toBeLessThan(10);
 });
 
 test("Back in the player returns to the show", async ({ page, videoSite, browserName }) => {

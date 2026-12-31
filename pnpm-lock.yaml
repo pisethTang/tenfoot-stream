@@ -66,6 +66,9 @@ importers:
       '@tenfoot-stream/events':
         specifier: workspace:*
         version: link:../../packages/events
+      '@tenfoot-stream/progress':
+        specifier: workspace:*
+        version: link:../../packages/progress
       '@tenfoot-stream/sample-shows':
         specifier: workspace:*
         version: link:../../packages/sample-shows
@@ -171,6 +174,22 @@ importers:
 
   packages/focus:
     devDependencies:
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1))
+
+  packages/progress:
+    dependencies:
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/react':
+        specifier: ^19.3.4
+        version: 19.3.4
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1))
