@@ -89,4 +89,5 @@ pnpm test:apps                                             # builds both apps, t
 ## Licences
 
 - **The code, the docs and the pictures of the shows** are under the [MIT licence](LICENSE). The shows are made up.
+- **The [picture of LG's simulator](docs/assets/webOS_23_simulator.png)** shows LG's software and its mascot, Bean Bird. Both belong to LG, so the MIT licence doesn't cover them.
 - **The video** in `packages/sample-shows/video` is the first minute of [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). You can use it too, as long as you name its makers. [Its README](packages/sample-shows/video/README.md) says what was changed.
