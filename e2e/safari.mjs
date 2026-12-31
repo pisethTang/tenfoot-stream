@@ -5,6 +5,7 @@
 //   safaridriver -p 4444            in a second terminal
 //   node safari.mjs mac             or iphone, with a simulator open. Needs the website on http://127.0.0.1:4310
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { Builder, By, until } from "selenium-webdriver";
 
@@ -22,7 +23,13 @@ const video = () =>
         return { currentTime, paused, videoWidth, error: error && error.message, src: src.slice(0, 40) };
     `);
 const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 10_000);
-const picture = async (name) => writeFile(`test-results/safari-${device}-${name}.png`, await driver.takeScreenshot(), "base64");
+
+/** What is really on the screen. The driver's own picture leaves out everything that lies over a video. */
+function picture(name) {
+    const file = `test-results/safari-${device}-${name}.png`;
+    if (device === "iphone") execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", file]);
+    else execFileSync("screencapture", ["-x", file]);
+}
 
 /** Waits until the video says what it should, and shows what it said if it never does. */
 async function expectVideo(what, isTrue, timeout = 20_000) {
@@ -58,12 +65,13 @@ try {
     await (await button("Play")).click();
     const caption = await driver.wait(until.elementLocated(By.css(".tenfoot-player-caption")), 20_000);
     console.log("ok: a caption:", await caption.getText());
-    await picture("playing");
+    picture("playing");
+    await writeFile(`test-results/safari-${device}-driver.png`, await driver.takeScreenshot(), "base64");
 
     const names = await Promise.all((await driver.findElements(By.css("button"))).map((element) => element.getText()));
     console.log("buttons:", names.join(" | "));
 } catch (error) {
-    await picture("failed").catch(() => {});
+    picture("failed");
     throw error;
 } finally {
     await driver.quit();
