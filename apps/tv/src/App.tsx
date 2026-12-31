@@ -2,21 +2,20 @@ import { startSending } from "@tenfoot-stream/events";
 import { startArrowKeys } from "@tenfoot-stream/focus";
 import { allShows } from "@tenfoot-stream/sample-shows";
 import { useEffect, useSyncExternalStore } from "react";
+import { API } from "./api";
 import { HomeScreen } from "./HomeScreen";
-import { pageOf, watchPageOf } from "./pageOf";
+import { LinkScreen } from "./LinkScreen";
+import { LINK_SCREEN, pageOf, watchPageOf } from "./pageOf";
 import { ShowScreen } from "./ShowScreen";
 import { startMediaKeys } from "./startMediaKeys";
 import { startSamsungBackKey } from "./startSamsungBackKey";
 import { WatchScreen } from "./WatchScreen";
 
-// The app's own files are on the TV, so it needs the full address of the website, which has the API.
-// Without one, it doesn't send any events. See the README.
-const API = import.meta.env.VITE_API_URL;
-
 export function App() {
     const address = useSyncExternalStore(listenToAddress, () => location.hash);
     const openShow = allShows.find((show) => pageOf(show) === address);
     const watchedShow = allShows.find((show) => watchPageOf(show) === address);
+    const linking = Boolean(API) && address === LINK_SCREEN;
 
     useEffect(startArrowKeys, []);
     useEffect(startSamsungBackKey, []);
@@ -26,9 +25,10 @@ export function App() {
     return (
         <main>
             {/* The home screen stays in the page, so that Back returns to the same place in it. */}
-            <HomeScreen hidden={Boolean(openShow || watchedShow)} />
+            <HomeScreen hidden={Boolean(openShow || watchedShow || linking)} />
             {openShow && <ShowScreen show={openShow} />}
             {watchedShow && <WatchScreen show={watchedShow} />}
+            {linking && <LinkScreen />}
         </main>
     );
 }

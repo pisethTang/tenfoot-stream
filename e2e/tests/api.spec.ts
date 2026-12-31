@@ -1,9 +1,18 @@
 // Asks the API directly, without a browser page. The rules for an event have their own tests, in packages/events.
 import { expect, test } from "@playwright/test";
+import { createHash } from "node:crypto";
 import pg from "pg";
 
 const ts = "2026-12-30T07:00:00.000Z";
 const play = { type: "play", titleId: "red-desert", ts };
+
+async function askDatabase(sql: string, values: unknown[] = []) {
+    const database = new pg.Client("postgresql://postgres@127.0.0.1:5433/postgres");
+    await database.connect();
+    const { rows } = await database.query(sql, values);
+    await database.end();
+    return rows;
+}
 
 test("/api/events takes events that match the type, also from the TV app", async ({ request }) => {
     // The TV app runs from a file, and then the browser says that it comes from "null".
@@ -18,12 +27,9 @@ test("/api/events saves each event as a row in the database", async ({ request }
     const ended = { type: "complete", titleId: "only-in-this-test", ts };
     expect((await request.post("/api/events", { data: [seen, ended] })).status()).toBe(204);
 
-    const database = new pg.Client("postgresql://postgres@127.0.0.1:5433/postgres");
-    await database.connect();
-    const { rows } = await database.query(
+    const rows = await askDatabase(
         "select type, row_id, position, happened_at from events where title_id = 'only-in-this-test' order by id",
     );
-    await database.end();
     expect(rows).toEqual([
         { type: "impression", row_id: "new-this-week", position: 2, happened_at: new Date(ts) },
         { type: "complete", row_id: null, position: null, happened_at: new Date(ts) },
@@ -60,6 +66,69 @@ test("/api/progress gives each browser its own place", async ({ request, playwri
     expect((await save(5, "no-such-show")).status()).toBe(404);
     for (const wrong of [-1, 1.5, "24", null, 100_000]) expect((await save(wrong)).status()).toBe(400);
     expect(await place()).toEqual({ positionSec: 30 });
+});
+
+test("/api/tv links a TV with a code that works once", async ({ request, playwright, baseURL }) => {
+    const tv = await playwright.request.newContext({ baseURL, extraHTTPHeaders: { origin: "null" } });
+    const place = (token: string) => tv.get("/api/progress/red-desert", { headers: { authorization: `Bearer ${token}` } });
+    const link = (code: string) => request.post("/api/tv/link", { data: { code } });
+    await request.put("/api/progress/red-desert", { data: { positionSec: 24 } });
+
+    const { code, secret, expiresInSec } = await (await tv.post("/api/tv/code")).json();
+    expect(code).toMatch(/^[BCDFGHJKLMNPQRSTVWXZ]{6}$/);
+    expect(expiresInSec).toBe(600);
+    const ask = () => tv.post("/api/tv/token", { data: { secret } });
+    expect((await ask()).status()).toBe(202);
+
+    expect((await link("AAAAAA")).status()).toBe(404);
+    // A form on another site can send text, and then the browser wouldn't ask us first.
+    const form = await request.post("/api/tv/link", { data: JSON.stringify({ code }), headers: { "content-type": "text/plain" } });
+    expect(form.status()).toBe(415);
+    expect((await ask()).status()).toBe(202);
+
+    expect((await link(` ${code.slice(0, 3).toLowerCase()}-${code.slice(3)}`)).status()).toBe(204);
+    expect((await link(code)).status()).toBe(404);
+    const { token } = await (await ask()).json();
+    expect((await ask()).status()).toBe(410);
+
+    expect(await (await place(token)).json()).toEqual({ positionSec: 24 });
+    expect((await tv.delete("/api/tv/token", { headers: { authorization: `Bearer ${token}` } })).status()).toBe(204);
+    expect((await place(token)).status()).toBe(401);
+    // The browser on the website is still the same person.
+    expect(await (await request.get("/api/progress/red-desert")).json()).toEqual({ positionSec: 24 });
+});
+
+test("an old code and an unused TV are forgotten", async ({ request, playwright, baseURL }) => {
+    const tv = await playwright.request.newContext({ baseURL });
+    const newCode = async () => (await tv.post("/api/tv/code")).json();
+    const ask = (secret: string) => tv.post("/api/tv/token", { data: { secret } });
+    const link = (code: string) => request.post("/api/tv/link", { data: { code } });
+
+    const old = await newCode();
+    await askDatabase("update link_codes set expires_at = now() - interval '1 second' where code = $1", [old.code]);
+    expect((await link(old.code)).status()).toBe(404);
+    expect((await ask(old.secret)).status()).toBe(410);
+
+    const { code, secret } = await newCode();
+    await link(code);
+    const { token } = await (await ask(secret)).json();
+    const save = () =>
+        tv.put("/api/progress/red-desert", { data: { positionSec: 5 }, headers: { authorization: `Bearer ${token}` } });
+    expect((await save()).status()).toBe(204);
+
+    const fingerprint = createHash("sha256").update(token).digest("hex");
+    await askDatabase("update devices set used_at = now() - interval '366 days' where token_hash = $1", [fingerprint]);
+    expect((await save()).status()).toBe(401);
+});
+
+test("/api/progress lets the TV app send its token from another site", async ({ request }) => {
+    const answer = await request.fetch("/api/progress/red-desert", { method: "OPTIONS", headers: { origin: "null" } });
+    expect(answer.status()).toBe(204);
+    expect(answer.headers()).toMatchObject({
+        "access-control-allow-origin": "*",
+        "access-control-allow-headers": "authorization",
+        "access-control-allow-methods": expect.stringContaining("PUT"),
+    });
 });
 
 test("/api/events refuses text that isn't JSON, and text that is far too long", async ({ request }) => {

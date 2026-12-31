@@ -1,60 +1,62 @@
 import { progressSchema, type Progress } from "@tenfoot-stream/progress/schema";
 import { allShows } from "@tenfoot-stream/sample-shows";
 import { NextResponse, type NextRequest } from "next/server";
-import { addPerson, fingerprintOf, keepToken, tokenOf } from "../../../../database/devices";
+import { addPerson, fingerprintOf, keepToken, tokenOf, tvTokenOf } from "../../../../database/devices";
 import { hasDatabase, query } from "../../../../database/query";
+import { answer, done, letTvIn, orUnavailable } from "../../answers";
+
+export { letTvIn as OPTIONS };
 
 type Context = { params: Promise<{ titleId: string }> };
 
 const FROM_THE_START: Progress = { positionSec: 0 };
 
-const refuse = (status: number, error: string) => NextResponse.json({ error }, { status });
+/** The TV then forgets its token, and offers to link it again. */
+const unknownTv = () => answer({ error: "This TV isn't linked" }, 401);
 
 /** Where this person stopped in a show. */
 export async function GET(request: NextRequest, { params }: Context) {
     const { titleId } = await params;
     const token = tokenOf(request);
-    if (!token) return NextResponse.json(FROM_THE_START);
+    if (!token) return answer(FROM_THE_START);
 
-    try {
-        if (!(await hasDatabase())) return NextResponse.json(FROM_THE_START);
+    return orUnavailable(async () => {
+        if (!(await hasDatabase())) return answer(FROM_THE_START);
 
         const [progress] = await query<Progress>(
-            `select position_sec as "positionSec" from progress join devices using (person_id)
-            where token_hash = $1 and title_id = $2 and used_at > now() - interval '1 year'`,
+            `select coalesce(position_sec, 0) as "positionSec"
+            from devices left join progress on progress.person_id = devices.person_id and title_id = $2
+            where token_hash = $1 and used_at > now() - interval '1 year'`,
             [fingerprintOf(token), titleId],
         );
-        return NextResponse.json(progress ?? FROM_THE_START);
-    } catch (problem) {
-        console.error("The progress could not be read:", problem);
-        return refuse(503, "Not available");
-    }
+        if (!progress && tvTokenOf(request)) return unknownTv();
+        return answer(progress ?? FROM_THE_START);
+    });
 }
 
 /** Saves where this person is in a show. The first time, it also gives their browser a token. */
 export async function PUT(request: NextRequest, { params }: Context) {
     const { titleId } = await params;
-    if (!allShows.some(({ slug }) => slug === titleId)) return refuse(404, "No such show");
+    if (!allShows.some(({ slug }) => slug === titleId)) return answer({ error: "No such show" }, 404);
 
     const { success, data } = progressSchema.safeParse(await request.json().catch(() => null));
-    if (!success) return refuse(400, 'Send { "positionSec": 24 }, in whole seconds');
+    if (!success) return answer({ error: 'Send { "positionSec": 24 }, in whole seconds' }, 400);
 
-    try {
-        if (!(await hasDatabase())) return refuse(503, "Not saved");
+    return orUnavailable(async () => {
+        if (!(await hasDatabase())) return answer({ error: "Not saved" }, 503);
+
+        const tvToken = tvTokenOf(request);
+        if (tvToken) return (await save(tvToken, titleId, data)) ? done() : unknownTv();
 
         let token = tokenOf(request);
         if (!token || !(await save(token, titleId, data))) {
             token = await addPerson();
             await save(token, titleId, data);
         }
-
         const response = new NextResponse(null, { status: 204 });
         keepToken(request, response, token);
         return response;
-    } catch (problem) {
-        console.error("The progress could not be saved:", problem);
-        return refuse(503, "Not saved");
-    }
+    });
 }
 
 /** Returns false if nobody knows this token. */

@@ -228,7 +228,7 @@ test("the API hears which shows were seen, opened, started and finished", async 
     ]);
 });
 
-for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/not-a-page"]) {
+for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/tv", "/not-a-page"]) {
     test(`${path} has no accessibility mistakes that axe can find`, async ({ page }) => {
         await page.goto(path);
         await expectNoAxeViolations(page);
@@ -250,6 +250,16 @@ test("the browser tab has an icon", async ({ page, request }) => {
     }
 });
 
+test("a wrong code for a TV gets an answer that a screen reader reads out", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Link your TV" }).click();
+    await page.getByLabel("Code").fill("aaa aaa"); // no code has an A
+    await page.getByRole("button", { name: "Link TV" }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "No TV has this code right now" })).toBeVisible();
+    await expect(page.getByLabel("Code")).toHaveAttribute("aria-invalid", "true");
+    await expectNoAxeViolations(page);
+});
+
 test("nothing in the player lies over a button at 400% zoom", async ({ page }) => {
     await setVoices(page, ["en-AU"]);
     // What is left of a window of 1280 x 1024 at 400%.
@@ -265,7 +275,7 @@ test("nothing in the player lies over a button at 400% zoom", async ({ page }) =
 test("nothing is wider than a phone", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
 
-    for (const path of ["/", "/titles/city-after-rain", "/watch/city-after-rain"]) {
+    for (const path of ["/", "/titles/city-after-rain", "/watch/city-after-rain", "/tv"]) {
         await page.goto(path);
         const width = await page.evaluate(() => document.documentElement.scrollWidth);
         expect(width, path).toBeLessThanOrEqual(375);

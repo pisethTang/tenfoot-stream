@@ -26,16 +26,7 @@ export const test = base.extend<{ videoSite: VideoSite; sentEvents: SentEvent[];
     videoSite: [
         async ({ page }, use) => {
             const site: VideoSite = { down: false };
-
-            await page.route(VIDEO_SITE, async (route) => {
-                if (site.down) return route.abort();
-                const [, file] = VIDEO_SITE.exec(route.request().url())!;
-                await route.fulfill({
-                    body: await readFile(new URL(file!, VIDEO_FILES)),
-                    contentType: CONTENT_TYPES[extname(file!)],
-                    headers: { "access-control-allow-origin": "*" },
-                });
-            });
+            await answerVideos(page, site);
             await use(site);
         },
         { auto: true },
@@ -65,6 +56,19 @@ export const test = base.extend<{ videoSite: VideoSite; sentEvents: SentEvent[];
 });
 
 export { expect };
+
+/** Only needed for a second page. The first one of a test already has this, through `videoSite`. */
+export async function answerVideos(page: Page, site: VideoSite = { down: false }) {
+    await page.route(VIDEO_SITE, async (route) => {
+        if (site.down) return route.abort();
+        const [, file] = VIDEO_SITE.exec(route.request().url())!;
+        await route.fulfill({
+            body: await readFile(new URL(file!, VIDEO_FILES)),
+            contentType: CONTENT_TYPES[extname(file!)],
+            headers: { "access-control-allow-origin": "*" },
+        });
+    });
+}
 
 /** axe finds common accessibility mistakes, such as text that is hard to read or a button without a name. */
 export async function expectNoAxeViolations(page: Page) {

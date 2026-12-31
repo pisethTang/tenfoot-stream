@@ -25,22 +25,33 @@ main:focus {
 }
 
 .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
     padding: 16px 32px;
 }
 
-.site-name {
+.site-name,
+.site-link {
     color: inherit;
-    font-size: 20px;
-    font-weight: 700;
     text-decoration: none;
     border-radius: 4px;
 }
 
-.site-name:hover {
+.site-name {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.site-name:hover,
+.site-link:hover {
     text-decoration: underline;
 }
 
-.site-name:focus-visible {
+.site-name:focus-visible,
+.site-link:focus-visible {
     outline: 4px solid var(--focus-ring-color);
     outline-offset: 4px;
 }
@@ -68,6 +79,54 @@ main:focus {
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 8px;
+}
+
+.link-tv {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 32px 32px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.link-tv label {
+    display: block;
+    margin-top: 32px;
+    font-weight: 700;
+}
+
+.link-tv form p {
+    margin: 4px 0 12px;
+}
+
+.link-tv input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #94a3b8;
+    border-radius: 8px;
+    background: #1e293b;
+    color: inherit;
+    font: inherit;
+    font-size: 28px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.link-tv input:focus-visible {
+    outline: 4px solid var(--focus-ring-color);
+    outline-offset: 2px;
+}
+
+#code-mistake {
+    min-height: 1.5em;
+    color: #fca5a5;
+}
+
+.link-tv-done {
+    margin-top: 32px;
+    font-size: 24px;
+    outline: none;
 }
 
 /* A button for something other than the main action. */

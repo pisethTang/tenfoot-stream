@@ -208,3 +208,25 @@ The prices are for the US East region in December 2026. Sydney's can differ.
 - A browser without an English voice shows no button. Samsung [says](https://developer.samsung.com/smarttv/develop/faq/specifications-and-feature-support.html) that its TVs have had voices for apps since 2017. For LG, a developer [found none](https://forum.webosose.org/t/text-to-speech-in-a-web-app/1772) on a TV from 2018. Neither has been tried on a real TV here.
 - The voice is different on each device. A slow one could still be speaking when the actors start.
 - An iPhone doesn't let a page change the volume, so the video stays as loud as it is.
+
+## 14. A code on the TV, and no accounts
+
+**Decided:** 31 December 2026
+
+**Chosen:** the TV shows six letters, which someone types in on the website. Both devices then belong to the same person, so a video goes on where it stopped on the other one. Nobody needs an account. This is the way of [RFC 8628](https://www.rfc-editor.org/rfc/rfc8628), a standard for devices without a keyboard.
+
+| What | How long it lasts | Why |
+|---|---|---|
+| The code | 10 minutes, and it works once | Long enough to get a phone and type six letters. An old code on a screen or in a photo is worth nothing |
+| The token (the long secret text that a device keeps) | Until someone unlinks the TV, or a year without use | A TV is used for years, and typing in a code every month would be a nuisance |
+
+| Other choice | Why not |
+|---|---|
+| Name and password on the TV | Typing them with a remote is slow, and this project would have to look after passwords |
+| A cookie for the TV too | The TV app runs from files on the TV, so for its browser the website is another site. Browsers keep such cookies out |
+| A login from Google or Apple | Asks visitors for an account, only to try out a demo |
+
+**Cost:**
+- Someone who clears their cookies becomes a new person, and has to link the TV again. Without an account, there is no other way to know them.
+- While the TV shows a code, it asks the API every 3 seconds, which is 100 calls in 5 minutes. The alarm that stops the website is at 1,000.
+- Someone could talk a person into typing in a code from a stranger's TV. That TV would then see where they stopped in a video, and nothing else.
