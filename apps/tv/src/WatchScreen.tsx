@@ -9,6 +9,7 @@ export function WatchScreen({ show }: { show: Show }) {
             detail={sampleVideo.credit}
             src={sampleVideo.src}
             captions={sampleVideo.captions}
+            descriptions={sampleVideo.descriptions}
             onBack={() => history.back()}
             onStart={() => track({ type: "play", titleId: show.slug })}
             onEnd={() => track({ type: "complete", titleId: show.slug })}

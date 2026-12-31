@@ -190,3 +190,21 @@ The prices are for the US East region in December 2026. Sydney's can differ.
 **Cost:**
 - The free plan has 1 GB, and about 400 hours a month of being awake. When the hours run out, the database stops until the next month. The pages have to keep working without it.
 - It is outside AWS, so there is one more account, and a password that has to stay out of this repo.
+
+## 13. The browser's own voice for the audio description
+
+**Decided:** 31 December 2026
+
+**Chosen:** an audio description says what the picture shows, for people who can't see it. The texts are in a file with times, [descriptions.en.vtt](../packages/sample-shows/video/tears-of-steel/descriptions.en.vtt), like the captions. The browser reads them out with its own voice, and the player makes the video quieter meanwhile.
+
+**Why:** a new text needs no recording, and the voice is one that people already have. The texts are short enough to end before the actors speak: they were measured with two voices of Windows.
+
+| Other choice | Why not |
+|---|---|
+| A second sound track with a recorded voice, as broadcasters do | Sounds better and works on every TV. It needs a recording for each video, and the full version of hls.js, which is larger |
+| Text for a screen reader (`aria-live`) | Only heard by people whose screen reader is on, and mixed with everything else it says |
+
+**Cost:**
+- A browser without an English voice shows no button. Samsung [says](https://developer.samsung.com/smarttv/develop/faq/specifications-and-feature-support.html) that its TVs have had voices for apps since 2017. For LG, a developer [found none](https://forum.webosose.org/t/text-to-speech-in-a-web-app/1772) on a TV from 2018. Neither has been tried on a real TV here.
+- The voice is different on each device. A slow one could still be speaking when the actors start.
+- An iPhone doesn't let a page change the volume, so the video stays as loud as it is.

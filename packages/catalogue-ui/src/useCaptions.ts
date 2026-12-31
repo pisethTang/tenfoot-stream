@@ -10,7 +10,7 @@ export function useCaptions(videoRef: RefObject<HTMLVideoElement | null>, on: bo
 
     useEffect(() => {
         const video = videoRef.current;
-        const track = video?.querySelector("track");
+        const track = video?.querySelector<HTMLTrackElement>('track[kind="captions"]');
         if (!video || !track || !on) return;
         const captions = track.track;
 

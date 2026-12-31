@@ -2,9 +2,14 @@
 .tenfoot-player {
     --focus-ring-color: #ffffff;
 
+    /* As tall as the window. When the title and the buttons need more, such as at 400% zoom, it gets taller, and the page
+       scrolls. */
     position: relative;
-    height: 100vh;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    overflow: auto; /* in full screen, it can't get taller than the screen */
     background: #000000;
     color: #ffffff;
     font-size: var(--player-text-size, 16px);
@@ -13,7 +18,7 @@
 /* On a phone, 100vh also counts the part behind the browser's own bars. Older browsers skip this line. */
 @supports (height: 100dvh) {
     .tenfoot-player {
-        height: 100dvh;
+        min-height: 100dvh;
     }
 }
 
@@ -22,7 +27,9 @@
 }
 
 .tenfoot-player-video {
-    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
 }
@@ -35,10 +42,7 @@
 }
 
 .tenfoot-player-top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 24px;
@@ -54,10 +58,7 @@
 }
 
 .tenfoot-player-bottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
 }
 
 .tenfoot-player-controls {
@@ -124,6 +125,15 @@
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
+}
+
+/* On a phone, so that the buttons take fewer rows. */
+@media (max-width: 480px) {
+    .tenfoot-player-buttons {
+        --button-padding: 10px 14px;
+
+        gap: 10px;
+    }
 }
 
 .tenfoot-player-quiet {

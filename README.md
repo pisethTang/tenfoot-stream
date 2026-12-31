@@ -25,6 +25,7 @@ packages/ui ──► npm ──► other sites
 - **One library, several looks.** Each app sets its own colours and sizes as CSS variables. The TV app makes the text larger and the focus ring thicker, because people sit about 3 metres (ten feet) away.
 - **The remote** sends arrow keys. [packages/focus](packages/focus/src) finds the nearest link or button in that direction.
 - **The video** is cut into short pieces in three qualities. The player picks the one that fits the connection.
+- **People who can't see the picture** can switch on an audio description. The browser's own voice then says what happens while nobody in the film speaks.
 - **Both apps report the same four events:** a show was seen, opened, started or finished. One description makes both the TypeScript type and the check in the API, so the two apps can't use different names.
 
 [docs/adr.md](docs/adr.md) has the reason for each choice and what it costs. [docs/data-model.md](docs/data-model.md) describes the data.

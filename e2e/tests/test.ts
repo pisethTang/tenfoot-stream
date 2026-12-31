@@ -73,5 +73,41 @@ export async function expectNoAxeViolations(page: Page) {
     expect(violations.map(({ id, nodes }) => ({ id, html: nodes.map((node) => node.html) }))).toEqual([]);
 }
 
+/**
+ * Gives the browser one English voice, or none. The browsers of the tests have no voices of their own.
+ *
+ * The voice makes no sound. It writes down what it is told to say in `window.voice.said`, and says it until the test
+ * calls `window.voice.finish()`.
+ */
+export async function setVoices(page: Page, languages: string[]) {
+    await page.addInitScript((languages) => {
+        const voice = {
+            said: [] as string[],
+            queue: [] as SpeechSynthesisUtterance[],
+            finish: () => voice.queue.shift()?.onend?.(new Event("end") as SpeechSynthesisEvent),
+        };
+        class Utterance {
+            constructor(public text: string) {}
+        }
+        const synthesis = Object.assign(new EventTarget(), {
+            getVoices: () => languages.map((lang) => ({ lang })),
+            speak: (speech: SpeechSynthesisUtterance) => {
+                voice.said.push(speech.text);
+                voice.queue.push(speech);
+            },
+            cancel: () => (voice.queue.length = 0),
+        });
+        Object.defineProperty(window, "SpeechSynthesisUtterance", { value: Utterance });
+        Object.defineProperty(window, "speechSynthesis", { value: synthesis });
+        Object.defineProperty(window, "voice", { value: voice });
+    }, languages);
+}
+
+declare global {
+    interface Window {
+        voice: { said: string[]; queue: SpeechSynthesisUtterance[]; finish: () => void };
+    }
+}
+
 /** Where the video is, in seconds. */
 export const videoTime = (page: Page) => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime);

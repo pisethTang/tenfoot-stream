@@ -7,6 +7,7 @@ import { formatTime } from "./formatTime";
 import { loadVideo } from "./loadVideo";
 import "./Player.css";
 import { useCaptions } from "./useCaptions";
+import { useCanSpeak, useDescriptions } from "./useDescriptions";
 import { useIdle } from "./useIdle";
 
 type PlayerProps = {
@@ -18,6 +19,11 @@ type PlayerProps = {
     src: string;
     /** The address of the English captions, a .vtt file. Another site has to allow it, with a CORS header. */
     captions?: string;
+    /**
+     * The address of the audio description in English: a .vtt file that says what the picture shows. The browser's own
+     * voice reads it out. A browser without an English voice shows no button for it.
+     */
+    descriptions?: string;
     /** Adds a button for the full screen. A TV app fills the screen already. */
     fullScreen?: boolean;
     /** Runs when the person presses Back. Leave the player here. */
@@ -68,7 +74,7 @@ type ScreenProps = PlayerProps & {
     onTryAgain: (time: number) => void;
 };
 
-function Screen({ title, detail, src, captions, fullScreen = false, onBack, onStart, onEnd, startAt, onTryAgain }: ScreenProps) {
+function Screen({ title, detail, src, captions, descriptions, fullScreen = false, onBack, onStart, onEnd, startAt, onTryAgain }: ScreenProps) {
     const playerRef = useRef<HTMLElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -78,12 +84,15 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, onSt
     const [time, setTime] = useState(startAt);
     const [length, setLength] = useState(0);
     const [captionsOn, setCaptionsOn] = useState(true);
+    const [descriptionsOn, setDescriptionsOn] = useState(false);
 
     // The dot of the position bar moves once a second, so its white line has to do the same.
     const second = Math.floor(time);
     const lastSecond = Math.floor(length);
 
     const caption = useCaptions(videoRef, captionsOn);
+    useDescriptions(videoRef, descriptionsOn);
+    const canSpeak = useCanSpeak();
     const { idle, wake } = useIdle(!paused && !failed);
     const canFillScreen = useSyncExternalStore(listenToFullScreen, () => document.fullscreenEnabled, () => false);
     const fillsScreen = useSyncExternalStore(listenToFullScreen, () => Boolean(document.fullscreenElement), () => false);
@@ -162,6 +171,7 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, onSt
                 onError={() => setFailed(true)}
             >
                 {captions && <track kind="captions" src={captions} srcLang="en" label="English" />}
+                {descriptions && <track kind="descriptions" src={descriptions} srcLang="en" label="English" />}
             </video>
 
             <div className="tenfoot-player-top">
@@ -205,6 +215,11 @@ function Screen({ title, detail, src, captions, fullScreen = false, onBack, onSt
                             {captions && (
                                 <Button className="tenfoot-player-quiet" onClick={() => setCaptionsOn(!captionsOn)}>
                                     {captionsOn ? "Captions: on" : "Captions: off"}
+                                </Button>
+                            )}
+                            {descriptions && canSpeak && (
+                                <Button className="tenfoot-player-quiet" onClick={() => setDescriptionsOn(!descriptionsOn)}>
+                                    {descriptionsOn ? "Audio description: on" : "Audio description: off"}
                                 </Button>
                             )}
                             {fullScreen && canFillScreen && (

@@ -21,6 +21,7 @@ export function WatchScreen({ show }: { show: Show }) {
             detail={sampleVideo.credit}
             src={sampleVideo.src}
             captions={sampleVideo.captions}
+            descriptions={sampleVideo.descriptions}
             fullScreen
             onBack={goBack}
             onStart={() => track({ type: "play", titleId: show.slug })}
