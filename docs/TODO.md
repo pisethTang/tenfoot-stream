@@ -107,6 +107,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** the README is what a visitor sees first, and it had no picture. Its first line also promised live channels, which aren't built.
 
   - [x] README: pictures, how it works, scores, how to run it, and licences ([#51](https://github.com/pisethTang/tenfoot-stream/pull/51)).
+  - [x] Rewrite the README in sentences that lead into each other. It was chopped up: "The TV app. The white ring shows where the remote is."
   - [x] [adr.md](adr.md): nine more choices, each with its reason and its cost.
   - [x] [data-model.md](data-model.md): what the apps read, send and remember, and what the data events are for.
   - [x] [AGENTS.md](../AGENTS.md): commands and rules for AI coding tools.
