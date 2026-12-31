@@ -33,7 +33,14 @@ const video = () =>
         const { currentTime, paused, videoWidth, error, src } = document.querySelector("video");
         return { currentTime, paused, videoWidth, error: error && error.message, src: src.slice(0, 40) };
     `);
-const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 20_000);
+
+/** GitHub's iPhone is so slow that a tap becomes a long press, which does something else. So there, a script presses. */
+async function press(locator) {
+    const element = await driver.wait(until.elementLocated(locator), 20_000);
+    if (device === "iphone") await driver.executeScript("arguments[0].click()", element);
+    else await element.click();
+}
+const button = (name) => By.xpath(`//button[normalize-space()="${name}"]`);
 
 /** Only on the iPhone. On GitHub's Mac, Safari draws no text or pictures on any website, only videos. */
 function picture(name) {
@@ -54,28 +61,26 @@ try {
     console.log(capabilities.get("browserName"), capabilities.get("browserVersion"), capabilities.get("platformName"));
 
     await driver.get(`${site}/titles/red-desert`);
-    const watch = await driver.wait(until.elementLocated(By.linkText("Watch")), 10_000);
-    // GitHub's iPhone is so slow that a tap becomes a long press, which opens a preview of the link.
-    if (device === "iphone") await driver.executeScript("arguments[0].click()", watch);
-    else await watch.click();
+    await press(By.linkText("Watch"));
     await driver.wait(until.elementLocated(By.css("video")), 20_000);
 
     await expectVideo("the video is ready", ({ videoWidth }) => videoWidth > 0);
-    // Safari may wait for the person to press Play before it plays a video with sound.
+    // Safari only plays sound after a real tap.
+    if (device === "iphone") await driver.executeScript(`document.querySelector("video").muted = true`);
     await driver.sleep(1500);
     console.log("starts by itself:", !(await video()).paused);
-    if ((await video()).paused) await (await button("Play")).click();
+    if ((await video()).paused) await press(button("Play"));
     await expectVideo("it plays", ({ currentTime }) => currentTime > 3);
 
-    await (await button("Pause")).click();
+    await press(button("Pause"));
     await expectVideo("it pauses", ({ paused }) => paused);
 
     const { currentTime } = await video();
-    await (await button("Forward 10 s")).click();
-    await (await button("Forward 10 s")).click();
+    await press(button("Forward 10 s"));
+    await press(button("Forward 10 s"));
     await expectVideo("it jumps forward", (now) => now.currentTime > currentTime + 15);
 
-    await (await button("Play")).click();
+    await press(button("Play"));
     const caption = await driver.wait(until.elementLocated(By.css(".tenfoot-player-caption")), 20_000);
     console.log("ok: a caption:", await caption.getText());
     picture("playing");
