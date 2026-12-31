@@ -22,11 +22,13 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Add the "use client" mark to the built `packages/ui`, so a Next.js page can import the library without it ([#31](https://github.com/pisethTang/tenfoot-stream/pull/31)). `Rows.tsx` keeps its own mark, because it hands Next.js's `Link` to Card.
   - [x] Let Card and Hero use Next.js's own link, with a new `linkAs` setting, so a click no longer reloads the whole page ([#29](https://github.com/pisethTang/tenfoot-stream/pull/29)).
   - [x] After Back, put the keyboard focus on the Card that was opened, so someone using a keyboard keeps their place in the row ([#33](https://github.com/pisethTang/tenfoot-stream/pull/33)).
+  - [x] Do that also for someone who clicks right after the page appears. The website started to listen a moment too late, so the focus was lost ([#66](https://github.com/pisethTang/tenfoot-stream/pull/66)).
   - [x] Create `apps/tv` (Vite, built for Chromium 94) and show the same screen ([#35](https://github.com/pisethTang/tenfoot-stream/pull/35)). Start it with `pnpm dev:tv`. The sidebar of the plan comes when there is a second screen to go to.
   - [x] Move around the TV screen with the arrow keys and OK, using `packages/focus` ([#37](https://github.com/pisethTang/tenfoot-stream/pull/37)). The Back key of a Samsung remote has its own code, because the TV leaves the work to the app. LG TVs do it themselves.
   - [x] Add the video player to `packages/catalogue-ui`, and open it from both apps ([#38](https://github.com/pisethTang/tenfoot-stream/pull/38)). Every show plays the same film for now.
   - [x] Host our own video files ([#39](https://github.com/pisethTang/tenfoot-stream/pull/39)). They are in `packages/sample-shows/video`, and go online together with Storybook.
   - [x] Add a link that looks like a Button to `packages/ui`: ButtonLink ([#41](https://github.com/pisethTang/tenfoot-stream/pull/41)). It replaces three copies of that style, in the Hero, the website and the TV app.
+  - [x] Make Button work better on a phone: on an iPhone, holding it selected its text ([#67](https://github.com/pisethTang/tenfoot-stream/pull/67)). Safari on a simulated iPhone showed it.
   - [x] Package the TV app for LG and Samsung with `pnpm package:tv` ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). The packaged app works from its files in Chromium 94, the browser of these TVs.
   - [x] Make the play, pause, rewind and forward keys of the remote work ([#42](https://github.com/pisethTang/tenfoot-stream/pull/42)). A Samsung TV only sends them to an app that asks for them first.
   - [x] Run the package in [LG's simulator](../apps/tv/README.md#lg) for webOS TV 23 ([#46](https://github.com/pisethTang/tenfoot-stream/pull/46)). All the keys of the remote that the app uses work, and so do the video and its captions. On Windows with WSL, the folder needs a drive letter, or the app closes when a video starts.
@@ -39,10 +41,12 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
 
   - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
-  - [ ] Make a Neon account, with a project in Sydney.
+  - [x] Make a Neon account, with a project in Sydney.
   - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
   - [x] Store the data events. `/api/events` only printed them (also #63).
-  - [ ] Run `terraform apply` for the locked place that keeps the address of the database, then follow [the steps](../infra/README.md#connect-the-database).
+  - [x] Run `terraform apply` for the locked place that keeps the address of the database.
+  - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
+  - [ ] Run that command, restart the website, and check on the live website that it saves ([the steps](../infra/README.md#connect-the-database)).
   - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
   - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
   - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.

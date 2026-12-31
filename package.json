@@ -3,6 +3,7 @@
     "private": true,
     "packageManager": "pnpm@10.33.0",
     "scripts": {
+        "database:connect": "pnpm --filter web database:connect",
         "dev:database": "pnpm --filter web database:local",
         "dev:tv": "pnpm --filter @tenfoot-stream/ui build && pnpm --filter tv dev",
         "dev:web": "pnpm --filter @tenfoot-stream/ui build && pnpm --filter web dev",

@@ -14,6 +14,26 @@ test("after Back, the focus is on the Card that was opened", async ({ page }) =>
     await expect(card).toBeInViewport();
 });
 
+test("after Back, the focus is also right for someone who clicks as soon as the page appears", async ({ page }) => {
+    await page.addInitScript(() => {
+        if (sessionStorage.getItem("clicked")) return;
+        // Looks all the time, because a timer is too slow. React adds __reactProps to a link once it handles its clicks.
+        const { port1, port2 } = new MessageChannel();
+        port1.onmessage = () => {
+            const link = document.querySelectorAll<HTMLAnchorElement>("main a[href='/titles/last-island']")[1];
+            if (!link || !Object.keys(link).some((key) => key.startsWith("__reactProps"))) return port2.postMessage("");
+            sessionStorage.setItem("clicked", "yes");
+            link.click();
+        };
+        port2.postMessage("");
+    });
+    await page.goto("/", { waitUntil: "commit" });
+    await expect(page.getByRole("heading", { level: 1, name: "Last Island" })).toBeVisible();
+
+    await page.goBack();
+    await expect(page.locator("main").getByRole("link", { name: "Last Island" }).nth(1)).toBeFocused();
+});
+
 test("a show can be added to My list, and the list can be cleared", async ({ page }) => {
     await page.goto("/titles/snow-line");
     await page.getByRole("button", { name: "Add to My list" }).click();

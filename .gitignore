@@ -8,3 +8,5 @@ apps/tv/packages/
 apps/web/database/.local/
 test-results/
 playwright-report/
+# passwords
+.env*
