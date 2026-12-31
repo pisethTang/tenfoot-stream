@@ -2,7 +2,7 @@
 
 The first minute of [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It was shortened and saved in three smaller qualities.
 
-`tears-of-steel/master.m3u8` lists the qualities. Each folder holds one quality, cut into 15 pieces of 4 seconds. The player picks the quality that fits the connection. `en.vtt` has the captions.
+`tears-of-steel/master.m3u8` lists the qualities. Each folder holds one quality, cut into 15 pieces of 4 seconds. The player picks the quality that fits the connection. `en.vtt` has the captions. `descriptions.en.vtt` says what the picture shows, for the audio description. Its texts were written for this project, and only have times at which nobody speaks.
 
 The [Storybook workflow](../../../.github/workflows/storybook.yml) puts this folder online with every merge into `main`: https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/master.m3u8
 

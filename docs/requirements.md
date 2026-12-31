@@ -1,6 +1,6 @@
 **Functional (what it does)**
 - **FR1:** Browse a home screen of rows (editorial, "Because you watched", Continue watching, Live now).
-- **FR2:** Open a title page and play on-demand video with captions.
+- **FR2:** Open a title page and play on-demand video with captions and an audio description.
 - **FR3:** Watch a live channel, with From Start and Back to Live.
 - **FR4:** Search titles.
 - **FR5:** Resume where you left off, across web and TV.

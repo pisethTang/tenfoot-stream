@@ -46,7 +46,7 @@ The rows of the home screen, in the same file.
 | `title` | text | What people see, such as "Because you watched The Long Reef" |
 | `items` | list | The shows in the row. Each has a `show`, and can have a `detail`: a line under the title, such as "24 min left" |
 
-The same file has `sampleVideo`: the address of the video, the address of its captions, and the names of its makers. Every show plays this video.
+The same file has `sampleVideo`: the addresses of the video, its captions and its audio description, and the names of its makers. Every show plays this video.
 
 ## Data events
 

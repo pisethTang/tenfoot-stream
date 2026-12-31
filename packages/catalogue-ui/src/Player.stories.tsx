@@ -3,6 +3,7 @@ import { expect, userEvent, waitFor } from "storybook/test";
 import { Player } from "./Player";
 import captions from "./test-video/clip.vtt?url";
 import video from "./test-video/clip.webm";
+import descriptions from "./test-video/descriptions.vtt?url";
 
 const meta: Meta<typeof Player> = {
     title: "Video/Player (film, captions)",
@@ -14,12 +15,16 @@ const meta: Meta<typeof Player> = {
         // A player is as tall as its window. On the docs page, each one gets a small window of its own.
         docs: { story: { inline: false, height: "480px" } },
     },
-    args: { title: "The Long Reef", detail: "Episode 1", src: video, captions, onBack: () => {} },
+    args: { title: "The Long Reef", detail: "Episode 1", src: video, captions, descriptions, onBack: () => {} },
 };
 export default meta;
 type Story = StoryObj<typeof Player>;
 
-/** Press the arrow keys on the bar to jump 10 seconds. The buttons hide after 4 seconds without a touch. */
+/**
+ * Press the arrow keys on the bar to jump 10 seconds. The buttons hide after 4 seconds without a touch.
+ *
+ * With "Audio description: on", the browser's own voice says at 0:10 what the picture shows. A browser without an English voice has no such button.
+ */
 export const Playing: Story = {
     args: { fullScreen: true },
     play: async ({ canvas, canvasElement }) => {

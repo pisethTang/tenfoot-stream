@@ -73,10 +73,11 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [x] Run axe with every A and AA rule on 16 pages and states: 47 different rules pass, and none fails.
   - [x] Use every page with only the keyboard: everything can be reached, always shows a ring, and nothing holds on to the focus.
-  - [x] Check zoom up to 400%, wider text spacing, and the size of everything that can be pressed.
+  - [x] Check zoom up to 400%, wider text spacing, and the size of everything that can be pressed. At 400%, the player's title and buttons lay over each other. Now the page scrolls instead ([#61](https://github.com/pisethTang/tenfoot-stream/pull/61)).
   - [x] Measure the contrast of all text. In the player, "Loading…" and the times were hard to read on a bright picture, and now they aren't ([#59](https://github.com/pisethTang/tenfoot-stream/pull/59)).
-  - [ ] Add an audio description to the video: a voice that says what the picture shows. A blind person now misses the rocket launch and the text "40 years later". Rules 1.2.3 and 1.2.5 ask for it.
-  - [ ] Listen to every page with a real screen reader: NVDA on Windows, and VoiceOver on an iPhone.
+  - [x] Add an audio description to the video: a voice that says what the picture shows. A blind person missed the rocket launch and the text "40 years later". Rules 1.2.3 and 1.2.5 ask for it (also #61).
+  - [ ] Listen to the audio description on a Samsung TV and an LG TV. It needs a voice in the TV's browser, and LG may not have one.
+  - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
 
 ## Done
 

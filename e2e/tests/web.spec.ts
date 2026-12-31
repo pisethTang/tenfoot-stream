@@ -1,4 +1,4 @@
-import { expect, expectNoAxeViolations, test, videoTime } from "./test";
+import { expect, expectNoAxeViolations, setVoices, test, videoTime } from "./test";
 
 test("after Back, the focus is on the Card that was opened", async ({ page }) => {
     await page.goto("/");
@@ -55,6 +55,57 @@ test("a video plays with captions", async ({ page }) => {
     await expect(caption).toBeVisible();
     await page.getByRole("button", { name: "Captions: on" }).click();
     await expect(caption).toBeHidden();
+});
+
+test("the audio description says what the picture shows, and never over the actors", async ({ page }) => {
+    await setVoices(page, ["en-AU"]);
+    await page.goto("/titles/red-desert");
+    await page.getByRole("link", { name: "Watch" }).click();
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.5);
+
+    const video = page.locator("video");
+    const goTo = (time: number) => video.evaluate((element: HTMLVideoElement, time) => (element.currentTime = time), time);
+    const volume = () => video.evaluate((element: HTMLVideoElement) => element.volume);
+    const said = () => page.evaluate(() => window.voice.said);
+    const engines = "Huge rocket engines glow red, then blast out white flames.";
+
+    // Off at first.
+    await goTo(9);
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(9.3);
+    expect(await said()).toEqual([]);
+
+    // The video gets quieter while the voice speaks.
+    await page.getByRole("button", { name: "Audio description: off" }).click();
+    await expect(page.getByRole("button", { name: "Audio description: on" })).toBeFocused();
+    await expect.poll(said).toEqual([engines]);
+    expect(await volume()).toBe(0.25);
+
+    // A pause also stops the voice. After that, it starts its text again, because it didn't get to the end.
+    await page.getByRole("button", { name: "Pause" }).click();
+    await expect.poll(() => page.evaluate(() => window.voice.queue.length)).toBe(0);
+    expect(await volume()).toBe(1);
+    await page.getByRole("button", { name: "Play" }).click();
+    await expect.poll(said).toEqual([engines, engines]);
+    await page.evaluate(() => window.voice.finish());
+    expect(await volume()).toBe(1);
+
+    // Nothing while the actors speak.
+    await goTo(30);
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(30.5);
+    expect(await said()).toHaveLength(2);
+
+    await goTo(45.2);
+    await expect.poll(said).toHaveLength(3);
+    await page.getByRole("button", { name: "Audio description: on" }).click();
+    await expect.poll(() => page.evaluate(() => window.voice.queue.length)).toBe(0);
+    expect(await volume()).toBe(1);
+});
+
+test("a browser without an English voice has no button for the audio description", async ({ page }) => {
+    await setVoices(page, ["nl-NL"]);
+    await page.goto("/watch/red-desert");
+    await expect(page.getByRole("button", { name: "Captions: on" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Audio description/ })).toBeHidden();
 });
 
 test("Back in the player returns to the show", async ({ page, videoSite, browserName }) => {
@@ -140,6 +191,18 @@ test("the browser tab has an icon", async ({ page, request }) => {
         expect(answer.headers()["content-type"]).toContain("image/");
         expect(answer.headers()["cache-control"]).toBe("public, max-age=86400");
     }
+});
+
+test("nothing in the player lies over a button at 400% zoom", async ({ page }) => {
+    await setVoices(page, ["en-AU"]);
+    // What is left of a window of 1280 x 1024 at 400%.
+    await page.setViewportSize({ width: 320, height: 256 });
+    await page.goto("/watch/red-desert");
+    await expect(page.getByRole("button", { name: "Audio description: off" })).toBeAttached();
+
+    // "trial" does everything for a click except the click: it scrolls there, and checks that nothing is in the way.
+    for (const button of await page.getByRole("button").all()) await button.click({ trial: true, timeout: 5000 });
+    await page.getByRole("slider", { name: "Position" }).click({ trial: true, timeout: 5000 });
 });
 
 test("nothing is wider than a phone", async ({ page }) => {
