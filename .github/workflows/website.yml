@@ -38,14 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Without --provenance=false, Docker adds an extra list to the image, and Lambda refuses it.
-      - name: Build the image
-        run: docker build --provenance=false --platform linux/amd64 -f apps/web/Dockerfile -t tenfoot-web .
-
-      - name: Test the image
-        run: bash apps/web/test-image.sh tenfoot-web
-
-      # After the build, so that nothing in the build can use the login.
+      # Docker doesn't pass this login on to the build.
       - name: Log in to AWS
         id: aws
         uses: aws-actions/configure-aws-credentials@v6
@@ -53,6 +46,18 @@ jobs:
           role-to-assume: ${{ secrets.AWS_RELEASE_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
           mask-aws-account-id: true # anyone can read the logs of this repo
+
+      # The build downloads its base images there. Without a login, the store limits downloads per internet address, and
+      # GitHub's computers share theirs with many others. us-east-1 is the only region with this login.
+      - name: Log in to AWS's public image store
+        run: aws ecr-public get-login-password --region us-east-1 | docker login --username AWS --password-stdin public.ecr.aws
+
+      # Without --provenance=false, Docker adds an extra list to the image, and Lambda refuses it.
+      - name: Build the image
+        run: docker build --provenance=false --platform linux/amd64 -f apps/web/Dockerfile -t tenfoot-web .
+
+      - name: Test the image
+        run: bash apps/web/test-image.sh tenfoot-web
 
       # The storage never replaces an image, so every try gets a name of its own.
       - name: Push the image

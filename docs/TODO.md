@@ -70,6 +70,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Read Terraform's list of what it would create, then create it with the steps in [infra/README.md](../infra/README.md#create-it) (31 Dec: 25 things, also #53).
   - [x] Upload the code and pictures of the first version by hand, and run the browser tests on the live site (31 Dec: 28 files, 15 of 15 tests pass).
   - [x] Release it from GitHub with every merge that changes it, without a saved AWS key: push the image, upload the code and pictures, check the website, and clear CloudFront's copies of the pages. When the check fails, the previous version comes back ([#55](https://github.com/pisethTang/tenfoot-stream/pull/55)).
+  - [x] Log in to AWS's public image store before each release. The build downloads two images there, and without a login it was refused twice on 31 December, because GitHub's computers share the download limit with others ([#56](https://github.com/pisethTang/tenfoot-stream/pull/56)).
   - [ ] Measure how long the first request takes after a quiet period.
   - [x] Link it at the top of the README (also #55).
   - [ ] Run Lighthouse on it, and update the scores.

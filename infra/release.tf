@@ -42,6 +42,20 @@ resource "aws_iam_role_policy" "release" {
         Resource = "*"
       },
       {
+        # Log in to AWS's public image store, which the build downloads from. Without a login, it limits downloads per
+        # internet address, and GitHub's computers share theirs. This only allows downloading what is public anyway.
+        Effect   = "Allow"
+        Action   = "ecr-public:GetAuthorizationToken"
+        Resource = "*"
+      },
+      {
+        # The other half of that login, and only for that store.
+        Effect    = "Allow"
+        Action    = "sts:GetServiceBearerToken"
+        Resource  = "*"
+        Condition = { StringEquals = { "sts:AWSServiceName" = "ecr-public.amazonaws.com" } }
+      },
+      {
         # Push an image.
         Effect = "Allow"
         Action = [
