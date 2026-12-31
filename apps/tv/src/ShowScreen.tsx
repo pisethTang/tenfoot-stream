@@ -13,9 +13,10 @@ export function ShowScreen({ show }: { show: Show }) {
         <article ref={screen} className="show-screen">
             <div className="show-text">
                 <h1>{show.title}</h1>
-                <p>{show.description}</p>
+                <p id="description">{show.description}</p>
                 <div className="show-actions">
-                    <ButtonLink href={watchPageOf(show)}>Watch</ButtonLink>
+                    {/* A remote only stops at links and buttons, so a screen reader says the description here too. */}
+                    <ButtonLink href={watchPageOf(show)} aria-describedby="description">Watch</ButtonLink>
                     <Button className="quiet-button" onClick={() => history.back()}>Back</Button>
                 </div>
             </div>

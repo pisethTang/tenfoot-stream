@@ -280,6 +280,13 @@ for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/tv",
     });
 }
 
+test("a screen reader says what a show is about when Tab reaches its button", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "See details The Long Reef" })).toHaveAccessibleDescription(/^Ten years under the water/);
+    await page.goto("/titles/tall-forest");
+    await expect(page.getByRole("link", { name: "Watch" })).toHaveAccessibleDescription("A year in the life of one tree, and of everything that lives on it.");
+});
+
 test("a screen reader can say how many shows are like this one", async ({ page }) => {
     await page.goto("/titles/red-desert");
     await expect(page.getByRole("tabpanel", { name: "More like this" }).getByRole("list").getByRole("listitem")).toHaveCount(5);

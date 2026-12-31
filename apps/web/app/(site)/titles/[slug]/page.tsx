@@ -24,9 +24,10 @@ export default async function TitlePage({ params }: ShowPageProps) {
                 <img alt="" src={show.image} className="title-picture" />
                 <div className="title-text">
                     <h1>{show.title}</h1>
-                    <p>{show.description}</p>
+                    <p id="description">{show.description}</p>
                     <div className="title-actions">
-                        <ButtonLink href={watchPageOf(show)} linkAs={Link}>Watch</ButtonLink>
+                        {/* Tab only stops at links and buttons, so a screen reader says the description here too. */}
+                        <ButtonLink href={watchPageOf(show)} linkAs={Link} aria-describedby="description">Watch</ButtonLink>
                         <MyListButton slug={show.slug} />
                     </div>
                 </div>
