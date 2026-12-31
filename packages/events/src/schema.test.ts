@@ -20,6 +20,7 @@ test.each<[string, unknown]>([
     ["a time that isn't one", { ...play, ts: "yesterday" }],
     ["a click without its row", { type: "click", titleId: "red-desert", position: 2, ts }],
     ["a position that counts from 0", { ...click, position: 0 }],
+    ["a position that no row has", { ...click, position: 5_000_000_000 }],
     ["a position as text", { ...click, position: "2" }],
     ["a field with a wrong name", { ...play, titleID: "red-desert" }],
     ["a play with a row", { ...play, rowId: "new-this-week" }],

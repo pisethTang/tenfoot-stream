@@ -4,7 +4,7 @@
 
 ```
 visitor ──► CloudFront ──┬──► S3        code and pictures
-            keeps copies └──► Lambda    pages and the API
+            keeps copies └──► Lambda    pages and the API ──► Postgres at Neon
                                 ▲
                                 └── image from ECR
 ```
@@ -14,6 +14,7 @@ visitor ──► CloudFront ──┬──► S3        code and pictures
 | [lambda.tf](lambda.tf) | The storage for images (ECR), and the Lambda that runs them |
 | [files.tf](files.tf) | The bucket (S3) with the code and pictures |
 | [cloudfront.tf](cloudfront.tf) | CloudFront, and the address `tenfoot.seth-tang.me` |
+| [database.tf](database.tf) | A locked place for the address of the database |
 | [limit.tf](limit.tf) | An alarm that stops the website when it is called far too often |
 | [release.tf](release.tf) | What GitHub may do to release a new version |
 | [terraform.tf](terraform.tf), [outputs.tf](outputs.tf) | Settings, and the names it prints at the end |
@@ -68,6 +69,27 @@ gh workflow run website.yml
 
 - The role is a secret only because its name contains the account number, and anyone can read the logs of this repo. Nobody can use it with the name alone.
 - `gh workflow run` starts the first release. After that, merges do.
+
+## Connect the database
+
+Without a database, the website works, but it only prints the data events in its log. The database is at [Neon](https://neon.com), outside AWS, so Terraform doesn't create it.
+
+**1. Make a project** at Neon, in the region AWS Asia Pacific 2 (Sydney), which is where the Lambda runs. Under "Connect", copy the connection string with "Connection pooling" on. It starts with `postgresql://`, and has the password in it.
+
+**2. Create the tables, and save the address.** Run this at the top of the repo:
+
+```sh
+read -rs DATABASE_URL && export DATABASE_URL
+pnpm --filter web database:tables
+aws ssm put-parameter --name /tenfoot-web/database-url --type SecureString --overwrite --value "$DATABASE_URL"
+unset DATABASE_URL
+```
+
+- `read -rs` waits for you to paste the address and press Enter. It shows nothing, and the password doesn't end up in the list of old commands.
+- `database:tables` runs the files in [apps/web/database/tables](../apps/web/database/tables) that this database hasn't run yet. **Do it again before you merge a change that adds a file there.** To get the address back: `aws ssm get-parameter --name /tenfoot-web/database-url --with-decryption --query Parameter.Value --output text`
+- `put-parameter` writes the address into the locked place that [database.tf](database.tf) made. Only the Lambda and the owner can read it.
+
+**3. Restart the website,** because it only looks for the address when it starts: `gh workflow run website.yml`.
 
 ## Release a new version
 

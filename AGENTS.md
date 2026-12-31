@@ -6,7 +6,7 @@ A streaming catalogue as a website and a TV app, both built from one component l
 
 | Path | What it is |
 |---|---|
-| `apps/web/` | The website (Next.js), and the API in `app/api/` |
+| `apps/web/` | The website (Next.js), the API in `app/api/`, and the tables of its database in `database/` |
 | `apps/tv/` | The app for Samsung and LG TVs (Vite) |
 | `packages/ui/` | The component library, published as `@tenfoot-stream/ui` |
 | `packages/catalogue-ui/` | Components that only the two apps use: the banner and the video player |
@@ -25,6 +25,7 @@ At the top of the repo, with Node 22 and pnpm 10:
 pnpm install
 pnpm dev:web                                 # http://localhost:3000
 pnpm dev:tv                                  # http://localhost:5173
+pnpm dev:database                            # Postgres on this computer. It prints how to start the website with it
 pnpm --filter @tenfoot-stream/ui storybook   # http://localhost:6006
 
 pnpm --filter @tenfoot-stream/ui build       # needed before the next two: the apps use the built library
@@ -54,6 +55,7 @@ bash apps/web/test-live.sh https://tenfoot.seth-tang.me   # checks the website t
 - **Change a data event in `packages/events/src/schema.ts` only,** and update `docs/data-model.md`. The type and the check in the API are made from it.
 - **Only use pictures and video that are free to use,** and name their makers.
 - **Write short, plain comments** that give a reason the code can't show.
+- **The website has to work without its database.** A change to a table is a new file in `apps/web/database/tables/`.
 - **Keep secrets and the AWS account number out of the repo.**
 - **Never run `terraform apply` without asking the owner.** It changes a real AWS account, and can cost money.
 
