@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "database:local": "node database/local.mjs",
-    "database:tables": "node database/create-tables.mjs",
+    "database:connect": "node database/connect.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
