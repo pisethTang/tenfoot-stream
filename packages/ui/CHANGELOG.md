@@ -1,5 +1,11 @@
 # @tenfoot-stream/ui
 
+## 0.4.1
+
+### Patch Changes
+
+- fc50c82: Button and ButtonLink work better on a touch screen. Holding one no longer selects its text, and pressing it quickly twice no longer zooms in.
+
 ## 0.4.0
 
 ### Minor Changes
