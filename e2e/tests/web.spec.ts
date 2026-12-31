@@ -127,6 +127,21 @@ for (const path of ["/", "/titles/the-long-reef", "/watch/the-long-reef", "/not-
     });
 }
 
+test("the browser tab has an icon", async ({ page, request }) => {
+    await page.goto("/");
+    const icons = await page
+        .locator('link[rel="icon"]')
+        .evaluateAll((links: HTMLLinkElement[]) => links.map((link) => link.href));
+    // An SVG, and a favicon.ico for browsers that can't read one.
+    expect(icons).toHaveLength(2);
+    for (const icon of icons) {
+        const answer = await request.get(icon);
+        expect(answer.status()).toBe(200);
+        expect(answer.headers()["content-type"]).toContain("image/");
+        expect(answer.headers()["cache-control"]).toBe("public, max-age=86400");
+    }
+});
+
 test("nothing is wider than a phone", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
 
