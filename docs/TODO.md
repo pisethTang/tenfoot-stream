@@ -51,10 +51,12 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
 
   - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
-  - [ ] Make a Neon account, with a project in Sydney.
+  - [x] Make a Neon account, with a project in Sydney.
   - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
   - [x] Store the data events. `/api/events` only printed them (also #63).
-  - [ ] Run `terraform apply` for the locked place that keeps the address of the database, then follow [the steps](../infra/README.md#connect-the-database).
+  - [x] Run `terraform apply` for the locked place that keeps the address of the database.
+  - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
+  - [ ] Run that command, restart the website, and check on the live website that it saves ([the steps](../infra/README.md#connect-the-database)).
   - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
   - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
   - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.

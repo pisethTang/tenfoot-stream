@@ -27,6 +27,7 @@ pnpm install
 pnpm dev:web                                 # http://localhost:3000
 pnpm dev:tv                                  # http://localhost:5173
 pnpm dev:database                            # Postgres on this computer. It prints how to start the website with it
+pnpm database:connect --profile <name>       # only the owner: updates the tables of the live website (infra/README.md)
 pnpm --filter @tenfoot-stream/ui storybook   # http://localhost:6006
 
 pnpm --filter @tenfoot-stream/ui build       # needed before the next two: the apps use the built library
