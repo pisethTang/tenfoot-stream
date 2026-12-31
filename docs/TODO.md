@@ -73,6 +73,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Check zoom up to 400%, wider text spacing, and the size of everything that can be pressed. At 400%, the player's title and buttons lay over each other. Now the page scrolls instead ([#61](https://github.com/pisethTang/tenfoot-stream/pull/61)).
   - [x] Measure the contrast of all text. In the player, "Loading…" and the times were hard to read on a bright picture, and now they aren't ([#59](https://github.com/pisethTang/tenfoot-stream/pull/59)).
   - [x] Add an audio description to the video: a voice that says what the picture shows. A blind person missed the rocket launch and the text "40 years later". Rules 1.2.3 and 1.2.5 ask for it (also #61).
+  - [x] Read what the browser gives a screen reader on every page. All of it makes sense, except that "More like this" wasn't a list, so nobody heard how many shows there are ([#75](https://github.com/pisethTang/tenfoot-stream/pull/75)).
   - [ ] Listen to the audio description on a Samsung TV and an LG TV. It needs a voice in the TV's browser, and LG may not have one.
   - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
 
