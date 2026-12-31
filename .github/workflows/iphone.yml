@@ -1,0 +1,52 @@
+# Plays a video in Safari on a simulated iPhone. Start it by hand on GitHub, under Actions, or with: gh workflow run iphone.yml
+# It isn't part of the checks, because the simulator often takes too long to start on GitHub's computers.
+name: iPhone
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        try: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tenfoot-stream/ui build
+      - run: pnpm --filter web build
+      - run: |
+          pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
+          curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
+      - name: Start an iPhone
+        run: |
+          iphone=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$iphone" -b
+          # The first start of Safari takes long, so this one is only to get it over with.
+          for try in 1 2 3; do
+            xcrun simctl openurl "$iphone" http://127.0.0.1:4310/titles/red-desert && break
+          done
+          sleep 20
+      - run: sudo safaridriver --enable
+      - run: |
+          safaridriver -p 4444 &
+          pnpm --filter e2e test:safari iphone
+      # What was on its screen.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-${{ matrix.try }}
+          path: e2e/test-results
+          if-no-files-found: ignore

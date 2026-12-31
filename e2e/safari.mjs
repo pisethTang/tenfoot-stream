@@ -35,11 +35,10 @@ const video = () =>
     `);
 const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 20_000);
 
-/** What is on the screen. On GitHub's Mac, Safari doesn't draw text or pictures on any website, only the video. */
+/** Only on the iPhone. On GitHub's Mac, Safari draws no text or pictures on any website, only videos. */
 function picture(name) {
-    const file = `test-results/safari-${device}-${name}.png`;
-    if (device === "iphone") execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", file]);
-    else execFileSync("screencapture", ["-x", file]);
+    if (device !== "iphone") return;
+    execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", `test-results/iphone-${name}.png`]);
 }
 
 /** Waits until the video says what it should, and shows what it said if it never does. */
