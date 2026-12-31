@@ -70,17 +70,23 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @tenfoot-stream/ui build
       - run: pnpm --filter web build
+      - run: |
+          pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
+          curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
       - name: Start an iPhone
         if: matrix.device == 'iphone'
         run: |
           iphone=$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl bootstatus "$iphone" -b
+          # The first start of Safari takes long.
+          xcrun simctl openurl "$iphone" http://127.0.0.1:4310/titles/red-desert
+          sleep 20
+          mkdir -p e2e/test-results
+          xcrun simctl io "$iphone" screenshot e2e/test-results/safari-iphone-start.png
         timeout-minutes: 8
       - run: sudo safaridriver --enable
       - run: |
           safaridriver -p 4444 &
-          pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
-          curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
           pnpm --filter e2e test:safari ${{ matrix.device }}
         timeout-minutes: 10
       - uses: actions/upload-artifact@v7

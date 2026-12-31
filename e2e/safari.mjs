@@ -6,16 +6,27 @@
 //   node safari.mjs mac             or iphone, with a simulator open. Needs the website on http://127.0.0.1:4310
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { Builder, By, until } from "selenium-webdriver";
 
 const [device = "mac", site = "http://127.0.0.1:4310"] = process.argv.slice(2);
 const iPhone = { browserName: "Safari", platformName: "iOS", "safari:useSimulator": true };
 
-const driver = await new Builder()
-    .usingServer("http://127.0.0.1:4444")
-    .withCapabilities(device === "iphone" ? iPhone : { browserName: "Safari" })
-    .build();
+const driver = await connect();
+
+/** Tries a few times, because Safari on a new simulator can need longer than Apple's driver waits. */
+async function connect(attempt = 1) {
+    try {
+        return await new Builder()
+            .usingServer("http://127.0.0.1:4444")
+            .withCapabilities(device === "iphone" ? iPhone : { browserName: "Safari" })
+            .build();
+    } catch (error) {
+        if (attempt === 4) throw error;
+        console.log(`Safari didn't answer (${attempt}): ${error.message.slice(0, 200)}`);
+        return connect(attempt + 1);
+    }
+}
 
 const video = () =>
     driver.executeScript(`
@@ -24,7 +35,7 @@ const video = () =>
     `);
 const button = (name) => driver.wait(until.elementLocated(By.xpath(`//button[normalize-space()="${name}"]`)), 10_000);
 
-/** What is really on the screen. The driver's own picture leaves out everything that lies over a video. */
+/** What is on the screen. On GitHub's Mac, Safari doesn't draw text or pictures on any website, only the video. */
 function picture(name) {
     const file = `test-results/safari-${device}-${name}.png`;
     if (device === "iphone") execFileSync("xcrun", ["simctl", "io", "booted", "screenshot", file]);
@@ -66,7 +77,6 @@ try {
     const caption = await driver.wait(until.elementLocated(By.css(".tenfoot-player-caption")), 20_000);
     console.log("ok: a caption:", await caption.getText());
     picture("playing");
-    await writeFile(`test-results/safari-${device}-driver.png`, await driver.takeScreenshot(), "base64");
 
     const names = await Promise.all((await driver.findElements(By.css("button"))).map((element) => element.getText()));
     console.log("buttons:", names.join(" | "));
