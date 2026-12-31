@@ -7,6 +7,10 @@
     border: none;
     font-size: var(--button-text-size);
     cursor: pointer;
+    /* On a touch screen: holding a button doesn't select its text, and pressing it quickly twice doesn't zoom in. */
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
 }
 
 .tenfoot-button-large {
