@@ -41,6 +41,14 @@ test("the focused item is never in the outer 5% of the screen, which some TVs cu
     }
 });
 
+test("a screen reader says what a show is about, because a remote can't stop at plain text", async ({ page }) => {
+    await page.goto(APP);
+    await expect(page.locator(":focus")).toHaveAccessibleDescription(/^Ten years under the water/);
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
+    await expect(page.locator(":focus")).toHaveAccessibleDescription(/^Ten years under the water/);
+});
+
 test("the top of the screen never cuts through the title of a row", async ({ page, request }) => {
     await linkWithTwoShows(page, request); // for a third row
     await page.goto(APP);

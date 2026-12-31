@@ -49,7 +49,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Add an audio description to the video: a voice that says what the picture shows. A blind person missed the rocket launch and the text "40 years later". Rules 1.2.3 and 1.2.5 ask for it (also #61).
   - [x] Read what the browser gives a screen reader on every page. All of it makes sense, except that "More like this" wasn't a list, so nobody heard how many shows there are ([#75](https://github.com/pisethTang/tenfoot-stream/pull/75)).
   - [ ] Listen to the audio description on a Samsung TV and an LG TV. It needs a voice in the TV's browser, and LG may not have one.
-  - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
+  - [x] Listen to the pages with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter). Everything was clear, except that Tab went from the title of a show straight to "Watch". Tab only stops at links and buttons, so the description now belongs to that button and is read out with it ([#NN](https://github.com/pisethTang/tenfoot-stream/pull/NN)). The TV app does the same, because a remote can't stop at plain text either.
 
 ## Done
 

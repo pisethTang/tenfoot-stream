@@ -45,13 +45,15 @@ export function Hero({
             </div>
             <div className="tenfoot-hero-text">
                 <h2 id={`${id}-title`} className="tenfoot-hero-title">{title}</h2>
-                <p className="tenfoot-hero-description">{description}</p>
-                {/* A screen reader says "See details The Long Reef", since the page has other links like it. */}
+                <p id={`${id}-description`} className="tenfoot-hero-description">{description}</p>
+                {/* A screen reader says "See details The Long Reef", since the page has other links like it. The
+                    description follows, because Tab and a remote only stop at links and buttons. */}
                 <ButtonLink
                     id={`${id}-link`}
                     href={href}
                     linkAs={linkAs}
                     aria-labelledby={`${id}-link ${id}-title`}
+                    aria-describedby={`${id}-description`}
                     className="tenfoot-hero-link"
                 >
                     {linkText}
