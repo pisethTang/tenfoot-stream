@@ -62,6 +62,46 @@ test("/api/progress gives each browser its own place", async ({ request, playwri
     expect(await place()).toEqual({ positionSec: 30 });
 });
 
+test("/api/tv links a TV with a code that works once", async ({ request, playwright, baseURL }) => {
+    const tv = await playwright.request.newContext({ baseURL, extraHTTPHeaders: { origin: "null" } });
+    const place = (token: string) => tv.get("/api/progress/red-desert", { headers: { authorization: `Bearer ${token}` } });
+    const link = (code: string) => request.post("/api/tv/link", { data: { code } });
+    await request.put("/api/progress/red-desert", { data: { positionSec: 24 } });
+
+    const { code, secret, expiresInSec } = await (await tv.post("/api/tv/code")).json();
+    expect(code).toMatch(/^[BCDFGHJKLMNPQRSTVWXZ]{6}$/);
+    expect(expiresInSec).toBe(600);
+    const ask = () => tv.post("/api/tv/token", { data: { secret } });
+    expect((await ask()).status()).toBe(202);
+
+    expect((await link("AAAAAA")).status()).toBe(404);
+    // A form on another site can send text, and then the browser wouldn't ask us first.
+    const form = await request.post("/api/tv/link", { data: JSON.stringify({ code }), headers: { "content-type": "text/plain" } });
+    expect(form.status()).toBe(415);
+    expect((await ask()).status()).toBe(202);
+
+    expect((await link(` ${code.slice(0, 3).toLowerCase()}-${code.slice(3)}`)).status()).toBe(204);
+    expect((await link(code)).status()).toBe(404);
+    const { token } = await (await ask()).json();
+    expect((await ask()).status()).toBe(410);
+
+    expect(await (await place(token)).json()).toEqual({ positionSec: 24 });
+    expect((await tv.delete("/api/tv/token", { headers: { authorization: `Bearer ${token}` } })).status()).toBe(204);
+    expect((await place(token)).status()).toBe(401);
+    // The browser on the website is still the same person.
+    expect(await (await request.get("/api/progress/red-desert")).json()).toEqual({ positionSec: 24 });
+});
+
+test("/api/progress lets the TV app send its token from another site", async ({ request }) => {
+    const answer = await request.fetch("/api/progress/red-desert", { method: "OPTIONS", headers: { origin: "null" } });
+    expect(answer.status()).toBe(204);
+    expect(answer.headers()).toMatchObject({
+        "access-control-allow-origin": "*",
+        "access-control-allow-headers": "authorization",
+        "access-control-allow-methods": expect.stringContaining("PUT"),
+    });
+});
+
 test("/api/events refuses text that isn't JSON, and text that is far too long", async ({ request }) => {
     expect((await request.post("/api/events", { data: Buffer.from("[{") })).status()).toBe(400);
     expect((await request.post("/api/events", { data: Buffer.alloc(60_000, "a") })).status()).toBe(413);

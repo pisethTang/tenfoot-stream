@@ -11,8 +11,11 @@ const A_YEAR = 365 * 24 * 60 * 60;
 export const makeToken = () => randomBytes(32).toString("base64url");
 export const fingerprintOf = (token: string) => createHash("sha256").update(token).digest("hex");
 
-/** The token that came with a request. A browser on this website keeps it in a cookie. */
-export const tokenOf = (request: NextRequest) => request.cookies.get(COOKIE)?.value;
+/** The token that a TV sends along itself. */
+export const tvTokenOf = (request: NextRequest) => /^Bearer (.+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
+
+/** The token that came with a request, from a TV or from a browser on this website, which keeps it in a cookie. */
+export const tokenOf = (request: NextRequest) => tvTokenOf(request) ?? request.cookies.get(COOKIE)?.value;
 
 /** Makes a person with one device: the browser that asks. Returns its token. */
 export async function addPerson() {
@@ -23,6 +26,10 @@ export async function addPerson() {
         [fingerprintOf(token)],
     );
     return token;
+}
+
+export async function removeDevice(token: string) {
+    await query("delete from devices where token_hash = $1", [fingerprintOf(token)]);
 }
 
 /** Puts the token in a cookie that the code of a page can't read, so a mistake there can't give it away. */

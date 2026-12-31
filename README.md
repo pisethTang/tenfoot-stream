@@ -26,11 +26,12 @@ packages/ui ──► npm ──► other sites
 - **The remote** sends arrow keys. [packages/focus](packages/focus/src) finds the nearest link or button in that direction.
 - **The video** is cut into short pieces in three qualities. The player picks the one that fits the connection.
 - **People who can't see the picture** can switch on an audio description. The browser's own voice then says what happens while nobody in the film speaks.
+- **Stop on one device, go on on another.** The TV shows six letters, and typing them in on the website links the two. There are no accounts.
 - **Both apps report the same four events:** a show was seen, opened, started or finished. One description makes both the TypeScript type and the check in the API, so the two apps can't use different names.
 
 [docs/adr.md](docs/adr.md) has the reason for each choice and what it costs. [docs/data-model.md](docs/data-model.md) describes the data.
 
-**Not built yet:** live channels, search, and continuing on another device. The [to-do list](docs/TODO.md) has what comes next.
+**Not built yet:** live channels and search. The [to-do list](docs/TODO.md) has what comes next.
 
 ## Scores
 

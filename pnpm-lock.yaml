@@ -29,6 +29,9 @@ importers:
       '@tenfoot-stream/focus':
         specifier: workspace:*
         version: link:../../packages/focus
+      '@tenfoot-stream/progress':
+        specifier: workspace:*
+        version: link:../../packages/progress
       '@tenfoot-stream/sample-shows':
         specifier: workspace:*
         version: link:../../packages/sample-shows

@@ -1,17 +1,20 @@
 import type { Page } from "@playwright/test";
-import { expect, expectNoAxeViolations, test, videoTime } from "./test";
+import { answerVideos, expect, expectNoAxeViolations, test, videoTime } from "./test";
 
 // These tests only press the keys that a remote has. The OK key is Enter.
 
 /** The built app, opened from its files. A TV does the same. */
 const APP = new URL("../../apps/tv/dist/index.html", import.meta.url).href;
 
-test("every show can be reached with the arrow keys", async ({ page }) => {
+test("every link can be reached with the arrow keys", async ({ page }) => {
     await page.goto(APP);
     const links = page.getByRole("link");
     await expect(links.first()).toBeFocused();
 
     const reached = new Set([await focusedLink(page)]);
+    await page.keyboard.press("ArrowUp");
+    reached.add(await focusedLink(page));
+    await page.keyboard.press("ArrowDown");
     for (let row = 0; row < 3; row++) {
         await page.keyboard.press("ArrowDown");
         for (let press = 0; press < 10; press++) await page.keyboard.press("ArrowLeft");
@@ -91,6 +94,83 @@ test("a video can be watched with only a remote", async ({ page }) => {
     await expect(page.getByRole("link", { name: "Watch" })).toBeFocused();
 });
 
+test("a video goes on where it stopped on the other device, once the TV is linked", async ({ page: tv, browser }) => {
+    test.slow();
+    const website = await browser.newPage({ baseURL: "http://127.0.0.1:4310", viewport: { width: 1280, height: 720 } });
+    await answerVideos(website);
+    const saved = (page: Page, positionSec: number) =>
+        page.waitForResponse((response) => {
+            const request = response.request();
+            return request.method() === "PUT" && request.postDataJSON().positionSec === positionSec && response.status() === 204;
+        });
+    const goTo = (page: Page, time: number) =>
+        page.locator("video").evaluate((video: HTMLVideoElement, time) => (video.currentTime = time), time);
+
+    // Watch a bit on the website, and stop.
+    await website.goto("/titles/red-desert");
+    await website.getByRole("link", { name: "Watch" }).click();
+    await expect.poll(() => videoTime(website)).toBeGreaterThan(0.2);
+    await Promise.all([saved(website, 24), goTo(website, 24.5)]);
+    await website.goto("/");
+
+    // Link the TV, with only a remote.
+    await tv.goto(APP);
+    await expect(tv.getByRole("link").first()).toBeFocused();
+    await tv.keyboard.press("ArrowUp");
+    await expect(tv.getByRole("link", { name: "Link this TV" })).toBeFocused();
+    await tv.keyboard.press("Enter");
+    const code = tv.getByText(/^[A-Z]{3} [A-Z]{3}$/);
+    await expect(code).toBeVisible();
+    await expect(tv.getByText("127.0.0.1:4310/tv")).toBeVisible();
+    await expect(tv.getByRole("button", { name: "Back" })).toBeFocused();
+
+    await website.getByRole("link", { name: "Link your TV" }).click();
+    await website.getByLabel("Code").fill((await code.innerText()).toLowerCase());
+    await website.keyboard.press("Enter");
+    await expect(website.getByText("Your TV is linked")).toBeFocused();
+    await expect(tv.getByRole("heading", { name: "This TV is linked" })).toBeVisible();
+    await expect(tv.getByRole("button", { name: "Back" })).toBeFocused();
+    await tv.keyboard.press("Enter");
+    await expect(tv.getByRole("link", { name: "Linked TV" })).toBeFocused();
+
+    // The TV goes on where the website stopped.
+    await tv.goto(`${APP}#/titles/red-desert`);
+    await tv.keyboard.press("Enter");
+    await expect.poll(() => videoTime(tv)).toBeGreaterThan(24.2);
+    expect(await videoTime(tv)).toBeLessThan(35);
+    await Promise.all([saved(tv, 40), goTo(tv, 40.5)]);
+
+    // And the website goes on where the TV stopped.
+    await website.goto("/titles/red-desert");
+    await website.getByRole("link", { name: "Watch" }).click();
+    await expect.poll(() => videoTime(website)).toBeGreaterThan(40.2);
+    await website.close();
+
+    // Unlinking asks for a new code right away.
+    await tv.goto(`${APP}#/link`);
+    await tv.keyboard.press("ArrowRight");
+    await expect(tv.getByRole("button", { name: "Unlink this TV" })).toBeFocused();
+    await tv.keyboard.press("Enter");
+    await expect(code).toBeVisible();
+    await expect(tv.getByRole("button", { name: "Back" })).toBeFocused();
+});
+
+test("a TV that the website doesn't know any more can be linked again", async ({ page }) => {
+    await page.goto(APP);
+    await page.evaluate(() => localStorage.setItem("token", "from-long-ago"));
+    await page.reload();
+    await expect(page.getByRole("link", { name: "Linked TV" })).toBeVisible();
+
+    await page.goto(`${APP}#/titles/red-desert`);
+    const [answer] = await Promise.all([page.waitForResponse("**/api/progress/red-desert"), page.keyboard.press("Enter")]);
+    expect(answer.status()).toBe(401);
+    // The video plays all the same.
+    await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+
+    await page.goto(APP);
+    await expect(page.getByRole("link", { name: "Link this TV" })).toBeVisible();
+});
+
 test("the play, pause, rewind and forward keys of the remote work", async ({ page }) => {
     await page.addInitScript(() => {
         // A stand-in for a Samsung TV whose remote has no forward key.
@@ -159,7 +239,7 @@ test("the API hears the same events as from the website", async ({ page, sentEve
     ]);
 });
 
-for (const screen of ["#", "#/titles/the-long-reef", "#/watch/the-long-reef"]) {
+for (const screen of ["#", "#/titles/the-long-reef", "#/watch/the-long-reef", "#/link"]) {
     test(`${screen} has no accessibility mistakes that axe can find`, async ({ page }) => {
         await page.goto(APP + screen);
         await expect(page.locator(":focus")).toBeVisible();
