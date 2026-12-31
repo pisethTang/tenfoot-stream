@@ -36,23 +36,6 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Play a video in the real Safari ([#62](https://github.com/pisethTang/tenfoot-stream/pull/62)). The other tests use WebKit for Linux, which has other video code. GitHub lends a Mac, and Safari 27 on it plays, pauses, jumps and shows the captions. It does that on every PR now. Safari 26 on a simulated iPhone does the same, but the simulator often starts too slowly there, so that one is [started by hand](../.github/workflows/iphone.yml).
   - [x] Run the typecheck, tests and build of both apps on every PR ([#40](https://github.com/pisethTang/tenfoot-stream/pull/40)). The typecheck and build ran already (#28, #35). The new tests in `e2e` use the built website and TV app in real browsers.
 
-- [ ] **14. Save progress and events in Postgres** (added 27 Dec): the website keeps how far someone is in a video, and the data events of item 12, in a Postgres database at Neon.
-
-  > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
-
-  - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
-  - [x] Make a Neon account, with a project in Sydney.
-  - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
-  - [x] Store the data events. `/api/events` only printed them (also #63).
-  - [x] Run `terraform apply` for the locked place that keeps the address of the database.
-  - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
-  - [x] Run that command, and check on the live website that it saves (31 Dec, [the steps](../infra/README.md#connect-the-database)).
-  - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
-  - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
-  - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.
-  - [x] Stop a video on one device, and check that it resumes on the other ([#65](https://github.com/pisethTang/tenfoot-stream/pull/65)). A test does it in both directions, with the built website and TV app.
-  - [x] Do the same on the live website (31 Dec): it works in both directions, with the TV app opened from its files.
-
 ### Part 4: show it to people
 
 - [ ] **21. Check the website against WCAG 2.2 AA** (added 31 Dec): WCAG is the standard list of accessibility rules, and [requirements.md](requirements.md) promises level AA.
@@ -68,6 +51,23 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [ ] Listen to every page with a real screen reader: Narrator, which is part of Windows (Ctrl + Windows + Enter).
 
 ## Done
+
+- [x] **14. Save progress and events in Postgres** (added 27 Dec): the website keeps how far someone is in a video, and the data events of item 12, in a Postgres database at Neon.
+
+  > **Why:** the first plan was SQLite, which keeps its data in a file. Lambda throws its files away when it's idle, so everyone's progress would disappear.
+
+  - [x] Compare the choices on price, setup and limits, and write the result in [adr.md](adr.md).
+  - [x] Make a Neon account, with a project in Sydney.
+  - [x] Create the tables from files in this repo, in [apps/web/database](../apps/web/database/tables) ([#63](https://github.com/pisethTang/tenfoot-stream/pull/63)). `pnpm dev:database` starts a database on this computer, with nothing to install.
+  - [x] Store the data events. `/api/events` only printed them (also #63).
+  - [x] Run `terraform apply` for the locked place that keeps the address of the database.
+  - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
+  - [x] Run that command, and check on the live website that it saves (31 Dec, [the steps](../infra/README.md#connect-the-database)).
+  - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
+  - [x] Show the saved shows in the row "Continue watching", on the website and on a linked TV ([#74](https://github.com/pisethTang/tenfoot-stream/pull/74)). It showed made-up ones before.
+  - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.
+  - [x] Stop a video on one device, and check that it resumes on the other ([#65](https://github.com/pisethTang/tenfoot-stream/pull/65)). A test does it in both directions, with the built website and TV app.
+  - [x] Do the same on the live website (31 Dec): it works in both directions, with the TV app opened from its files.
 
 - [x] **19. Small looks fixes** (added 30 Dec): found while comparing screenshots of both apps.
 
