@@ -53,6 +53,27 @@ jobs:
           path: e2e/test-results
           if-no-files-found: ignore
 
+  # The real Safari only runs on Apple's computers, and GitHub lends one. iphone.yml does the same on an iPhone.
+  safari:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tenfoot-stream/ui build
+      - run: pnpm --filter web build
+      - run: sudo safaridriver --enable
+      - run: |
+          safaridriver -p 4444 &
+          pnpm --filter web exec next start -H 127.0.0.1 -p 4310 &
+          curl --silent --output /dev/null --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4310
+          pnpm --filter e2e test:safari mac
+        timeout-minutes: 10
+
   # The website runs on Lambda from this image.
   image:
     runs-on: ubuntu-latest

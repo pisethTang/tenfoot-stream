@@ -42,7 +42,7 @@ bash apps/web/test-live.sh https://tenfoot.seth-tang.me   # checks the website t
 
 `test:browsers` and `test:apps` need the browsers once: `pnpm --filter @tenfoot-stream/ui exec playwright install`.
 
-`.github/workflows/checks.yml` runs the typecheck and all of the tests on every pull request.
+`.github/workflows/checks.yml` runs the typecheck and all of the tests on every pull request. It also plays a video in the real Safari, on a Mac that GitHub lends. `gh workflow run iphone.yml` does the same on a simulated iPhone.
 
 ## Rules
 
