@@ -3,16 +3,13 @@ import { allShows } from "@tenfoot-stream/sample-shows";
 import { NextResponse, type NextRequest } from "next/server";
 import { addPerson, fingerprintOf, keepToken, tokenOf, tvTokenOf } from "../../../../database/devices";
 import { hasDatabase, query } from "../../../../database/query";
-import { answer, done, letTvIn, orUnavailable } from "../../answers";
+import { answer, done, letTvIn, orUnavailable, unknownTv } from "../../answers";
 
 export { letTvIn as OPTIONS };
 
 type Context = { params: Promise<{ titleId: string }> };
 
 const FROM_THE_START: Progress = { positionSec: 0 };
-
-/** The TV then forgets its token, and offers to link it again. */
-const unknownTv = () => answer({ error: "This TV isn't linked" }, 401);
 
 /** Where this person stopped in a show. */
 export async function GET(request: NextRequest, { params }: Context) {

@@ -66,6 +66,16 @@ main:focus {
     padding: 24px 0 24px calc(var(--side-space) - 12px);
 }
 
+/* As tall as "Continue watching", until it arrives. See layout.tsx. */
+.continue-space {
+    display: none;
+    height: calc(var(--rail-item-width) * 9 / 16 + 100px);
+}
+
+.known-device .continue-space {
+    display: block;
+}
+
 .title-page {
     padding: 0 var(--side-space) 32px;
     font-size: 18px;

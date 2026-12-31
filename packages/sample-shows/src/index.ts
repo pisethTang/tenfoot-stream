@@ -113,16 +113,8 @@ export const allShows: Show[] = Object.values(shows);
 
 export const featured: Show = shows.reef;
 
+/** The apps put "Continue watching" above these. */
 export const rows: Row[] = [
-    {
-        id: "continue-watching",
-        title: "Continue watching",
-        items: [
-            { show: shows.harbour, detail: "24 min left" },
-            { show: shows.train, detail: "3 h 10 min left" },
-            { show: shows.snow, detail: "8 min left" },
-        ],
-    },
     {
         id: "because-you-watched",
         title: "Because you watched The Long Reef",

@@ -24,6 +24,16 @@ test("a video starts from the beginning when nobody can say where it stopped", a
     await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
 });
 
+test("the home page has no Continue watching when nobody can say what it would show", async ({ page, context }) => {
+    const url = "http://127.0.0.1:4311";
+    await context.addCookies([{ name: "known-device", value: "1", url }, { name: "device", value: "a-token", url: `${url}/api/` }]);
+    const [answer] = await Promise.all([page.waitForResponse("**/api/progress"), page.goto("/")]);
+    expect(answer.status()).toBe(503);
+    await expect(page.locator(".continue-space")).toBeHidden(); // the space for it is gone again
+    await expect(page.getByRole("list", { name: "New this week" })).toBeVisible();
+    await expect(page.getByRole("list", { name: "Continue watching" })).toBeHidden();
+});
+
 test("a TV hears that it can't be linked right now", async ({ request }) => {
     expect((await request.post("/api/tv/code")).status()).toBe(503);
 });

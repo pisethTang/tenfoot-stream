@@ -58,6 +58,11 @@ body {
     padding: 32px 0 var(--top-space) calc(var(--side-space) - 12px);
 }
 
+/* As tall as "Continue watching", until it arrives. */
+.continue-space {
+    height: 344px;
+}
+
 .link-button {
     position: absolute;
     top: var(--top-space);

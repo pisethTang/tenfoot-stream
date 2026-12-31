@@ -115,3 +115,15 @@ declare global {
 
 /** Where the video is, in seconds. */
 export const videoTime = (page: Page) => page.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime);
+
+/** Jumps to a place in the video, and waits until the API has saved it. */
+export async function stopAt(page: Page, time: number, savedAs = Math.floor(time)) {
+    const [response] = await Promise.all([
+        page.waitForResponse((response) => {
+            const request = response.request();
+            return request.method() === "PUT" && request.postDataJSON().positionSec === savedAs;
+        }),
+        page.locator("video").evaluate((video: HTMLVideoElement, time) => (video.currentTime = time), time),
+    ]);
+    expect(response.status()).toBe(204);
+}

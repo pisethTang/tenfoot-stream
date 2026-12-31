@@ -1,5 +1,4 @@
-import type { Request } from "@playwright/test";
-import { expect, expectNoAxeViolations, setVoices, test, videoTime } from "./test";
+import { expect, expectNoAxeViolations, setVoices, stopAt, test, videoTime } from "./test";
 
 test("after Back, the focus is on the Card that was opened", async ({ page }) => {
     await page.goto("/");
@@ -130,13 +129,6 @@ test("a browser without an English voice has no button for the audio description
 });
 
 test("a video goes on where it stopped, and starts again once it is over", async ({ page }) => {
-    /** Runs something, and waits until the API has saved the place. */
-    async function saved(positionSec: number, action: () => Promise<unknown>) {
-        const isIt = (request: Request) => request.method() === "PUT" && request.postDataJSON().positionSec === positionSec;
-        const [response] = await Promise.all([page.waitForResponse((response) => isIt(response.request())), action()]);
-        expect(response.status()).toBe(204);
-    }
-    const goTo = (time: number) => page.locator("video").evaluate((video: HTMLVideoElement, time) => (video.currentTime = time), time);
     /** Presses Watch, because a browser only plays sound after a click. */
     async function watch(show: string) {
         await page.goto(`/titles/${show}`);
@@ -145,7 +137,7 @@ test("a video goes on where it stopped, and starts again once it is over", async
 
     await watch("red-desert");
     await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
-    await saved(24, () => goTo(24.5));
+    await stopAt(page, 24.5);
 
     await watch("red-desert");
     await expect.poll(() => videoTime(page)).toBeGreaterThan(24.2);
@@ -158,11 +150,62 @@ test("a video goes on where it stopped, and starts again once it is over", async
 
     await watch("red-desert");
     await expect.poll(() => videoTime(page)).toBeGreaterThan(24.2);
-    await saved(0, () => goTo(59));
+    await stopAt(page, 59, 0);
 
     await watch("red-desert");
     await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
     expect(await videoTime(page)).toBeLessThan(10);
+});
+
+test("Continue watching has the shows that someone hasn't finished", async ({ page, browserName }) => {
+    test.slow(); // plays three videos
+    const row = page.getByRole("list", { name: "Continue watching" });
+    const newRow = page.getByRole("list", { name: "New this week" });
+    async function watch(time: number, savedAs?: number) {
+        await page.getByRole("link", { name: "Watch" }).click();
+        await expect.poll(() => videoTime(page)).toBeGreaterThan(0.2);
+        await stopAt(page, time, savedAs);
+        await page.getByRole("button", { name: "Back", exact: true }).click();
+        await page.getByRole("link", { name: "tenfoot-stream" }).waitFor();
+    }
+
+    await page.goto("/");
+    await expect(newRow).toBeVisible();
+    await expect(row).toBeHidden();
+
+    await newRow.getByRole("link", { name: "River Mouth" }).click();
+    await watch(12.5);
+    await page.goBack();
+    await expect(row.getByRole("listitem")).toHaveText([/River Mouth.*Stopped at 0:12/]);
+
+    // The new row has the same show, but the focus goes back to where it was opened.
+    await expect(newRow.getByRole("link", { name: "River Mouth" })).toBeFocused();
+
+    await newRow.getByRole("link", { name: "Red Desert" }).click();
+    await watch(24.5);
+    await page.goBack();
+    const both = [/Red Desert.*Stopped at 0:24/, /River Mouth.*Stopped at 0:12/];
+    await expect(row.getByRole("listitem")).toHaveText(both);
+
+    // The same after a reload, and nothing on the page jumps. Only Chromium measures that.
+    await page.addInitScript(() => {
+        window.jumps = 0;
+        const add = (list: PerformanceObserverEntryList) => list.getEntries().forEach((jump) => (window.jumps += (jump as unknown as { value: number }).value));
+        if (PerformanceObserver.supportedEntryTypes.includes("layout-shift")) new PerformanceObserver(add).observe({ type: "layout-shift", buffered: true });
+    });
+    for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto("/");
+        await expect(row.getByRole("listitem")).toHaveText(both);
+        if (browserName === "chromium") expect(await page.evaluate(() => window.jumps), `${width} px wide`).toBeLessThan(0.01);
+    }
+
+    // A video that is over leaves the row, and the focus goes to another link to the show.
+    await row.getByRole("link", { name: "Red Desert" }).click();
+    await watch(59, 0);
+    await page.goBack();
+    await expect(row.getByRole("listitem")).toHaveText([/River Mouth/]);
+    await expect(page.locator("main").getByRole("link", { name: "Red Desert" }).first()).toBeFocused();
 });
 
 test("Back in the player returns to the show", async ({ page, videoSite, browserName }) => {
@@ -204,8 +247,8 @@ test("the API hears which shows were seen, opened, started and finished", async 
     await page.goto("/");
     await expect.poll(() => sentEvents, soon).toContainEqual({
         type: "impression",
-        titleId: "the-slow-train",
-        rowId: "continue-watching",
+        titleId: "tall-forest",
+        rowId: "because-you-watched",
         position: 2,
     });
     // This row is still below the screen.
@@ -331,3 +374,10 @@ test("captions never lie across the edge of the picture", async ({ page }) => {
         }
     }
 });
+
+declare global {
+    interface Window {
+        /** How far things on the page moved by themselves. 0.1 is what Google still calls good. */
+        jumps: number;
+    }
+}
