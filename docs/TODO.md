@@ -46,12 +46,12 @@ packages/ui            the shared components: Button, Card, Dialog, ...
   - [x] Store the data events. `/api/events` only printed them (also #63).
   - [x] Run `terraform apply` for the locked place that keeps the address of the database.
   - [x] Read the addresses from a file that git ignores, with one command: `pnpm database:connect`. Typing a password on the command line takes many steps, and git didn't ignore `.env` yet.
-  - [ ] Run that command, restart the website, and check on the live website that it saves ([the steps](../infra/README.md#connect-the-database)).
+  - [x] Run that command, and check on the live website that it saves (31 Dec, [the steps](../infra/README.md#connect-the-database)).
   - [x] Save and read progress through `/api/progress/:titleId`, and let the website's player start there ([#64](https://github.com/pisethTang/tenfoot-stream/pull/64)).
   - [ ] Show the saved shows in the row "Continue watching". It still shows made-up ones.
   - [x] Check that every page still opens when the database can't be reached (also #63). A test does it on every PR.
   - [x] Stop a video on one device, and check that it resumes on the other ([#65](https://github.com/pisethTang/tenfoot-stream/pull/65)). A test does it in both directions, with the built website and TV app.
-  - [ ] Do the same on the live website, once the database is connected.
+  - [x] Do the same on the live website (31 Dec): it works in both directions, with the TV app opened from its files.
 
 ### Part 4: show it to people
 
@@ -111,6 +111,7 @@ packages/ui            the shared components: Button, Card, Dialog, ...
 
   - [x] README: pictures, how it works, scores, how to run it, and licences ([#51](https://github.com/pisethTang/tenfoot-stream/pull/51)).
   - [x] Rewrite the README in sentences that lead into each other. It was chopped up: "The TV app. The white ring shows where the remote is."
+  - [x] Do the same with the other READMEs, the decisions and the data page. The TV app's README now puts addresses into a file, so nobody has to type them in front of a command.
   - [x] [adr.md](adr.md): nine more choices, each with its reason and its cost.
   - [x] [data-model.md](data-model.md): what the apps read, send and remember, and what the data events are for.
   - [x] [AGENTS.md](../AGENTS.md): commands and rules for AI coding tools.

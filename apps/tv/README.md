@@ -1,49 +1,49 @@
 # TV app
 
-For LG and Samsung TVs from 2023. Their remotes send the arrow keys, OK as Enter, and a few extra keys.
+This is the app for LG and Samsung TVs from 2023 on. People use it with the arrow keys and the OK button of their remote. You can try it in a browser with the arrow keys and Enter, because that is what a remote sends.
 
 ```sh
-pnpm dev:tv       # try it in a browser, with the arrow keys and Enter
+pnpm dev:tv       # try it in a browser
 pnpm package:tv   # make the packages for a TV
 ```
 
-`package:tv` puts these in `apps/tv/packages`:
+`package:tv` puts three things into `apps/tv/packages`:
 
-| What | For |
+| What | What it is |
 | --- | --- |
-| `io.github.pisethtang.tenfoot_0.1.0_all.ipk` | LG: ready to install |
-| `lg/` | LG: the same app as a folder, for the simulator |
-| `samsung/` | Samsung: has to be signed first |
+| `io.github.pisethtang.tenfoot_0.1.0_all.ipk` | The app for LG, ready to install |
+| `lg/` | The same app as a folder, which LG's simulator can open |
+| `samsung/` | The app for Samsung, which has to be signed before a TV accepts it |
 
-Works in LG's simulator. Not tried on a real TV yet.
+The app works in LG's simulator, but it hasn't been tried on a real TV yet.
 
 ## LG
 
 **In the simulator**
 
-1. Download the [webOS TV 23 Simulator](https://webostv.developer.lge.com/develop/tools/simulator-installation), accept its licence, unzip it, and start it. Version 23 has the browser of the oldest LG TVs that the app supports ([why 2023](../../docs/adr.md)).
-2. Choose **File > Launch App**, and select the folder `apps/tv/packages/lg`. The remote on the right works in the app.
+1. Download the [webOS TV 23 Simulator](https://webostv.developer.lge.com/develop/tools/simulator-installation), accept its licence, unzip it, and start it. It has to be version 23, because that one has the browser of the oldest LG TVs that the app supports ([why 2023](../../docs/adr.md)).
+2. Choose **File > Launch App**, and select the folder `apps/tv/packages/lg`. You can then use the app with the remote on the right.
 
 ![The window of LG's simulator: a black cartoon bird on the TV screen, and a remote with an arrow pad to the right of it](../../docs/assets/webOS_23_simulator.png)
 
-After a new `pnpm package:tv`, open the app again.
+When you've run `pnpm package:tv` again, open the app again too, so that it loads the new files.
 
 **In the simulator on Windows, with this repo in WSL**
 
-Give the Linux files a drive letter first. This is needed only once, because Windows remembers it:
+The Linux files need a drive letter first. You only have to do this once, because Windows remembers it:
 
 ```sh
 net.exe use U: '\\wsl.localhost\'$WSL_DISTRO_NAME /persistent:yes
 wslpath -w apps/tv/packages/lg
 ```
 
-The second command prints the folder as `\\wsl.localhost\<distro>\home\...`. Replace `\\wsl.localhost\<distro>` with `U:`, and paste the result, `U:\home\...`, into **File > Launch App**.
+The second command prints the folder as `\\wsl.localhost\<distro>\home\...`. Replace `\\wsl.localhost\<distro>` with `U:`, so that it becomes `U:\home\...`, and paste that into **File > Launch App**.
 
-Without the drive letter, the app opens but closes as soon as a video starts, with the error "Render frame was disposed before WebFrameMain could be accessed". For Chromium 94, an address that starts with `\\` is on another computer. It doesn't let such a page make the `blob:` address that the player needs for the video.
+Without the drive letter, the app opens but closes as soon as a video starts, with the error "Render frame was disposed before WebFrameMain could be accessed". That happens because Chromium 94 takes an address that starts with `\\` for another computer, and it doesn't let a page from there make the `blob:` address that the player needs for the video.
 
-**On a TV**, with the TV and the computer on the same network
+**On a TV**
 
-You need LG's command line tool: `pnpm add -g @webos-tools/cli`.
+The TV and the computer have to be on the same network, and you need LG's command line tool, which you install with `pnpm add -g @webos-tools/cli`.
 
 1. On the TV, install the [Developer Mode app](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app), log in with an LG developer account, and switch on Dev Mode and Key Server.
 2. Run `ares-setup-device` and add the TV: its IP address, port 9922, user `prisoner`.
@@ -62,41 +62,38 @@ A Samsung TV only installs apps that are signed with a certificate from Samsung,
 
 ## Link the TV
 
-With the address of a website (see the next part), the home screen has a button "Link this TV" at the top right. It shows six letters to type in on the website, under "Link your TV". After that, a video goes on where it stopped on the other device.
+When the app knows the address of a website, its home screen has a button "Link this TV" at the top right. The button leads to a code of six letters, which you type in on the website under "Link your TV". From then on, a video that you stop on one of the two devices goes on at the same place on the other.
 
-To try it on a computer, start these three, each in its own terminal:
+To try it on a computer, the website and the app each need one address, which they read from a file called `.env.local`. Git ignores these files, so you make them yourself:
+
+| File | What to put in it | What the address is |
+| --- | --- | --- |
+| `apps/web/.env.local` | `DATABASE_URL=postgresql://postgres@127.0.0.1:5433/postgres` | The database on your computer, which remembers where people stopped |
+| `apps/tv/.env.local` | `VITE_API_URL=http://localhost:3000` | The website on your computer |
+
+Then start these three, each in its own terminal:
 
 ```sh
-pnpm dev:database                                 # keeps where people stopped. It prints the next command
-DATABASE_URL=postgresql://postgres@127.0.0.1:5433/postgres pnpm dev:web
-VITE_API_URL=http://localhost:3000 pnpm dev:tv
+pnpm dev:database
+pnpm dev:web
+pnpm dev:tv
 ```
 
-For a real TV or a simulator, use the website that is online:
-
-```sh
-VITE_API_URL=https://tenfoot.seth-tang.me pnpm package:tv
-```
+A real TV or a simulator can use the website that is online instead. For that, put `VITE_API_URL=https://tenfoot.seth-tang.me` into `apps/tv/.env.local` and run `pnpm package:tv`.
 
 ## Data events
 
-The app can report which shows were seen, opened, started and finished, to `/api/events` of the website.
+The app can tell the website which shows were seen, opened, started and finished. It sends these events to `/api/events`, so it has to know where the website is.
 
-**It has to be told where the website is.** A page of the website sends to the address it came from. The TV app came from the TV itself, or from port 5173 while you work on it, and there is no API there. So you give it the address when you start or build it:
+A page of the website simply sends its events to the address it came from. The TV app comes from the TV itself, or from port 5173 while you work on it, and there is no API in either place. That is why its address goes into `apps/tv/.env.local`, as in the table above.
 
-```sh
-pnpm dev:web                                      # prints every event it gets
-VITE_API_URL=http://localhost:3000 pnpm dev:tv    # in a second terminal
-```
-
-- `VITE_API_URL=…` in front of a command sets a value for that one command. Vite, the tool that builds the app, puts it into the app's code. It only does that with names that start with `VITE_`.
-- `http://localhost:3000` is where `pnpm dev:web` runs. If something else uses port 3000, it takes the next one, such as 3001, and prints the address. Use that one.
-- Without an address, the app works as usual and sends nothing.
-
-`pnpm package:tv` takes the address in the same way. A real TV needs the IP address of the computer instead of `localhost`, because on the TV, `localhost` is the TV.
+- Vite, the tool that builds the app, reads that file and puts the address into the app's code. It only does this with names that start with `VITE_`, so nothing else from the file ends up in the app.
+- `pnpm dev:web` runs at `http://localhost:3000`. If something else already uses port 3000, it takes the next free one and prints that address, and then the file needs that one.
+- On a real TV, `localhost` means the TV itself. To send events to your computer from there, use the computer's IP address.
+- Without an address, the app works as usual and just sends nothing.
 
 ## How it differs from the website
 
-- **Its files are on the TV.** So the build makes a plain script instead of a module, which browsers don't load from a file, and every address starts from `index.html`.
-- **The video and its captions come from the internet,** as in any streaming app.
-- **Back:** LG TVs go back in the browser's history by themselves. Samsung TVs leave it to the app, in `src/startSamsungBackKey.ts`.
+- Its files are on the TV, and browsers don't load a script of the type "module" from a file. The build therefore makes a plain script, and every address starts from `index.html`.
+- The video and its captions still come from the internet, as in any streaming app.
+- The Back key of an LG TV goes back in the browser's history by itself. A Samsung TV leaves that to the app, which does it in `src/startSamsungBackKey.ts`.

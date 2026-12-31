@@ -1,10 +1,12 @@
 # Sample video
 
-The first minute of [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It was shortened and saved in three smaller qualities.
+This is the first minute of [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It was cut from the full film and saved in three smaller qualities.
 
-`tears-of-steel/master.m3u8` lists the qualities. Each folder holds one quality, cut into 15 pieces of 4 seconds. The player picks the quality that fits the connection. `en.vtt` has the captions. `descriptions.en.vtt` says what the picture shows, for the audio description. Its texts were written for this project, and only have times at which nobody speaks.
+The player starts with `tears-of-steel/master.m3u8`, which lists the three qualities, and picks the one that fits the connection. Each quality has its own folder, in which the video is cut into 15 pieces of 4 seconds.
 
-The [Storybook workflow](../../../.github/workflows/storybook.yml) puts this folder online with every merge into `main`: https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/master.m3u8
+The captions are in `en.vtt`. The texts for the audio description, which tell people who can't see the picture what happens in it, are in `descriptions.en.vtt`. They were written for this project, and they only have times at which nobody in the film speaks.
+
+Every merge into `main` puts this folder online through the [Storybook workflow](../../../.github/workflows/storybook.yml), and the video is then at https://pisethtang.github.io/tenfoot-stream/video/tears-of-steel/master.m3u8
 
 ## How the files were made
 
