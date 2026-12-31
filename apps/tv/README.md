@@ -22,7 +22,9 @@ Works in LG's simulator. Not tried on a real TV yet.
 **In the simulator**
 
 1. Download the [webOS TV 23 Simulator](https://webostv.developer.lge.com/develop/tools/simulator-installation), accept its licence, unzip it, and start it. Version 23 has the browser of the oldest LG TVs that the app supports ([why 2023](../../docs/adr.md)).
-2. Choose **File > Launch App**, and select the folder `apps/tv/packages/lg`.
+2. Choose **File > Launch App**, and select the folder `apps/tv/packages/lg`. The remote on the right moves through the app, and so do the arrow keys of the keyboard.
+
+![The window of LG's simulator: a black cartoon bird on the TV screen, and a remote with an arrow pad to the right of it](../../docs/assets/webOS_23_simulator.png)
 
 After a new `pnpm package:tv`, open the app again.
 
